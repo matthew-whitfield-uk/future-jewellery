@@ -1,6 +1,10 @@
 # Design language
 
-**Version 0.1, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+**Version 1.0, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+
+The numbers live in [`params.yaml`](params.yaml), which every model reads as its defaults. This file says what they mean and how sure we are.
+
+![Section through a slab at the default values, drawn to scale](defaults-section.svg)
 
 ## How this file is used
 
@@ -10,54 +14,78 @@
 - After every review, the agent proposes edits to this file that reflect what the feedback implies, in the same pull request. Matt approves them by merging. Each change gets a line in the change log.
 - Models are not rebuilt when this file changes unless Matt asks. Each model records the version it was built against.
 
+## How sure we are
+
+| Word | Means |
+| --- | --- |
+| Strong | Matt has said it. |
+| Reasoned | Argued from the plan or from making practice. Nobody has seen it in a render. |
+| Untested | A starting guess. Expect it to move. |
+| Assumed | A fixed-constraint threshold waiting for a maker or the assay office to confirm it. |
+
 ## Fixed constraints
 
-These are not style and do not bend to taste. A design that breaks one cannot be made or sold.
+These are not style and do not bend to taste. A design that breaks one cannot be made or sold. Checks against these **fail** the build. The thresholds are assumed until a professional confirms them, so the numbers can move even though the constraint cannot.
 
-- **Makeable.** It passes the making checks and a maker confirms it.
-- **Wearable.** No sharp edges on skin, a ring fits its stated size, a cuff opens enough to put on.
-- **Hallmarkable.** Any piece of 7.78 g or more has a flat hidden zone for the hallmark.
-- **Clean of other people's marks.** No film names, logos, props or quotes.
+| Constraint | Default | How sure | Settled by |
+| --- | --- | --- | --- |
+| **Makeable.** It passes the making checks and a maker confirms it. | Thinnest wall anywhere 0.8 mm, including under the bar | Assumed | C2, B7 |
+| **Wearable.** No sharp edges on skin. | Every skin edge broken by at least 0.2 mm | Assumed | B7, B9 |
+| **Wearable.** A ring fits its stated size and holds its shape. | Band at least 1.6 mm thick; size is a parameter, modelled at UK P | Assumed | C2, B9 |
+| **Wearable.** A cuff opens enough to put on. | Gap between the ends at least 25 mm | Assumed | B5d, B9 |
+| **Hallmarkable.** Any piece of 7.78 g or more has a flat hidden zone for the hallmark. | A flat hidden face at least 8 x 2.5 mm, clear of the bar and chamfers | Assumed | A1, C7 |
+| **Clean of other people's marks.** No film names, logos, props or quotes. | A plain statement; checked by eye | Strong | Never moves |
+
+Sterling silver (925) is 10.36 g/cm³. Every piece in the line is over 7.78 g, so every piece needs the hallmark zone.
 
 ## Current direction
 
-The mood: futuristic and architectural. Single-block materials, bar lights, heavy and quiet.
+The mood: futuristic and architectural. Single-block materials, bar lights, heavy and quiet. Checks against these only **warn**, and a warning never blocks Matt's own file.
 
-| Guideline | What it means today | How sure we are |
-| --- | --- | --- |
-| One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts | Strong: stated by Matt |
-| One bar | A single straight channel or slot per piece, constant width | Strong as an idea; the form is untested (B3) |
-| Two finishes | Matte body, mirror polish only inside the bar and on one fine chamfer | Untested |
-| Flat planes, right angles | One chamfer size across the range, dimensions on a shared grid | Untested |
-| Visible mass | Slab edges thick enough to look structural | Strong: stated by Matt |
-| Marks designed in | Hallmark and serial number on a hidden face, at a fixed position | Untested |
-| Not this | Skulls, creatures, circuit traces, blackened recesses, anything that looks decorated | Strong: stated by Matt |
+| Guideline | What it means today | Default | How sure | Settled by |
+| --- | --- | --- | --- | --- |
+| One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts. The Core's chain passes through the body. | A plain statement | Strong | |
+| One bar | A single straight channel or slot per piece, constant width, the same width on every piece | 1 bar, 1.5 mm wide | Strong as an idea; width untested | B3, B10 |
+| Bar depth | A recessed channel deep enough to catch light, shallow enough to leave the wall | 0.8 mm (a through slot ignores this) | Untested | B3 |
+| Where the bar stops | Short of the edge, so the block stays whole. The Monolith and the Hull override this: their bar runs edge to edge. | 2 mm from the edge | Untested | B10 |
+| Two finishes | Brushed body, mirror polish only inside the bar and on the chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
+| Flat planes, right angles | One chamfer size across the range; sharp inside corners | Chamfer 0.4 mm; inside radius 0 | Untested | B10, C2 |
+| Shared grid | Main dimensions are multiples of one step, so the pieces share proportions | 0.5 mm | Untested | B10 |
+| Visible mass | Any slab seen edge-on looks structural, not sheet-like | At least 3 mm | Reasoned (Matt asked for mass; the number is a guess) | B10 |
+| Marks designed in | Hallmark and serial number on a hidden face at a fixed place | Inside the ring block's underside; back of the Core; inside of the Hull | Untested | B5b-d, C7 |
+| Weight | Heavy enough to feel solid, capped so the margin holds | Caps: Monolith 20 g, Core 24 g, Hull 50 g | Reasoned (10% over the plan estimates) | C3 |
+| Not this | Skulls, creatures, circuit traces, blackened recesses, anything that looks decorated | A plain statement | Strong | |
 
-## Starting values
+Finish names used in renders and maker briefs: `brushed`, `mirror`, `satin`, `bead-blasted`. Only the first two are in the current direction. The others exist so a departure can name itself.
 
-Defaults only. A piece may override any of them, with a one-line reason in its model.
+## Per-piece starting points
 
-| Parameter | Value |
-| --- | --- |
-| Dimension grid | 0.5 mm |
-| Bar width | 1.5 mm |
-| Bar depth (channel) | 0.8 mm |
-| Chamfer | 0.4 mm |
-| Minimum slab edge | 3 mm |
-| Body finish | Fine brushed, one direction |
+From the plan. Any piece can override any default with a one-line reason in `params.yaml`.
+
+| Piece | Nominal size | Weight estimate | Cap | Overrides today |
+| --- | --- | --- | --- | --- |
+| Monolith ring | Block about 10 x 14 mm on a band | 15-18 g | 20 g | Bar runs across the whole block face |
+| Core pendant | Slab about 30 x 12 x 5 mm | 18-22 g | 24 g | None |
+| Hull cuff | One flat bar bent open; size set in B5d | 35-45 g | 50 g | Bar runs the full length |
 
 ## Open questions
 
 Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at options.
 
-- How the bar is made: polished channel, through slot, or inlay (B3).
-- Proportions: how tall, how thick, how much bar (B10).
-- Whether every piece needs a bar, or whether some carry the line by mass alone.
-- Whether curves ever appear.
-- Colour, stones and inlay are out today. That is a starting position, not a verdict.
+| Question | Settled by |
+| --- | --- |
+| How the bar is made: polished channel, through slot, or inlay | B3 |
+| Proportions: how tall, how thick, how much bar, where the bar stops | B10 |
+| Whether every piece needs a bar, or some carry the line by mass alone | B10 (one study without a bar), then Matt at Gate 1 |
+| Whether curves ever appear | B10 (one departure with a curve), then Matt at Gate 1 |
+| Colour, stones and inlay are out today. That is a starting position, not a verdict. | B3 (the inlay variant) |
+| Whether 0.4 mm chamfers survive polishing and still read as crisp | C6 finish trial |
+| Real thresholds for wall, hallmark zone, ring band and cuff opening | A1, C2 |
+| Weight caps that keep a 60% margin | C3 |
 
 ## Change log
 
 | Version | Date | What changed | Why |
 | --- | --- | --- | --- |
 | 0.1 | 30 Nov 2026 | First written, from the project plan | Starting point; nothing reviewed visually yet |
+| 1.0 | 30 Nov 2026 | Numbers moved to `params.yaml`, marked fixed or style. Fixed constraints given assumed thresholds (wall 0.8, edge break 0.2, hallmark zone 8 x 2.5, ring band 1.6, cuff gap 25 mm). Added defaults for where the bar stops (2 mm), inside corners (sharp), finish names, weight caps and a default ring size. A confidence scale was added and each open question now names the item that settles it. The 0.1 starting values (grid, bar, chamfer, slab edge, finish) are unchanged. | B1. Models need numbers to read and checks need to know whether to fail or warn. Still nothing reviewed visually. |

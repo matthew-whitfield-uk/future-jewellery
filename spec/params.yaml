@@ -1,0 +1,186 @@
+# Parameters every model reads as defaults.
+#
+# Matches spec/design-language.md version 1.0. Units are millimetres and grams.
+#
+# Each parameter has:
+#   value       the default
+#   unit        mm, g, g/cm3, or none
+#   kind        fixed: enforces one of the four fixed constraints. A check FAILS the build.
+#               style: a taste guideline. A check only WARNS, and never blocks Matt's own file.
+#   confidence  strong    stated by Matt
+#               reasoned  argued from the plan or from making practice, not yet seen in a render
+#               untested  a starting guess
+#               assumed   a fixed-constraint threshold waiting for a professional to confirm it
+#   settled_by  the item or person that will confirm or move it
+#
+# Per-piece overrides live under `pieces`. Each override needs a one-line `reason`.
+# A piece may override any parameter, fixed ones included, but a fixed override
+# should cite the source that allows it (a maker, the assay office).
+
+language_version: "1.0"
+
+# Physical constants. Defined here once; every script imports them from this file.
+constants:
+  density_925:
+    value: 10.36
+    unit: g/cm3
+    kind: fixed
+    confidence: strong
+    note: Sterling silver (92.5% silver). The 10 x 10 x 10 mm test cube in B5a must weigh 10.36 g.
+  hallmark_threshold:
+    value: 7.78
+    unit: g
+    kind: fixed
+    confidence: strong
+    note: UK threshold for compulsory hallmarking of silver. Every piece in the line is above it.
+    settled_by: A1 (confirm against the Hallmarking Act guidance and add the link)
+
+# Fixed constraints: makeable, wearable, hallmarkable. Checks fail on these.
+fixed:
+  min_wall:
+    value: 0.8
+    unit: mm
+    kind: fixed
+    confidence: assumed
+    applies_to: thinnest section anywhere, including under the bar channel
+    note: A common floor for cast silver. Machined parts may go thinner.
+    settled_by: C2 (maker quotes), B7 (check)
+  min_edge_break:
+    value: 0.2
+    unit: mm
+    kind: fixed
+    confidence: assumed
+    applies_to: every edge that can touch skin
+    note: No knife edges on skin. The default chamfer (0.4) clears this with room.
+    settled_by: B7, then wear tests in B9
+  hallmark_zone:
+    value: { length: 8.0, width: 2.5 }
+    unit: mm
+    kind: fixed
+    confidence: assumed
+    applies_to: one flat, hidden face per piece, kept free of the bar and chamfers
+    note: Estimate for a laser-applied sponsor's mark, fineness mark and assay office mark in a row.
+    settled_by: A1 (assay office mark sizes), C7
+  ring_shank_min:
+    value: 1.6
+    unit: mm
+    kind: fixed
+    confidence: assumed
+    applies_to: thinnest part of a ring band, measured radially
+    note: Below this a silver band can bend out of round in wear.
+    settled_by: C2, B9 wear test
+  cuff_min_opening:
+    value: 25.0
+    unit: mm
+    kind: fixed
+    confidence: assumed
+    applies_to: gap between the cuff ends
+    note: Enough to pass the narrow side of the wrist without over-bending the bar.
+    settled_by: B5d, B9 wear test
+
+# Style defaults: the current direction. Checks only warn on these.
+style:
+  grid:
+    value: 0.5
+    unit: mm
+    kind: style
+    confidence: untested
+    note: Every main dimension is a multiple of this, so the three pieces share proportions.
+    settled_by: B10
+  bar_width:
+    value: 1.5
+    unit: mm
+    kind: style
+    confidence: untested
+    note: Same width on every piece.
+    settled_by: B3, B10
+  bar_depth:
+    value: 0.8
+    unit: mm
+    kind: style
+    confidence: untested
+    note: For a recessed channel. A through slot ignores this. Body under the channel must still meet fixed.min_wall.
+    settled_by: B3
+  bar_end_margin:
+    value: 2.0
+    unit: mm
+    kind: style
+    confidence: untested
+    note: How far the bar stops short of the edge it runs towards. 0 means it runs out through the edge.
+    settled_by: B10
+  bar_count:
+    value: 1
+    unit: none
+    kind: style
+    confidence: strong
+    note: One bar per piece. Whether some pieces carry no bar at all is an open question.
+    settled_by: Matt, B10
+  chamfer:
+    value: 0.4
+    unit: mm
+    kind: style
+    confidence: untested
+    note: One size on every edge across the range. Mirror polished.
+    settled_by: B10
+  min_slab_edge:
+    value: 3.0
+    unit: mm
+    kind: style
+    confidence: reasoned
+    note: Visible thickness of any slab seen edge-on. Matt wants the mass to show; the number is a guess.
+    settled_by: B10
+  inner_corner_radius:
+    value: 0.0
+    unit: mm
+    kind: style
+    confidence: untested
+    note: Sharp inside corners read as cut from a billet. A maker may need a small radius; that becomes a per-piece override.
+    settled_by: C2
+  finishes:
+    value:
+      body: brushed      # fine, one direction, along the longest dimension
+      bar: mirror
+      chamfer: mirror
+      hidden_faces: brushed
+    unit: none
+    kind: style
+    confidence: untested
+    note: Two finishes only. Names are the ones renders and maker briefs use.
+    settled_by: B3, C6
+  finish_names:
+    value: [brushed, mirror, satin, bead-blasted]
+    unit: none
+    kind: style
+    confidence: reasoned
+    note: The vocabulary. Only brushed and mirror are in the current direction; the others exist so a departure can name itself.
+
+# Per-piece defaults and overrides.
+# envelope: nominal size from the plan. weight_cap: style, warns when exceeded.
+# The weight caps sit about 10% above the top of each plan estimate. They protect
+# the 60% margin at Gate 3 and will be reset by the cost model (C3).
+pieces:
+  monolith:
+    name: Monolith ring
+    envelope: { block_width: 10.0, block_length: 14.0 }
+    weight_estimate: [15, 18]
+    weight_cap: { value: 20.0, unit: g, kind: style, confidence: reasoned, settled_by: C3 }
+    ring_size_default: UK P
+    overrides:
+      bar_end_margin:
+        value: 0.0
+        reason: The plan has the channel running across the whole block face.
+  core:
+    name: Core pendant
+    envelope: { length: 30.0, width: 12.0, thickness: 5.0 }
+    weight_estimate: [18, 22]
+    weight_cap: { value: 24.0, unit: g, kind: style, confidence: reasoned, settled_by: C3 }
+    overrides: {}
+  hull:
+    name: Hull cuff
+    envelope: null   # set in B5d
+    weight_estimate: [35, 45]
+    weight_cap: { value: 50.0, unit: g, kind: style, confidence: reasoned, settled_by: C3 }
+    overrides:
+      bar_end_margin:
+        value: 0.0
+        reason: The plan has the channel running the full length of the cuff.
