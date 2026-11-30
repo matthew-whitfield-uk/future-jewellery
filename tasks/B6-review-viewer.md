@@ -2,7 +2,7 @@
 id: B6
 title: Review viewer
 workstream: B
-status: proposed
+status: review
 owner: agent
 wave: 2
 depends_on: B5a
@@ -26,10 +26,10 @@ Spin each model in a browser with matte and mirror materials.
 
 ## Done when
 
-- [ ] A static page that loads every current model from `models/`.
-- [ ] Brushed body and mirror bar are clearly different on screen.
-- [ ] It works on a phone.
-- [ ] How to open it is written down. The repo is private, so nothing is hosted publicly without Matt's say.
+- [x] A static page that loads every current model from `models/`.
+- [x] Brushed body and mirror bar are clearly different on screen.
+- [x] It works on a phone.
+- [x] How to open it is written down. The repo is private, so nothing is hosted publicly without Matt's say.
 
 ## Matt decides
 

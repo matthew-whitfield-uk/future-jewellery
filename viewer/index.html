@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review viewer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<header id="bar">
+  <button id="menu" aria-label="Models" aria-expanded="false">Models</button>
+  <div id="title"><span id="piece"></span> <span id="variant"></span></div>
+  <div id="stats"></div>
+</header>
+
+<aside id="panel">
+  <section>
+    <h2>Models</h2>
+    <div id="list"></div>
+    <p id="empty" hidden>No models found. Build one with <code>python tools/build.py models/&lt;piece&gt;</code>, then reload.</p>
+  </section>
+  <section>
+    <h2>Finish</h2>
+    <div class="seg" id="finish">
+      <button data-v="design" class="on">As designed</button>
+      <button data-v="brushed">All brushed</button>
+      <button data-v="mirror">All mirror</button>
+    </div>
+    <p id="finish-note" class="note" hidden></p>
+  </section>
+  <section>
+    <h2>View</h2>
+    <div class="seg" id="views">
+      <button data-v="front">Front</button>
+      <button data-v="side">Side</button>
+      <button data-v="top">Top</button>
+      <button data-v="three">3/4</button>
+    </div>
+    <div class="seg" id="opts">
+      <button id="spin" class="on">Spin</button>
+      <button id="bg">Light / dark</button>
+      <button id="reset">Reset</button>
+    </div>
+  </section>
+  <section class="tips">Drag to turn. Pinch or scroll to zoom. Two fingers or right-drag to move.</section>
+</aside>
+<div id="msg" hidden></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
