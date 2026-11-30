@@ -1,0 +1,37 @@
+{
+  "piece": "ring",
+  "variant": "ring-span",
+  "source": "models/monolith/variants/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1472.502,
+  "weight_g": 15.255,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 23.0,
+    "y": 7.0,
+    "z": 26.496
+  },
+  "surface_area_mm2": 1373.395,
+  "mesh": {
+    "triangles": 44142,
+    "watertight": false,
+    "volume_mm3": 1472.163
+  },
+  "params": {
+    "concept": "span",
+    "ring_size": "P",
+    "dims": {
+      "band_thickness": 2.6,
+      "width": 7.0,
+      "gap": 5.5,
+      "pier_outer": 8.0,
+      "pier_top": 14.6,
+      "bar_half_length": 7.0,
+      "bar_bottom": 13.0,
+      "bar_top": 15.0
+    }
+  }
+}

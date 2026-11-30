@@ -1,0 +1,11 @@
+{
+  "ring-quad":   {"name": "Quad",   "line": "Square outside, round inside. The bar sits on the roof and stops short of each end.", "status": "follows", "breaks": ""},
+  "ring-ledge":  {"name": "Ledge",  "line": "A slab that sits on the band and cantilevers out to one side, bar along its top.", "status": "follows", "breaks": ""},
+  "ring-stele":  {"name": "Stele",  "line": "One thin plate standing across the hand, with a letterbox of light cut through.", "status": "follows", "breaks": ""},
+  "ring-tower":  {"name": "Tower",  "line": "A tall post over the finger with a vertical slit cut clean through it.", "status": "follows", "breaks": ""},
+  "ring-span":   {"name": "Span",   "line": "Two piers with a gap, and the bar left standing as a polished bridge.", "status": "departure", "breaks": "Bar depth: the bar is a raised solid, not a recessed channel"},
+  "ring-rift":   {"name": "Rift",   "line": "A heavy flat-topped band cut clean through on the skew. The bar is the gap.", "status": "departure", "breaks": "Where the bar stops: it cuts the block in two instead of leaving it whole"},
+  "ring-girdle": {"name": "Girdle", "line": "A plain heavy band. The bar runs all the way round, off centre.", "status": "departure", "breaks": "One bar: the bar is a full circle, not a straight line"},
+  "ring-facet":  {"name": "Facet",  "line": "Eight flats, every edge crisp, tapering from a wide top to a narrow base.", "status": "departure", "breaks": "Soft by default: no rounded edges anywhere"},
+  "ring-pebble": {"name": "Pebble", "line": "A soft round dome with one crisp straight cut across it.", "status": "departure", "breaks": "Soft by default, sharp where it matters: the body is a full dome, far softer than a 1 mm radius, and round in plan"}
+}
