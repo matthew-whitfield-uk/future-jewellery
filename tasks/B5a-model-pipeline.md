@@ -2,7 +2,7 @@
 id: B5a
 title: Model pipeline
 workstream: B
-status: proposed
+status: review
 owner: agent + Matt
 wave: 1
 depends_on: none
@@ -26,12 +26,12 @@ One command turns a parametric script into every file a review needs.
 
 ## Done when
 
-- [ ] A single documented command builds a piece from a clean checkout.
-- [ ] It writes STEP, STL, GLB, `weight.json` (volume in mm3, grams at 925) and four render views (front, side, top, three-quarter) as PNG.
-- [ ] A 10 x 10 x 10 mm test cube reports 10.36 g.
-- [ ] Renders are legible on a phone screen.
+- [x] A single documented command builds a piece from a clean checkout.
+- [x] It writes STEP, STL, GLB, `weight.json` (volume in mm3, grams at 925) and four render views (front, side, top, three-quarter) as PNG.
+- [x] A 10 x 10 x 10 mm test cube reports 10.36 g.
+- [x] Renders are legible on a phone screen.
 - [ ] Git LFS is set up for binary model files, with the steps written down.
-- [ ] The sample outputs are committed in `models/_sample/`.
+- [x] The sample outputs are committed in `models/_sample/`.
 
 ## Matt decides
 
