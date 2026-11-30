@@ -2,7 +2,7 @@
 id: B5a
 title: Model pipeline
 workstream: B
-status: proposed
+status: greenlit
 owner: agent + Matt
 wave: 1
 depends_on: none
