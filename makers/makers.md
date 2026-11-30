@@ -109,6 +109,8 @@ Hallmarking rules are card A1. For the longlist: Cooksongold will send castings 
 
 ## Suggested shortlist (Matt decides)
 
+**On hold (Matt, 30 Nov 2026):** the products come first. The shortlist waits until three or more pieces make sense in style, design, materials and durability. Until then this file is reference only.
+
 For quotes in C2: **Cooksongold** (no minimum, upload, hallmark included), **Weston Beamor** (Jewellery Quarter, CAD to hallmark under one roof, if still true), **Design Build Cast** (London, upload quote, takes OBJ), plus **Ursae** and **Wax-Masters** as the two machining leads to call first, and the **Sheffield Assay Office** for laser marking trials.
 
 ## Questions to ask makers (for C2)
