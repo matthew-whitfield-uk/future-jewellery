@@ -2,7 +2,7 @@
 id: A1
 title: Hallmarking summary
 workstream: A
-status: proposed
+status: review
 owner: agent
 wave: 2
 depends_on: none
