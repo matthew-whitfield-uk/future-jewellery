@@ -10,9 +10,7 @@ The rules are in `.gitattributes`:
 
 ## Status
 
-**Not switched on yet.** The rules are written but commented out in `.gitattributes`, because the cloud environment the agents run in cannot reach GitHub's LFS server (`lfs.github.com` is blocked by its network policy, found 30 Nov 2026). If agents committed LFS files they could not upload them, and your checkout would get empty placeholders instead of models.
-
-Until it is switched on, model files are committed to normal git. They are small (the sample piece's STEP, STL and GLB come to about 150 KB).
+**On.** Git LFS has been active since 30 Nov 2026. The rules in `.gitattributes` send STEP, STL, GLB, 3DM, OBJ and Plasticity files to LFS. Renders (PNG) stay in normal git so they show inline in pull requests. Install git-lfs and run `git lfs install` once per clone so your checkout gets the real files.
 
 ## Switching LFS on
 

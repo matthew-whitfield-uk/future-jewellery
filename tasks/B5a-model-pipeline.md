@@ -30,7 +30,7 @@ One command turns a parametric script into every file a review needs.
 - [x] It writes STEP, STL, GLB, `weight.json` (volume in mm3, grams at 925) and four render views (front, side, top, three-quarter) as PNG.
 - [x] A 10 x 10 x 10 mm test cube reports 10.36 g.
 - [x] Renders are legible on a phone screen.
-- [ ] Git LFS is set up for binary model files, with the steps written down.
+- [x] Git LFS is set up for binary model files, with the steps written down.
 - [x] The sample outputs are committed in `models/_sample/`.
 
 ## Matt decides
