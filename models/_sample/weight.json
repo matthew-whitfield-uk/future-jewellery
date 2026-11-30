@@ -1,0 +1,33 @@
+{
+  "piece": "sample",
+  "variant": "sample",
+  "source": "models/_sample/model.py",
+  "design_language_version": "0.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1619.492,
+  "weight_g": 16.778,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 24.0,
+    "y": 12.0,
+    "z": 6.0
+  },
+  "surface_area_mm2": 1067.952,
+  "mesh": {
+    "triangles": 584,
+    "watertight": true,
+    "volume_mm3": 1619.5
+  },
+  "params": {
+    "length": 24.0,
+    "width": 12.0,
+    "height": 6.0,
+    "bar_width": 1.5,
+    "bar_depth": 0.8,
+    "slot_length": 6.0,
+    "slot_width": 2.0,
+    "chamfer": 0.4
+  }
+}

@@ -1,0 +1,8 @@
+# Model pipeline dependencies. Install with:
+#   python -m pip install -r tools/requirements.txt
+# Tested on Python 3.13. CadQuery wheels exist for Windows, macOS (Intel and
+# Apple silicon) and Linux on Python 3.10 to 3.13.
+cadquery==2.8.0
+trimesh==5.2.2
+numpy==2.5.5
+pillow==13.0.0
