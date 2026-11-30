@@ -41,7 +41,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 
 | ID | Item | Output | Needs | Who | Wave | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [A1](tasks/A1-hallmarking-summary.md) | Hallmarking summary | `research/A1-hallmarking.md` | none | agent | 2 | greenlit |
+| [A1](tasks/A1-hallmarking-summary.md) | Hallmarking summary | `research/A1-hallmarking.md` | none | agent | 2 | review |
 | [A2](tasks/A2-online-consumer-law-summary.md) | Online consumer law summary | `research/A2-consumer-law.md` | none | agent | any | proposed |
 | [A3](tasks/A3-product-safety-summary.md) | Product safety summary | `research/A3-product-safety.md` | none | agent | any | proposed |
 | [A4](tasks/A4-tax-and-structure-summary.md) | Tax and structure summary | `research/A4-tax-structure.md` | none | agent | any | proposed |
