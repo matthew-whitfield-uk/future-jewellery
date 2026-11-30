@@ -1,0 +1,9 @@
+# Git LFS rules for binary and large model files. See docs/git-lfs.md.
+# Renders (PNG) stay in normal git so they show inline in pull requests.
+*.step filter=lfs diff=lfs merge=lfs -text
+*.stp  filter=lfs diff=lfs merge=lfs -text
+*.stl  filter=lfs diff=lfs merge=lfs -text
+*.glb  filter=lfs diff=lfs merge=lfs -text
+*.3dm  filter=lfs diff=lfs merge=lfs -text
+*.obj  filter=lfs diff=lfs merge=lfs -text
+*.plasticity filter=lfs diff=lfs merge=lfs -text

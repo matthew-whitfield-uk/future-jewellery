@@ -11,7 +11,6 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 | ID | Item | Wave | Who |
 | --- | --- | --- | --- |
 | [B2](tasks/B2-reference-board.md) | Reference board | 1 | agent |
-| [B5a](tasks/B5a-model-pipeline.md) | Model pipeline | 1 | agent + Matt |
 | [A1](tasks/A1-hallmarking-summary.md) | Hallmarking summary | 2 | agent |
 | [B8](tasks/B8-print-options.md) | Print options | 2 | agent |
 | [C1](tasks/C1-maker-longlist.md) | Maker longlist | 2 | agent |
@@ -30,7 +29,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 | [B2](tasks/B2-reference-board.md) | Reference board | `references/board.md` | none | agent | 1 | proposed |
 | [B3](tasks/B3-bar-study-on-the-monolith.md) | Bar study on the Monolith | `models/monolith/bar-study/, docs/bar-study.md` | B5b | agent + Matt | 3 | proposed |
 | [B4](tasks/B4-concept-variants-for-gate-1.md) | Concept variants for Gate 1 | `models/<piece>/variants/, docs/gate-1.md` | B3, B5b, B5c, B5d, B10 | agent + Matt | 5 | proposed |
-| [B5a](tasks/B5a-model-pipeline.md) | Model pipeline | `tools/, models/_sample/` | none | agent + Matt | 1 | proposed |
+| [B5a](tasks/B5a-model-pipeline.md) | Model pipeline | `tools/, models/_sample/` | none | agent + Matt | 1 | review |
 | [B5b](tasks/B5b-monolith-ring-v0.md) | Monolith ring v0 | `models/monolith/` | B1, B5a | agent + Matt | 2 | proposed |
 | [B5c](tasks/B5c-core-pendant-v0.md) | Core pendant v0 | `models/core/` | B1, B5a, B3 | agent + Matt | 4 | proposed |
 | [B5d](tasks/B5d-hull-cuff-v0.md) | Hull cuff v0 | `models/hull/` | B1, B5a, B3 | agent + Matt | 4 | proposed |
