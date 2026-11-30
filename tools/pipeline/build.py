@@ -79,6 +79,9 @@ def mesh_of(shape: cq.Shape) -> trimesh.Trimesh:
     v = np.array([p.toTuple() for p in verts], float)
     mesh = trimesh.Trimesh(vertices=v, faces=np.array(tris, int), process=True)
     mesh.merge_vertices(digits_vertex=6)
+    # A rounded corner can tessellate to zero-area triangles; drop them so the mesh stays closed.
+    mesh.update_faces(mesh.nondegenerate_faces())
+    mesh.remove_unreferenced_vertices()
     mesh.fix_normals()
     return mesh
 
@@ -115,20 +118,53 @@ def write_step(shape: cq.Shape, path: Path, name: str):
     path.write_text(text, encoding="utf-8")
 
 
-def write_glb(mesh: trimesh.Trimesh, path: Path):
-    m = mesh.copy()
-    # Millimetres, Z up -> glTF metres, Y up.
-    m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
-    m.apply_scale(0.001)
-    m.visual = trimesh.visual.TextureVisuals(
-        material=trimesh.visual.material.PBRMaterial(
-            name="silver-brushed",
-            baseColorFactor=[0.97, 0.96, 0.95, 1.0],
-            metallicFactor=1.0,
-            roughnessFactor=0.35,
+def meshes_by_finish(shape: cq.Shape, model, params: dict) -> dict[str, trimesh.Trimesh]:
+    """Split the surface into one mesh per finish, using the model's finish_of(face, **params).
+
+    finish_of returns "bar" for mirror faces (the bar and the primary chamfers)
+    and "body" for everything else. A model without finish_of gets one "body" mesh.
+    """
+    finish_of = getattr(model, "finish_of", None)
+    groups: dict[str, list] = {}
+    for face in shape.Faces():
+        name = finish_of(face, **params) if finish_of else "body"
+        verts, tris = face.tessellate(LINEAR_TOLERANCE_MM, ANGULAR_TOLERANCE_RAD)
+        if not tris:
+            continue
+        v = np.array([p.toTuple() for p in verts], float)
+        groups.setdefault(name, []).append(trimesh.Trimesh(vertices=v, faces=np.array(tris, int), process=False))
+    out = {}
+    for name in sorted(groups, key=lambda n: (n != "body", n)):
+        m = trimesh.util.concatenate(groups[name])
+        m.merge_vertices(digits_vertex=6)
+        out[name] = m
+    return out
+
+
+# glTF materials, one per finish. The viewer (B6) looks the meshes up by name.
+FINISH_MATERIALS = {
+    "body": dict(name="silver-brushed", roughnessFactor=0.35),
+    "bar": dict(name="silver-mirror", roughnessFactor=0.05),
+}
+
+
+def write_glb(meshes: dict[str, trimesh.Trimesh], path: Path):
+    """One named mesh per finish ("body", and "bar" when the model has one)."""
+    scene = trimesh.Scene()
+    for name, mesh in meshes.items():
+        m = mesh.copy()
+        # Millimetres, Z up -> glTF metres, Y up.
+        m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+        m.apply_scale(0.001)
+        m.visual = trimesh.visual.TextureVisuals(
+            material=trimesh.visual.material.PBRMaterial(
+                baseColorFactor=[0.97, 0.96, 0.95, 1.0],
+                metallicFactor=1.0,
+                **FINISH_MATERIALS.get(name, FINISH_MATERIALS["body"]),
+            )
         )
-    )
-    path.write_bytes(trimesh.exchange.gltf.export_glb(trimesh.Scene(m)))
+        scene.add_geometry(m, node_name=name, geom_name=name)
+    path.write_bytes(trimesh.exchange.gltf.export_glb(scene))
 
 
 def build_piece(piece_dir: Path, out_dir: Path | None = None, renders: bool = True) -> list[dict]:
@@ -158,7 +194,7 @@ def build_piece(piece_dir: Path, out_dir: Path | None = None, renders: bool = Tr
         weight_name = "weight.json" if single else f"{variant}.weight.json"
         write_step(shape, out_dir / f"{variant}.step", variant)
         mesh.export(out_dir / f"{variant}.stl")
-        write_glb(mesh, out_dir / f"{variant}.glb")
+        write_glb(meshes_by_finish(shape, model, params), out_dir / f"{variant}.glb")
 
         report = {
             "piece": model.NAME,
@@ -168,6 +204,9 @@ def build_piece(piece_dir: Path, out_dir: Path | None = None, renders: bool = Tr
             **measure(shape, mesh),
             "params": params,
         }
+        note = getattr(model, "VARIANT_NOTES", {}).get(variant)
+        if note:
+            report["note"] = note
         (out_dir / weight_name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
         if renders:

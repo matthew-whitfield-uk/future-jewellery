@@ -71,11 +71,29 @@ def build(**params):               # returns one CadQuery solid
 - Millimetres. Z is up. The front of the piece faces -Y.
 - `build()` must return exactly one solid. The pipeline stops if it gets more, or an invalid one.
 - With one variant, the weight file is `weight.json`. With several, each variant gets `<variant>.weight.json`.
+- `VARIANT_NOTES = {variant: "one line"}` is optional; the line is copied into the weight file as `note`.
 - `models/_sample/model.py` is a working example.
 
 ## Renders
 
 Renders come from a small software renderer in `tools/pipeline/render.py` (numpy, no GPU), so they look the same on any machine. Views: front (looking at the -Y face), side (the +X face), top, and three-quarter from front right and above. They are stills for a quick read on a phone; the browser viewer (B6) is for spinning and materials.
+
+## Photoreal renders
+
+The four PNG stills are drawings for measuring by eye. To see a piece as an object, ray trace it:
+
+```
+python -m pip install bpy                  # Blender as a Python module, about 400 MB, once
+python tools/build.py models/monolith      # writes the GLB files
+python tools/hero.py models/monolith       # renders/hero/<variant>-{hero,face,profile}.jpg
+python tools/sheet.py models/monolith      # renders/sheets/lineup.jpg and one strip per variant
+```
+
+`hero.py` reads the GLB, so it shows exactly what the viewer shows. It takes about a minute per image on four CPU cores. `--only <variant>` renders one variant, `--views hero` one view.
+
+## Finishes
+
+A model may define `finish_of(face, **params)`, returning `"bar"` for mirror-polished faces (the bar and the primary chamfers) and `"body"` for brushed ones. The GLB then holds one mesh per finish, named `body` and `bar`, which the viewer and `hero.py` use to show the two finishes. Without it the GLB holds a single `body` mesh.
 
 ## Binary files
 
