@@ -2,7 +2,7 @@
 id: B2
 title: Reference board
 workstream: B
-status: proposed
+status: greenlit
 owner: agent
 wave: 1
 depends_on: none
