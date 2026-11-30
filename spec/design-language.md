@@ -1,10 +1,10 @@
 # Design language
 
-**Version 1.0, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+**Version 1.1, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
 
 The numbers live in [`params.yaml`](params.yaml), which every model reads as its defaults. This file says what they mean and how sure we are.
 
-![Section through a slab at the default values, drawn to scale](defaults-section.svg)
+![Section through a slab at the default values, drawn to scale: rounded body, crisp bar](defaults-section.svg)
 
 ## How this file is used
 
@@ -48,8 +48,8 @@ The mood: futuristic and architectural. Single-block materials, bar lights, heav
 | One bar | A single straight channel or slot per piece, constant width, the same width on every piece | 1 bar, 1.5 mm wide | Strong as an idea; width untested | B3, B10 |
 | Bar depth | A recessed channel deep enough to catch light, shallow enough to leave the wall | 0.8 mm (a through slot ignores this) | Untested | B3 |
 | Where the bar stops | Short of the edge, so the block stays whole. The Monolith and the Hull override this: their bar runs edge to edge. | 2 mm from the edge | Untested | B10 |
-| Two finishes | Brushed body, mirror polish only inside the bar and on the chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
-| Flat planes, right angles | One chamfer size across the range; sharp inside corners | Chamfer 0.4 mm; inside radius 0 | Untested | B10, C2 |
+| Two finishes | Brushed body, mirror polish only inside the bar and on the primary chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
+| Soft by default, sharp where it matters | Rounded edges and flow are the default. Crisp angled edges are kept for the primary features (the lips of the bar and the edges framing the face that carries it), so they read against the soft edges | Edge radius 1.0 mm; inside corners 0.5 mm; primary chamfer 0.4 mm, one size across the range | Strong as an idea (Matt, PR #3); sizes untested | B10, C2 |
 | Shared grid | Main dimensions are multiples of one step, so the pieces share proportions | 0.5 mm | Untested | B10 |
 | Visible mass | Any slab seen edge-on looks structural, not sheet-like | At least 3 mm | Reasoned (Matt asked for mass; the number is a guess) | B10 |
 | Marks designed in | Hallmark and serial number on a hidden face at a fixed place | Inside the ring block's underside; back of the Core; inside of the Hull | Untested | B5b-d, C7 |
@@ -80,6 +80,7 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | Whether curves ever appear | B10 (one departure with a curve), then Matt at Gate 1 |
 | Colour, stones and inlay are out today. That is a starting position, not a verdict. | B3 (the inlay variant) |
 | Whether 0.4 mm chamfers survive polishing and still read as crisp | C6 finish trial |
+| How soft the default radius is, and which edges count as primary on each piece | B10, then each piece in B5b-d |
 | Real thresholds for wall, hallmark zone, ring band and cuff opening | A1, C2 |
 | Weight caps that keep a 60% margin | C3 |
 
@@ -89,3 +90,4 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | --- | --- | --- | --- |
 | 0.1 | 30 Nov 2026 | First written, from the project plan | Starting point; nothing reviewed visually yet |
 | 1.0 | 30 Nov 2026 | Numbers moved to `params.yaml`, marked fixed or style. Fixed constraints given assumed thresholds (wall 0.8, edge break 0.2, hallmark zone 8 x 2.5, ring band 1.6, cuff gap 25 mm). Added defaults for where the bar stops (2 mm), inside corners (sharp), finish names, weight caps and a default ring size. A confidence scale was added and each open question now names the item that settles it. The 0.1 starting values (grid, bar, chamfer, slab edge, finish) are unchanged. | B1. Models need numbers to read and checks need to know whether to fail or warn. Still nothing reviewed visually. |
+| 1.1 | 30 Nov 2026 | "Flat planes, right angles" became "Soft by default, sharp where it matters": edges are rounded by default (radius 1.0 mm, inside corners 0.5 mm) and the 0.4 mm chamfer is kept for primary edges only. | Matt on PR #3: prefers border radius on most edges, with angles for the primary items and for contrast. |

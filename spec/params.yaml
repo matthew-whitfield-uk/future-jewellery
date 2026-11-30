@@ -1,6 +1,6 @@
 # Parameters every model reads as defaults.
 #
-# Matches spec/design-language.md version 1.0. Units are millimetres and grams.
+# Matches spec/design-language.md version 1.1. Units are millimetres and grams.
 #
 # Each parameter has:
 #   value       the default
@@ -17,7 +17,7 @@
 # A piece may override any parameter, fixed ones included, but a fixed override
 # should cite the source that allows it (a maker, the assay office).
 
-language_version: "1.0"
+language_version: "1.1"
 
 # Physical constants. Defined here once; every script imports them from this file.
 constants:
@@ -51,7 +51,7 @@ fixed:
     kind: fixed
     confidence: assumed
     applies_to: every edge that can touch skin
-    note: No knife edges on skin. The default chamfer (0.4) clears this with room.
+    note: No knife edges on skin. The default edge radius (1.0) and primary chamfer (0.4) both clear this.
     settled_by: B7, then wear tests in B9
   hallmark_zone:
     value: { length: 8.0, width: 2.5 }
@@ -115,12 +115,29 @@ style:
     confidence: strong
     note: One bar per piece. Whether some pieces carry no bar at all is an open question.
     settled_by: Matt, B10
+  edge_treatment:
+    value: { default: radius, primary: chamfer }
+    unit: none
+    kind: style
+    confidence: strong
+    note: >-
+      Matt, PR #3 review: rounded edges and flow are the default; crisp angled
+      edges are kept for the primary features of a piece, for contrast. Primary
+      means the lips of the bar and the edges framing the face that carries it.
+    settled_by: Matt
+  edge_radius:
+    value: 1.0
+    unit: mm
+    kind: style
+    confidence: untested
+    note: Default outer edge radius. How soft is a guess to be found by eye.
+    settled_by: B10
   chamfer:
     value: 0.4
     unit: mm
     kind: style
     confidence: untested
-    note: One size on every edge across the range. Mirror polished.
+    note: Primary edges only (see edge_treatment). One size across the range. Mirror polished.
     settled_by: B10
   min_slab_edge:
     value: 3.0
@@ -130,12 +147,12 @@ style:
     note: Visible thickness of any slab seen edge-on. Matt wants the mass to show; the number is a guess.
     settled_by: B10
   inner_corner_radius:
-    value: 0.0
+    value: 0.5
     unit: mm
     kind: style
     confidence: untested
-    note: Sharp inside corners read as cut from a billet. A maker may need a small radius; that becomes a per-piece override.
-    settled_by: C2
+    note: Inside corners follow the soft default. The inside corners of the bar stay sharp as a primary feature, unless a maker needs a radius.
+    settled_by: B10, C2
   finishes:
     value:
       body: brushed      # fine, one direction, along the longest dimension
