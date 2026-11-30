@@ -2,7 +2,7 @@
 id: B1
 title: Design language v1 and parameters
 workstream: B
-status: proposed
+status: in-progress
 owner: agent
 wave: 1
 depends_on: none
