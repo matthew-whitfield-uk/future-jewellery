@@ -31,7 +31,8 @@ Three variants of each piece, side by side, so Matt can choose one each.
 ## Done when
 
 - [ ] Nine variants. Each differs in a way that can be said in one line.
-- [ ] All nine pass the spec.
+- [ ] For each piece, two variants follow the current direction and one is a labelled departure.
+- [ ] All nine meet the four fixed constraints.
 - [ ] `docs/gate-1.md` shows renders, weight and estimated silver cost per variant, with the silver price, its source and date stated.
 - [ ] Nothing is chosen for Matt.
 

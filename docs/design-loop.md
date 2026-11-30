@@ -10,7 +10,19 @@ How a piece gets from an agent's first model to a design Matt has frozen. Every 
    - Mark options keep or kill where the item offers several.
    - Open the STEP file in Plasticity, change it, and export it to `plasticity/<piece>/`.
 3. **Agent revises.** Comments become numbered changes. Each is applied, or answered with the reason it was not. The PR is updated with new renders and weights.
-4. **Matt merges** when the round is good enough to build on. Merging marks the item done.
+4. **The language learns.** The agent works out what the feedback says about taste in general, not only about this piece, and proposes the edit to `spec/design-language.md` in the same PR. Matt can accept it, change it or strike it.
+5. **Matt merges** when the round is good enough to build on. Merging marks the item done.
+
+## Taste comes first
+
+The design language is a record of what Matt has liked so far. It is not a test the designs must pass.
+
+- Review is visual. Renders lead every PR, and a reaction like "too fussy" or "this one, but heavier" is enough to act on.
+- Every set of options includes at least one that breaks a guideline on purpose, labelled as a departure, so the direction keeps being tested.
+- If Matt likes a departure, the guideline changes. If he tweaks a model in Plasticity in a way the guidelines would not allow, the guidelines are what get updated.
+- Only four things are fixed: makeable, wearable, hallmarkable, and free of other people's marks.
+- Pieces may differ from each other. If the line stops reading as a line, the agent says so and shows it side by side; Matt decides whether that matters.
+- When the direction shifts enough to change the work ahead, the agent proposes new or changed task cards. Nothing in the backlog is locked.
 
 ## Who owns the geometry
 

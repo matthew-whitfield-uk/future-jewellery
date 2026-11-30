@@ -18,7 +18,7 @@ The first real piece: the Monolith ring as a parametric model.
 ## Inputs
 
 - `CLAUDE.md`, `docs/plan.md` (The first three products)
-- `spec/design-spec.md`, `spec/params.yaml`
+- `spec/design-language.md`, `spec/params.yaml`
 
 ## Output
 
@@ -27,7 +27,8 @@ The first real piece: the Monolith ring as a parametric model.
 ## Done when
 
 - [ ] Ring size is a parameter, with UK sizes mapped to inner diameter and the source of the mapping linked.
-- [ ] The model obeys the spec, with a placeholder channel for the bar until B3 decides the method.
+- [ ] The model follows the current direction, with a placeholder channel for the bar until B3 decides the method.
+- [ ] Renders come first in the PR. Any parameter that differs from the defaults is listed with its reason.
 - [ ] Weight at a mid size is 15 to 18 g, or the PR explains why not.
 - [ ] All pipeline outputs are committed for two sizes.
 

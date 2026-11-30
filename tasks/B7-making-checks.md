@@ -30,7 +30,8 @@ An automatic check that a model can be made and sold.
 
 - [ ] Runs on any STEP file, whether generated or exported from Plasticity.
 - [ ] Checks minimum section thickness, weight against the cap, ring inner diameter against size, bar depth against body thickness, and a flat hidden zone big enough for the hallmark.
-- [ ] Writes a pass or fail report in markdown.
+- [ ] Fixed constraints fail the check. Style guidelines only warn, and a warning never blocks Matt's own file.
+- [ ] Writes the report in markdown.
 - [ ] Thresholds live in `params.yaml` and are marked assumed until a maker (C2) and the assay research (A1) confirm them.
 - [ ] A manual checklist covers what code cannot check, such as sprue position and shrinkage, for the maker to confirm.
 

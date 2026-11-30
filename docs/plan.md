@@ -14,7 +14,7 @@ Three silver pieces go from brief to hallmarked samples by about mid-April 2027,
 
 ## Design language
 
-Every piece is one block of silver carrying one bar of light. The rules and starting values are in `CLAUDE.md`. The mood is futuristic and architectural: single-block materials, bar lights, heavy and quiet. References that can be named are architecture, lighting, industrial design, Bjorn Weckstrom's 1969 Space Silver, and the weight and quiet of Sophie Buhai. Film names, logos, props and quotes are never used.
+The current direction is one block of silver carrying one bar of light. The guidelines and starting values are in `spec/design-language.md`. They are guidelines, not rules: Matt reviews by eye and the language changes as the pieces are refined. The mood is futuristic and architectural: single-block materials, bar lights, heavy and quiet. References that can be named are architecture, lighting, industrial design, Bjorn Weckstrom's 1969 Space Silver, and the weight and quiet of Sophie Buhai. Film names, logos, props and quotes are never used.
 
 ## The first three products
 

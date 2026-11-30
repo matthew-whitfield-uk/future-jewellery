@@ -10,7 +10,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 
 | ID | Item | Wave | Who |
 | --- | --- | --- | --- |
-| [B1](tasks/B1-design-spec-v1.md) | Design spec v1 | 1 | agent |
+| [B1](tasks/B1-design-language-v1-and-parameters.md) | Design language v1 and parameters | 1 | agent |
 | [B2](tasks/B2-reference-board.md) | Reference board | 1 | agent |
 | [B5a](tasks/B5a-model-pipeline.md) | Model pipeline | 1 | agent + Matt |
 | [A1](tasks/A1-hallmarking-summary.md) | Hallmarking summary | 2 | agent |
@@ -27,7 +27,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 
 | ID | Item | Output | Needs | Who | Wave | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [B1](tasks/B1-design-spec-v1.md) | Design spec v1 | `spec/design-spec.md, spec/params.yaml` | none | agent | 1 | proposed |
+| [B1](tasks/B1-design-language-v1-and-parameters.md) | Design language v1 and parameters | `spec/design-language.md, spec/params.yaml` | none | agent | 1 | proposed |
 | [B2](tasks/B2-reference-board.md) | Reference board | `references/board.md` | none | agent | 1 | proposed |
 | [B3](tasks/B3-bar-study-on-the-monolith.md) | Bar study on the Monolith | `models/monolith/bar-study/, docs/bar-study.md` | B5b | agent + Matt | 3 | proposed |
 | [B4](tasks/B4-concept-variants-for-gate-1.md) | Concept variants for Gate 1 | `models/<piece>/variants/, docs/gate-1.md` | B3, B5b, B5c, B5d, B10 | agent + Matt | 5 | proposed |

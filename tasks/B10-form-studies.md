@@ -30,7 +30,8 @@ A fast taste test that finds Matt's proportions before any real piece is modelle
 
 - [ ] Twelve block studies, each changing one named variable from a baseline: block proportion, bar position, bar length, chamfer size or edge thickness.
 - [ ] A contact sheet with one render per study, the variable changed and the weight.
-- [ ] A drafted set of changes to `params.yaml`, not yet applied.
+- [ ] At least three of the twelve are departures that break a guideline on purpose, each labelled with the guideline it breaks.
+- [ ] After Matt marks them: proposed edits to `spec/design-language.md` and `params.yaml` that reflect his choices, with a change-log line.
 
 ## Matt decides
 
