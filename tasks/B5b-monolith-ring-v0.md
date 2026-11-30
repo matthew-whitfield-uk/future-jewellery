@@ -2,7 +2,7 @@
 id: B5b
 title: Monolith ring v0
 workstream: B
-status: proposed
+status: in-progress
 owner: agent + Matt
 wave: 2
 depends_on: B1, B5a
