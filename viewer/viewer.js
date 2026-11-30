@@ -5,6 +5,7 @@
 // else is the brushed body.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 
 const MM = 1000; // GLB is in metres; the scene works in millimetres.
@@ -128,7 +129,8 @@ async function show(entry, piece) {
     const matName = Array.isArray(o.material) ? '' : o.material?.name || '';
     const kind = MIRROR_NAME.test(o.name) || MIRROR_NAME.test(matName) ? 'bar' : 'body';
     o.castShadow = true;
-    if (o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+    // Sharp edges stay sharp, curved faces stay smooth (the file's own normals are averaged across edges).
+    o.geometry = toCreasedNormals(o.geometry, THREE.MathUtils.degToRad(35));
     parts.push({ mesh: o, kind });
   });
   scene.add(root);
