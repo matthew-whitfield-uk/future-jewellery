@@ -2,7 +2,7 @@
 id: C1
 title: Maker longlist
 workstream: C
-status: proposed
+status: greenlit
 owner: agent
 wave: 2
 depends_on: none
