@@ -56,7 +56,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 
 | ID | Item | Output | Needs | Who | Wave | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [C1](tasks/C1-maker-longlist.md) | Maker longlist | `makers/makers.md` | none | agent | 2 | greenlit |
+| [C1](tasks/C1-maker-longlist.md) | Maker longlist | `makers/makers.md` | none | agent | 2 | review |
 | [C2](tasks/C2-quote-packs.md) | Quote packs | `makers/quote-pack/` | B4, C1 | agent + Matt | later | proposed |
 | [C3](tasks/C3-cost-model.md) | Cost model | `costs/` | C1 | agent | later | proposed |
 | [C4](tasks/C4-sample-order-sheet.md) | Sample order sheet | `makers/sample-order.md` | B9, C3 | agent + Matt | later | proposed |
