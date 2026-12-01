@@ -1,6 +1,6 @@
 # Design language
 
-**Version 1.1, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+**Version 1.2, 1 December 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
 
 The numbers live in [`params.yaml`](params.yaml), which every model reads as its defaults. This file says what they mean and how sure we are.
 
@@ -11,6 +11,7 @@ The numbers live in [`params.yaml`](params.yaml), which every model reads as its
 - Agents follow the current direction by default, so the pieces hold together as a line.
 - Agents are expected to test it. Any item that offers options includes at least one that deliberately departs from a guideline, labelled as a departure and saying which guideline it breaks.
 - Nothing Matt draws, tweaks or asks for is refused or "corrected" because it breaks a guideline.
+- Review images show a piece worn (on a hand, a wrist, a chain) wherever they can. A bare block is hard to judge.
 - After every review, the agent proposes edits to this file that reflect what the feedback implies, in the same pull request. Matt approves them by merging. Each change gets a line in the change log.
 - Models are not rebuilt when this file changes unless Matt asks. Each model records the version it was built against.
 
@@ -45,11 +46,12 @@ The mood: futuristic and architectural. Single-block materials, bar lights, heav
 | Guideline | What it means today | Default | How sure | Settled by |
 | --- | --- | --- | --- | --- |
 | One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts. The Core's chain passes through the body. | A plain statement | Strong | |
-| One bar | A single straight channel or slot per piece, constant width, the same width on every piece | 1 bar, 1.5 mm wide | Strong as an idea; width untested | B3, B10 |
+| Simple form, one considered cut | The form stays simple. Its one feature is an indentation that looks machined on purpose: placed with care, crisp, nothing decorative beside it | A plain statement | Strong (Matt, 1 Dec) | |
+| One bar | That indentation is, today, a single straight channel or slot per piece, constant width, the same width on every piece | 1 bar, 1.5 mm wide | Strong as an idea; width and placement untested | B3, B10, B5b |
 | Bar depth | A recessed channel deep enough to catch light, shallow enough to leave the wall | 0.8 mm (a through slot ignores this) | Untested | B3 |
 | Where the bar stops | Short of the edge, so the block stays whole. The Monolith and the Hull override this: their bar runs edge to edge. | 2 mm from the edge | Untested | B10 |
 | Two finishes | Brushed body, mirror polish only inside the bar and on the primary chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
-| Soft by default, sharp where it matters | Rounded edges and flow are the default. Crisp angled edges are kept for the primary features (the lips of the bar and the edges framing the face that carries it), so they read against the soft edges | Edge radius 1.0 mm; inside corners 0.5 mm; primary chamfer 0.4 mm, one size across the range | Strong as an idea (Matt, PR #3); sizes untested | B10, C2 |
+| Soft by default, sharp where it matters | Rounded edges and flow are the default. Crisp angled edges are kept for the primary features (the lips of the bar and the edges framing the face that carries it), so they read against the soft edges. Where one mass turns into another (a ring's face into its band), it flows: a taper or a curve, not a step | Edge radius 1.0 mm; inside corners 0.5 mm; primary chamfer 0.4 mm, one size across the range | Strong as an idea (Matt, PR #3); sizes untested | B10, C2 |
 | Shared grid | Main dimensions are multiples of one step, so the pieces share proportions | 0.5 mm | Untested | B10 |
 | Visible mass | Any slab seen edge-on looks structural, not sheet-like | At least 3 mm | Reasoned (Matt asked for mass; the number is a guess) | B10 |
 | Marks designed in | Hallmark and serial number on a hidden face at a fixed place | Inside the ring block's underside; back of the Core; inside of the Hull | Untested | B5b-d, C7 |
@@ -64,7 +66,7 @@ From the plan. Any piece can override any default with a one-line reason in `par
 
 | Piece | Nominal size | Weight estimate | Cap | Overrides today |
 | --- | --- | --- | --- | --- |
-| Monolith ring | Block about 10 x 14 mm on a band | 15-18 g | 20 g | Bar runs across the whole block face |
+| Monolith ring | Block about 10 x 14 mm on a band. Matt's pick from the first round is the square 12 x 12 mm signet, bar centred (PR #10); the numbers move once he picks a taper | 15-18 g | 20 g | Bar runs across the whole block face |
 | Core pendant | Slab about 30 x 12 x 5 mm | 18-22 g | 24 g | None |
 | Hull cuff | One flat bar bent open; size set in B5d | 35-45 g | 50 g | Bar runs the full length |
 
@@ -76,6 +78,8 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | --- | --- |
 | How the bar is made: polished channel, through slot, or inlay | B3 |
 | Proportions: how tall, how thick, how much bar, where the bar stops | B10 |
+| Where the bar sits on the ring's face: across the finger, along it, inset, wider, or carried round the band | B5b round 2 (PR #10), then B3 |
+| How the ring's face comes down to its band: straight taper, one curve, or swept shoulders | B5b round 2 (PR #10) |
 | Whether every piece needs a bar, or some carry the line by mass alone | B10 (one study without a bar), then Matt at Gate 1 |
 | Whether curves ever appear | B10 (one departure with a curve), then Matt at Gate 1 |
 | Colour, stones and inlay are out today. That is a starting position, not a verdict. | B3 (the inlay variant) |
@@ -91,3 +95,4 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | 0.1 | 30 Nov 2026 | First written, from the project plan | Starting point; nothing reviewed visually yet |
 | 1.0 | 30 Nov 2026 | Numbers moved to `params.yaml`, marked fixed or style. Fixed constraints given assumed thresholds (wall 0.8, edge break 0.2, hallmark zone 8 x 2.5, ring band 1.6, cuff gap 25 mm). Added defaults for where the bar stops (2 mm), inside corners (sharp), finish names, weight caps and a default ring size. A confidence scale was added and each open question now names the item that settles it. The 0.1 starting values (grid, bar, chamfer, slab edge, finish) are unchanged. | B1. Models need numbers to read and checks need to know whether to fail or warn. Still nothing reviewed visually. |
 | 1.1 | 30 Nov 2026 | "Flat planes, right angles" became "Soft by default, sharp where it matters": edges are rounded by default (radius 1.0 mm, inside corners 0.5 mm) and the 0.4 mm chamfer is kept for primary edges only. | Matt on PR #3: prefers border radius on most edges, with angles for the primary items and for contrast. |
+| 1.2 | 1 Dec 2026 | Added "Simple form, one considered cut" above "One bar". "Soft by default" now says masses flow into each other by taper or curve, not a step. The Monolith's starting point notes the square 12 x 12 signet with a centred bar. Two open questions added: where the bar sits on the ring, and how the face comes down to the band. Review images show a piece worn where they can. No numbers changed. | Matt, 1 Dec: prefers simple design with well machined, considered indentations and the rest flowing through radius; picked the square signet, asked for the line centred and a more elegant taper; a bare block is hard to judge without a hand. |

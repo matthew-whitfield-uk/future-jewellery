@@ -6,7 +6,8 @@
 
 For every <variant>.glb in the piece folder this writes three views to
 renders/hero/: <variant>-hero.jpg (three-quarter), -face.jpg (looking down on
-the bar face) and -profile.jpg (through the ring). The mesh named "bar" is
+the bar face) and -profile.jpg (through the ring). `--views worn` adds
+<variant>-worn.jpg, the ring on a plain mannequin hand. The mesh named "bar" is
 mirror polished and "body" is brushed, matching the design language.
 
 Needs Blender's Python module, which is not in tools/requirements.txt because
@@ -38,6 +39,7 @@ VIEWS = {
     "hero": ((1.5, -2.0, 1.9), 85),
     "face": ((0.35, -0.9, 2.6), 85),
     "profile": ((0.0, -3.0, 0.35), 100),
+    "worn": ((1.25, -2.3, 2.35), 70),      # on a plain mannequin hand, for scale
 }
 
 
@@ -135,6 +137,52 @@ def studio(floor_z: float, reach: float):
         look_at(e, (0, 0, 0))
 
 
+def mannequin(half: Vector, band_mm: float = 2.3):
+    """A plain clay hand: the ring finger through the ring, its neighbours and the back of the hand.
+
+    It is there for scale and for how the ring sits, not as a likeness. The finger is sized
+    from the ring itself (outer width less a typical band), so it fills the hole.
+    """
+    mat = bpy.data.materials.new("clay")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (0.17, 0.145, 0.13, 1)
+    bsdf.inputs["Roughness"].default_value = 0.72
+    rf = half.x - band_mm * 0.001 * SCALE - 0.01        # finger radius, just inside the hole
+    axis_z = -half.z + half.x                            # the hole's centre line
+    parts = []
+
+    def finger(x, tip_y, knuckle_y, radius, drop=0.0):
+        length = knuckle_y - tip_y
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=radius, depth=length,
+                                            location=(x, (tip_y + knuckle_y) / 2, axis_z - drop),
+                                            rotation=(math.pi / 2, 0, 0))
+        parts.append(bpy.context.object)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=radius,
+                                             location=(x, tip_y, axis_z - drop), scale=(1, 1.25, 1))
+        parts.append(bpy.context.object)
+
+    gap = 2 * rf + 0.42
+    finger(0.0, -6.6, 2.2, rf)
+    finger(-gap, -7.4, 2.2, rf * 1.04, 0.05)
+    finger(gap, -5.0, 2.0, rf * 0.9, 0.12)
+    finger(-2 * gap, -6.2, 2.0, rf * 1.0, 0.2)
+    # Back of the hand: a rounded slab behind the knuckles.
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-gap / 2, 6.2, axis_z + 0.02),
+                                    scale=(4 * gap + 0.3, 9.0, 2 * rf * 1.12))
+    slab = bpy.context.object
+    bevel = slab.modifiers.new("round", "BEVEL")
+    bevel.width = rf * 1.05
+    bevel.segments = 16
+    parts.append(slab)
+    for o in parts:
+        o.data.materials.append(mat)
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+        o.hide_render = True
+    return parts
+
+
 def load(glb: Path):
     bpy.ops.import_scene.gltf(filepath=str(glb))
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name != "Plane"]
@@ -176,10 +224,16 @@ def render_piece(glb: Path, out_dir: Path, views, samples=SAMPLES):
     cam = bpy.data.objects.new("cam", cam_data)
     bpy.context.scene.collection.objects.link(cam)
     bpy.context.scene.camera = cam
+    hand = mannequin(half)
     glint = emitter("bar-light", (0, 0, 10), (0, 0, 0), (1.8 * reach, 1.8 * reach), 0)
     paths = []
     for view in views:
         position, lens = VIEWS[view]
+        for part in hand:
+            part.hide_render = view != "worn"
+        floor = bpy.data.objects.get("Plane")
+        if floor:      # the hand hangs in the air, so drop the floor away under it
+            floor.location.z = -half.z - (6 * reach if view == "worn" else 0)
         cam_data.lens = lens
         cam_data.sensor_width = 36
         cam.location = Vector(position) * reach * 2.9
@@ -206,7 +260,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("piece", type=Path, help="piece folder, e.g. models/monolith")
     parser.add_argument("--only", nargs="*", help="variant names to render (default: all)")
-    parser.add_argument("--views", nargs="*", default=list(VIEWS), choices=list(VIEWS))
+    parser.add_argument("--views", nargs="*", default=["hero", "face", "profile"], choices=list(VIEWS))
     parser.add_argument("--samples", type=int, default=SAMPLES)
     parser.add_argument("--out", type=Path, help="output folder (default: <piece>/renders/hero)")
     args = parser.parse_args(argv)

@@ -92,7 +92,13 @@ OVERRIDES = {
     "block_wall": "3.0: the block's upright side is the slab edge the eye reads, so it sits at the visible-mass minimum.",
 }
 
+PARAMS["bar_angle"] = 0.0          # degrees the bar is turned on the face (45 = corner to corner on a square)
+PARAMS["bar_wrap"] = False         # True: the channel carries on round the whole ring
+PARAMS["taper_style"] = "straight" # "straight" sides, or "curve": one S-curve from the face to the band
+PARAMS["shoulder_sweep"] = False   # True: the shoulders sweep in with a concave curve, seen from the front
 PARAMS["edge_style"] = "radius"   # "radius" (soft by default) or "chamfer" (the sharp departure)
+
+_SIGNET = {"block_across": 12.0, "block_along": 12.0}
 
 VARIANTS = {
     # The v0 proposal, at two sizes.
@@ -108,6 +114,20 @@ VARIANTS = {
     "monolith-gate": {"shoulder": "slab", "block_across": 22.0, "block_along": 7.0, "block_top": 3.0,
                       "band_thickness": 2.0},
     "monolith-offset": {"block_across": 12.0, "block_along": 12.0, "bar_offset": 3.0},
+    # Round 2 (Matt, 1 Dec): the square signet with the bar centred, in several placements...
+    "monolith-signet-across": {**_SIGNET},
+    "monolith-signet-along": {**_SIGNET, "bar_axis": "short"},
+    "monolith-signet-inset": {**_SIGNET, "bar_end_margin": 2.0},
+    "monolith-signet-diagonal": {**_SIGNET, "bar_angle": 45.0},
+    "monolith-signet-wide": {**_SIGNET, "bar_width": 3.0, "bar_depth": 0.6},
+    "monolith-signet-orbit": {**_SIGNET, "bar_wrap": True},
+    # ...and smoother ways down from the face to the band.
+    "monolith-signet-flare": {**_SIGNET, "block_wall": 1.0, "taper_style": "curve", "taper_end": -11.0},
+    "monolith-signet-curve": {**_SIGNET, "block_wall": 1.5, "taper_style": "curve", "taper_end": -4.0},
+    "monolith-signet-sweep": {**_SIGNET, "block_wall": 1.5, "block_top": 5.0, "taper_style": "curve",
+                              "taper_end": -4.0, "shoulder_sweep": True},
+    "monolith-signet-slim": {**_SIGNET, "block_wall": 1.5, "block_top": 5.0, "taper_style": "curve",
+                             "taper_end": -2.0, "shoulder_sweep": True, "band_width": 4.0},
     # Departures. Each breaks a named guideline on purpose.
     "monolith-soft": {"edge_radius": 1.4, "corner_radius": 3.0, "belt_radius": 4.0, "face_edge": "radius",
                       "band_thickness": 2.4, "bar_lip_chamfer": 0.2},
@@ -124,6 +144,16 @@ VARIANT_NOTES = {
     "monolith-bridge": "Low and wide: the band is as wide as the block, so the ring reads as one bent slab.",
     "monolith-gate": "A flat slab with the finger hole cut through it; the bar runs the full 22 mm across the top.",
     "monolith-offset": "Square 12 x 12 mm block with the bar pushed to one side.",
+    "monolith-signet-across": "Square 12 x 12 mm signet, bar centred, running across the finger.",
+    "monolith-signet-along": "The same, bar centred and running along the finger.",
+    "monolith-signet-inset": "Bar centred, stopping 2 mm short of each edge so the face stays whole.",
+    "monolith-signet-diagonal": "Bar centred, corner to corner.",
+    "monolith-signet-wide": "Bar centred, twice as wide (3 mm) and shallower (0.6 mm).",
+    "monolith-signet-orbit": "The centred bar carries on down the shoulders and all the way round the band.",
+    "monolith-signet-flare": "Taper: almost no upright wall; one long curve runs from under the face to the palm.",
+    "monolith-signet-curve": "Taper: the sides fall from the face to the band in one S-curve.",
+    "monolith-signet-sweep": "Taper: S-curve sides, and the shoulders sweep in with a concave curve seen from the front.",
+    "monolith-signet-slim": "Taper: the sweep again, drawn down to a slim 4 mm band.",
     "monolith-soft": "DEPARTURE from 'sharp where it matters': the bar face is rounded too; only the bar stays crisp.",
     "monolith-sharp": "DEPARTURE from 'soft by default': every outside edge is a 0.4 mm chamfer, no radii.",
 }
@@ -140,20 +170,49 @@ def _fillet_vertices(sketch, points, radius, tol=1e-4):
     return sketch.reset()
 
 
-def _taper_body(p, ri, ro, zt):
-    hx = p["block_across"] / 2
-    # The upright side must end above the band's own circle, or there is no shoulder to draw.
-    zs = max(zt - p["block_wall"], math.sqrt(max(ro * ro - hx * hx, 0.0)) + 0.3)
-    hx, hy, hw = p["block_across"] / 2, p["block_along"] / 2, p["band_width"] / 2
-    depth = max(p["block_along"], p["block_across"]) + 10
-
+def _front_solid(p, ro, zt, hx, zs, depth):
+    """The silhouette seen looking through the ring, extruded along the finger."""
+    if p["shoulder_sweep"] and hx < ro - 0.5:
+        # Concave shoulders: an arc that leaves the block side upright and lands tangent on the band.
+        r = (hx * hx + zs * zs - ro * ro) / (2 * (ro - hx))
+        if r > 0.3:
+            cx = hx + r
+            k = ro / (ro + r)
+            tx, tz = cx * k, zs * k                      # where the arc meets the band circle
+            a0, a1 = math.pi, math.atan2(-zs, -cx) % (2 * math.pi)
+            am = (a0 + a1) / 2
+            mx, mz = cx + r * math.cos(am), zs + r * math.sin(am)
+            outline = (cq.Workplane("XZ").moveTo(-hx, zt).lineTo(hx, zt).lineTo(hx, zs)
+                       .threePointArc((mx, mz), (tx, tz)).threePointArc((0, -ro), (-tx, tz))
+                       .threePointArc((-mx, mz), (-hx, zs)).close())
+            return outline.extrude(depth, both=True)
     front = (cq.Sketch().arc((0, 0), ro, 0.0, 360.0)
              .segment((-hx, zs), (hx, zs)).segment((hx, zs), (hx, zt))
              .segment((hx, zt), (-hx, zt)).segment((-hx, zt), (-hx, zs)).hull())
     front = _fillet_vertices(front, [(-hx, zs), (hx, zs)], p["belt_radius"])
-    front_solid = cq.Workplane("XZ").placeSketch(front).extrude(depth, both=True)
+    return cq.Workplane("XZ").placeSketch(front).extrude(depth, both=True)
+
+
+def _belt_height(p, ro, zt):
+    hx = p["block_across"] / 2
+    # The upright side must end above the band's own circle, or there is no shoulder to draw.
+    return max(zt - p["block_wall"], math.sqrt(max(ro * ro - hx * hx, 0.0)) + 0.3)
+
+
+def _taper_body(p, ri, ro, zt):
+    zs = _belt_height(p, ro, zt)
+    hx, hy, hw = p["block_across"] / 2, p["block_along"] / 2, p["band_width"] / 2
+    depth = max(p["block_along"], p["block_across"]) + 10
+    front_solid = _front_solid(p, ro, zt, hx, zs, depth)
 
     zl = min(p["taper_end"], zs - 0.5)
+    if p["taper_style"] == "curve" and hy - hw > 1e-6:
+        side_solid = (cq.Workplane("YZ").moveTo(-hy, zt).lineTo(hy, zt).lineTo(hy, zs)
+                      .spline([(hw, zl)], tangents=[(0, -1), (0, -1)], includeCurrent=True)
+                      .lineTo(hw, -ro - 2).lineTo(-hw, -ro - 2).lineTo(-hw, zl)
+                      .spline([(-hy, zs)], tangents=[(0, 1), (0, 1)], includeCurrent=True)
+                      .close().extrude(depth, both=True))
+        return front_solid.intersect(side_solid)
     pts = [(-hy, zt), (hy, zt), (hy, zs), (hw, zl), (hw, -ro - 2), (-hw, -ro - 2), (-hw, zl), (-hy, zs), (-hy, zt)]
     side = cq.Sketch().polygon(pts)
     if hy - hw > 1e-6:
@@ -233,7 +292,8 @@ def build(**p):
             return max(e.positionAt(0.0).z, e.positionAt(1.0).z) > zt - 1e-3
 
         # The four upright corners of the block first, then every other outside edge.
-        if p["shoulder"] != "slab":   # a slab has no block corners: its outline is one run of edges
+        # A slab or a swept shoulder has no separate block corners: the outline is one run of edges.
+        if p["shoulder"] != "slab" and not p["shoulder_sweep"]:
             body = soften(body, _Pick(lambda e: _is_upright(e) and reaches_top(e)), p["corner_radius"])
         body = soften(body, _Pick(lambda e: not _on_top(e, zt) and not _on_bore(e, ri)), p["edge_radius"])
     # Comfort edge on the finger hole: always a radius, because it is against skin.
@@ -244,19 +304,25 @@ def build(**p):
 
     # The bar: one straight channel across the block face.
     along_x = (p["block_across"] >= p["block_along"]) == (p["bar_axis"] == "long")
-    run = p["block_across"] if along_x else p["block_along"]
+    turn = (0.0 if along_x else 90.0) + p["bar_angle"]
+    run = math.hypot(p["block_across"], p["block_along"]) if p["bar_angle"] else (
+        p["block_across"] if along_x else p["block_along"])
     length = run - 2 * p["bar_end_margin"] if p["bar_end_margin"] > 0 else run + 4
     w, d, lip = p["bar_width"], p["bar_depth"], p["bar_lip_chamfer"]
     # Section of the channel: a slot with chamfered lips, drawn across the bar.
     section = [(-w / 2, -d), (w / 2, -d), (w / 2, -lip), (w / 2 + lip, 0), (w / 2 + lip, 1),
                (-w / 2 - lip, 1), (-w / 2 - lip, 0), (-w / 2, -lip)]
-    if along_x:
-        cutter = cq.Workplane("YZ").polyline(section).close().extrude(length / 2, both=True)
-        cutter = cutter.translate((0, p["bar_offset"], zt))
-    else:
-        cutter = cq.Workplane("XZ").polyline(section).close().extrude(length / 2, both=True)
-        cutter = cutter.translate((p["bar_offset"], 0, zt))
+    cutter = cq.Workplane("YZ").polyline(section).close().extrude(length / 2, both=True)
+    cutter = cutter.translate((0, p["bar_offset"], 0)).rotate((0, 0, 0), (0, 0, 1), turn).translate((0, 0, zt))
     body = body.cut(cutter)
+    if p["bar_wrap"] and p["shoulder"] == "taper":
+        # Carry the channel on round the ring: a slice the width of the bar, minus the same
+        # silhouette drawn bar_depth smaller.
+        hx = p["block_across"] / 2
+        zs = _belt_height(p, ro, zt)
+        inner = _front_solid(p, ro - d, zt - d, hx - d, zs, 30)
+        slice_ = cq.Workplane("XY").box(80, w, 80).translate((0, p["bar_offset"], 0))
+        body = body.cut(slice_.cut(inner))
 
     # Hallmark flat: hidden inside the ring, under the block, long side along the finger.
     hl, hw = p["hallmark_length"], p["hallmark_width"]
@@ -272,6 +338,10 @@ def finish_of(face, **p):
     zt = ri + p["block_top"]
     c = face.Center()
     bb = face.BoundingBox()
+    if p["bar_wrap"]:
+        half = p["bar_width"] / 2 + 1e-3
+        if bb.ymin >= p["bar_offset"] - half and bb.ymax <= p["bar_offset"] + half:
+            return "bar"
     if bb.zmax <= zt + 1e-4 and bb.zmin >= zt - max(p["bar_depth"], p["chamfer"]) - 1e-4 and bb.zmax - bb.zmin < 1.0:
         n = face.normalAt(c)
         flat_top = abs(n.z) > 0.999 and abs(c.z - zt) < 1e-4

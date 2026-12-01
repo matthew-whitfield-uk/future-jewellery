@@ -5,7 +5,11 @@
 
 Writes to <piece>/renders/sheets/:
     lineup.jpg          every variant's three-quarter view in one grid, with name and weight
-    <variant>.jpg       one strip per variant: three-quarter, bar face, profile
+    <variant>.jpg       one strip per variant, of whichever views were rendered:
+                        three-quarter, bar face, profile, on the hand
+
+--match, --view and --name make further lineups, e.g. the round 2 signets on the hand:
+    python tools/sheet.py models/monolith --match signet --view worn --name signet-worn
 """
 from __future__ import annotations
 
@@ -17,7 +21,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-VIEWS = ["hero", "face", "profile"]
+VIEWS = ["hero", "face", "profile", "worn"]
 TILE = 640
 INK = (236, 236, 238)
 DIM = (150, 152, 158)
@@ -53,6 +57,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("piece", type=Path)
     parser.add_argument("--columns", type=int, default=3)
+    parser.add_argument("--match", default="", help="only variants whose name contains this go in the lineup")
+    parser.add_argument("--exclude", default="", help="variants whose name contains this stay out of the lineup")
+    parser.add_argument("--view", default="hero", help="which view the lineup shows")
+    parser.add_argument("--name", default="lineup", help="file name of the lineup, without .jpg")
     parser.add_argument("--skip", nargs="*", default=[], help="variants to leave out of the lineup")
     args = parser.parse_args(argv)
     hero = args.piece / "renders" / "hero"
@@ -65,28 +73,29 @@ def main(argv=None) -> int:
         return 1
 
     for v in names:
-        strip = Image.new("RGB", (TILE * len(VIEWS), TILE), GROUND)
-        for i, view in enumerate(VIEWS):
-            f = hero / f"{v}-{view}.jpg"
-            if f.exists():
-                strip.paste(Image.open(f).resize((TILE, TILE), Image.LANCZOS), (i * TILE, 0))
+        have = [view for view in VIEWS if (hero / f"{v}-{view}.jpg").exists()]
+        strip = Image.new("RGB", (TILE * len(have), TILE), GROUND)
+        for i, view in enumerate(have):
+            strip.paste(Image.open(hero / f"{v}-{view}.jpg").resize((TILE, TILE), Image.LANCZOS), (i * TILE, 0))
         r = reports[v]
         bb = r["bounding_box_mm"]
         _label(ImageDraw.Draw(strip), (0, 0), v.split("-", 1)[-1],
                f"{r['weight_g']:.1f} g  ·  {bb['x']:.0f} x {bb['y']:.0f} x {bb['z']:.0f} mm")
         strip.save(out / f"{v}.jpg", quality=88, optimize=True)
 
-    lineup = [v for v in names if v not in args.skip]
+    lineup = [v for v in names if v not in args.skip and args.match in v
+              and not (args.exclude and args.exclude in v)
+              and (hero / f"{v}-{args.view}.jpg").exists()]
     cols = args.columns
     rows = -(-len(lineup) // cols)
     sheet = Image.new("RGB", (TILE * cols, TILE * rows), GROUND)
     draw = ImageDraw.Draw(sheet)
     for i, v in enumerate(lineup):
         x, y = (i % cols) * TILE, (i // cols) * TILE
-        sheet.paste(Image.open(hero / f"{v}-hero.jpg").resize((TILE, TILE), Image.LANCZOS), (x, y))
+        sheet.paste(Image.open(hero / f"{v}-{args.view}.jpg").resize((TILE, TILE), Image.LANCZOS), (x, y))
         _label(draw, (x, y), v.split("-", 1)[-1], f"{reports[v]['weight_g']:.1f} g")
-    sheet.save(out / "lineup.jpg", quality=88, optimize=True)
-    print(out / "lineup.jpg")
+    sheet.save(out / f"{args.name}.jpg", quality=88, optimize=True)
+    print(out / f"{args.name}.jpg")
     return 0
 
 

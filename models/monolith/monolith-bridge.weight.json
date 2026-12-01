@@ -45,6 +45,10 @@
     "bar_lip_chamfer": 0.4,
     "hallmark_length": 8.0,
     "hallmark_width": 2.5,
+    "bar_angle": 0.0,
+    "bar_wrap": false,
+    "taper_style": "straight",
+    "shoulder_sweep": false,
     "edge_style": "radius"
   },
   "note": "Low and wide: the band is as wide as the block, so the ring reads as one bent slab."
