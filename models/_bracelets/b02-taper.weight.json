@@ -1,0 +1,27 @@
+{
+  "piece": "bracelets",
+  "variant": "b02-taper",
+  "source": "models/_bracelets/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 5515.289,
+  "weight_g": 57.138,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.199,
+    "y": 18.0,
+    "z": 48.037
+  },
+  "surface_area_mm2": 4981.598,
+  "mesh": {
+    "triangles": 90666,
+    "watertight": false,
+    "volume_mm3": 5512.094
+  },
+  "params": {
+    "style": "taper",
+    "form": "bracelet"
+  }
+}

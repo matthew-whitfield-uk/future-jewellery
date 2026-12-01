@@ -28,12 +28,15 @@ from pipeline.build import load_model, to_solid  # noqa: E402
 TILE = (720, 960)
 SAMPLES = 160
 SCALE = 0.1          # scene units per millimetre
+FORM_SCALE = {"bracelet": 0.047}   # bigger pieces are shrunk to sit in the same lights
+WRIST_HEIGHT = 42.0  # mm, centre of the wrist above the floor in a worn view
 TURN = 36            # degrees the piece is turned away from the camera
 # form: {view: (turn about the vertical axis, camera height over distance, aim height in mm,
 #               strength of the general lights: seen from above a ring catches far more of them)}
 VIEWS = {
     "pendant": {"front": (TURN, 0.30, 17.2, 1.0), "back": (TURN + 180, 0.30, 17.2, 1.0)},
     "ring": {"front": (TURN + 22, 0.62, 13.0, 0.5)},
+    "bracelet": {"worn": (-52, 0.85, 50.0, 0.6), "solo": (TURN + 22, 0.62, 26.0, 0.5)},
 }
 DISTANCE = 26.0
 GENERAL = []        # (light name, base strength) of the lights that reach the brushed faces
@@ -194,32 +197,64 @@ def setup_scene():
     return sc, cam
 
 
-def aim(cam, aim_mm, slope):
+def aim(cam, aim_mm, slope, scale=SCALE):
     from mathutils import Vector
-    z = aim_mm * SCALE
+    z = aim_mm * scale
     cam.location = Vector((0, -DISTANCE, DISTANCE * slope + z))
     direction = Vector((0, 0, z)) - cam.location
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
 
-def add_piece(verts, tris, mats, materials, turn_deg):
+def arm_form(turn_deg, scale):
+    """A plain forearm and hand shape, so a bracelet is seen worn and at scale."""
+    import bpy
+    import cadquery as cq
+    import numpy as np
+    sections = [(-150, 84, 72), (-70, 70, 58), (-22, 58.5, 46.5), (0, 56.5, 44.5), (22, 59, 43), (60, 82, 34), (110, 90, 28), (150, 84, 24)]
+    wp = cq.Workplane("XZ").workplane(offset=-sections[0][0]).ellipse(sections[0][1] / 2, sections[0][2] / 2)
+    for (y0, _, _), (y1, a, b) in zip(sections, sections[1:]):
+        wp = wp.workplane(offset=-(y1 - y0)).ellipse(a / 2, b / 2)
+    solid = wp.loft(combine=True).val()
+    v, t = solid.tessellate(0.05, 0.1)
+    verts = np.array([p.toTuple() for p in v], float)
+    verts[:, 2] += WRIST_HEIGHT
+    mesh = bpy.data.meshes.new("arm")
+    mesh.from_pydata((verts * scale).tolist(), [], [tuple(x) for x in t])
+    for f in mesh.polygons:
+        f.use_smooth = True
+    m = bpy.data.materials.new("arm")
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (0.30, 0.235, 0.20, 1)
+    bsdf.inputs["Roughness"].default_value = 0.62
+    mesh.materials.append(m)
+    obj = bpy.data.objects.new("arm", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.rotation_euler = (0, 0, math.radians(turn_deg))
+    return obj
+
+
+def add_piece(verts, tris, mats, materials, turn_deg, scale=SCALE, worn=False):
     """Two objects, brushed and mirror, so the light card can be shown to the mirror faces only."""
     import bpy, bmesh
     v = verts.copy()
-    v[:, 2] -= v[:, 2].min()                      # stand it on the floor
-    v[:, :2] -= (v[:, :2].min(axis=0) + v[:, :2].max(axis=0)) / 2
+    if worn:
+        v[:, 2] += WRIST_HEIGHT                   # on the arm form
+    else:
+        v[:, 2] -= v[:, 2].min()                  # stand it on the floor
+        v[:, :2] -= (v[:, :2].min(axis=0) + v[:, :2].max(axis=0)) / 2
     objs = []
     for index, collection in ((0, "pieces"), (1, "mirrors")):
         faces = [t for t, m in zip(tris, mats) if m == index]
         if not faces:
             continue
         mesh = bpy.data.meshes.new("piece")
-        mesh.from_pydata((v * SCALE).tolist(), [], faces)
+        mesh.from_pydata((v * scale).tolist(), [], faces)
         mesh.materials.append(materials[index])
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.delete(bm, geom=[x for x in bm.verts if not x.link_faces], context="VERTS")
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4 * scale)
         for f in bm.faces:
             f.smooth = True
         for e in bm.edges:
@@ -256,8 +291,12 @@ def render_all(piece_dir, prefixes):
             for light, base in GENERAL:
                 node = bpy.data.objects[light].active_material.node_tree.nodes["Emission"]
                 node.inputs["Strength"].default_value = base * level
-            aim(cam, aim_mm, slope)
-            obj = add_piece(verts, tris, mats, materials, turn)
+            form = params.get("form", "pendant")
+            scale = FORM_SCALE.get(form, SCALE) * (0.86 if view == "worn" else 1.0)
+            aim(cam, aim_mm, slope, scale)
+            obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view == "worn"))
+            if view == "worn":
+                obj.append(arm_form(turn, scale))
             sc.render.filepath = str(out / f"{name}-{view}.png")
             bpy.ops.render.render(write_still=True)
             for o in obj:
@@ -279,7 +318,12 @@ def contact_sheets(piece_dir):
         return json.loads((piece_dir / f"{name}.weight.json").read_text())["weight_g"]
 
     rows = model.sheet()
-    if any(r[5] == "ring" for r in rows):
+    if any(r[5] == "bracelet" for r in rows):
+        cells = [dict(code=code, title=title_, words=words, breaks=breaks,
+                      images=[f"{name}-worn.png", f"{name}-solo.png"], weights=[f"{weight(name):.0f} g"])
+                 for name, code, title_, words, breaks, form in rows]
+        sheets = {"contact-sheet.png": ("B10 round 2  ·  bracelets, worn and on their own", cells)}
+    elif any(r[5] == "ring" for r in rows):
         # one cell per style: pendant and ring
         by_code = {}
         for name, code, title, words, breaks, form in rows:
@@ -306,8 +350,10 @@ def contact_sheets(piece_dir):
         img = Image.new("RGB", (W, H), (16, 16, 18))
         d = ImageDraw.Draw(img)
         d.text((pad, 20), title, font=font(40, True), fill=(240, 240, 240))
-        d.text((pad, 72), "One camera and one scale throughout. Brushed body, mirror bar and chamfers. "
-                          "Orange = deliberate departure from the design language.",
+        lead = ("Left: worn on a wrist form. Right: on its own. Brushed body, mirror indentation. "
+                if per_cell == 2 and "bracelets" in title else
+                "One camera and one scale throughout. Brushed body, mirror bar and chamfers. ")
+        d.text((pad, 72), lead + "Orange = deliberate departure from the design language.",
                font=font(20), fill=(170, 170, 175))
         for i, c in enumerate(cells):
             x = pad + (i % cols) * (cw + pad)

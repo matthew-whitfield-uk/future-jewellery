@@ -6,7 +6,7 @@ status: review
 owner: agent + Matt
 wave: 2
 depends_on: B1, B5a
-output: models/_studies/, models/_concepts/, docs/form-studies.md
+output: models/_studies/, models/_concepts/, models/_bracelets/, docs/form-studies.md
 ---
 
 # B10: Form studies
@@ -39,6 +39,13 @@ A fast taste test that finds Matt's proportions before any real piece is modelle
 Matt greenlit this card early and asked for breadth: "variants in a range of different styles ... lots of high quality visual options will allow me to use intuition to pick". So the card now has a second part.
 
 - [ ] A broad set of style concepts in `models/_concepts/`, far apart from each other, each shown as a pendant and as a ring, with studio-quality renders side by side.
+
+## Round 2, 1 Dec 2026
+
+Matt's round 1 feedback is in `feedback/_studies/round-1.md`: rings are better served by B4 and B5b, the pendants did not land, shift to bracelets, show pieces worn, and keep designs simple with considered machined indentations on a flowing body.
+
+- [ ] Twelve bracelet concepts in `models/_bracelets/`, each rendered worn on a wrist form and on its own.
+- [ ] Design language 1.2 proposed from the feedback.
 
 ## Matt decides
 

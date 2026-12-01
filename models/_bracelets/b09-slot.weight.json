@@ -1,0 +1,27 @@
+{
+  "piece": "bracelets",
+  "variant": "b09-slot",
+  "source": "models/_bracelets/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 5293.652,
+  "weight_g": 54.842,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.999,
+    "y": 15.002,
+    "z": 48.872
+  },
+  "surface_area_mm2": 4512.721,
+  "mesh": {
+    "triangles": 89872,
+    "watertight": false,
+    "volume_mm3": 5290.11
+  },
+  "params": {
+    "style": "slot",
+    "form": "bracelet"
+  }
+}

@@ -1,6 +1,6 @@
 # Design language
 
-**Version 1.1, 30 November 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+**Version 1.2, 1 December 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
 
 The numbers live in [`params.yaml`](params.yaml), which every model reads as its defaults. This file says what they mean and how sure we are.
 
@@ -12,6 +12,7 @@ The numbers live in [`params.yaml`](params.yaml), which every model reads as its
 - Agents are expected to test it. Any item that offers options includes at least one that deliberately departs from a guideline, labelled as a departure and saying which guideline it breaks.
 - Nothing Matt draws, tweaks or asks for is refused or "corrected" because it breaks a guideline.
 - After every review, the agent proposes edits to this file that reflect what the feedback implies, in the same pull request. Matt approves them by merging. Each change gets a line in the change log.
+- Every design item shows the piece worn, on a hand, wrist or neck form, as well as on its own. A piece on a blank background cannot be judged for size.
 - Models are not rebuilt when this file changes unless Matt asks. Each model records the version it was built against.
 
 ## How sure we are
@@ -45,11 +46,11 @@ The mood: futuristic and architectural. Single-block materials, bar lights, heav
 | Guideline | What it means today | Default | How sure | Settled by |
 | --- | --- | --- | --- | --- |
 | One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts. The Core's chain passes through the body. | A plain statement | Strong | |
-| One bar | A single straight channel or slot per piece, constant width, the same width on every piece | 1 bar, 1.5 mm wide | Strong as an idea; width untested | B3, B10 |
+| Considered indentations | A simple body with a small number of machined indentations (a channel, a slot, a pocket, a notch), each placed with intent, crisp-edged and the same family across the line. One is the default; more only if each earns its place. Never texture or pattern. | 1 by default; channel 1.5 mm wide | Strong as an idea (Matt, 1 Dec 2026); count and sizes untested | B10 round 2, B3 |
 | Bar depth | A recessed channel deep enough to catch light, shallow enough to leave the wall | 0.8 mm (a through slot ignores this) | Untested | B3 |
 | Where the bar stops | Short of the edge, so the block stays whole. The Monolith and the Hull override this: their bar runs edge to edge. | 2 mm from the edge | Untested | B10 |
 | Two finishes | Brushed body, mirror polish only inside the bar and on the primary chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
-| Soft by default, sharp where it matters | Rounded edges and flow are the default. Crisp angled edges are kept for the primary features (the lips of the bar and the edges framing the face that carries it), so they read against the soft edges | Edge radius 1.0 mm; inside corners 0.5 mm; primary chamfer 0.4 mm, one size across the range | Strong as an idea (Matt, PR #3); sizes untested | B10, C2 |
+| Soft by default, sharp where it matters | The body flows: generous radii, swelling and tapering forms, no hard corners on the outside. Crisp edges belong to the machined indentations and their lips, so they read against the soft body | Edge radius 1.0 mm or more; inside corners 0.5 mm; primary chamfer 0.4 mm | Strong as an idea (Matt, PR #3 and 1 Dec 2026); sizes untested | B10, C2 |
 | Shared grid | Main dimensions are multiples of one step, so the pieces share proportions | 0.5 mm | Untested | B10 |
 | Visible mass | Any slab seen edge-on looks structural, not sheet-like | At least 3 mm | Reasoned (Matt asked for mass; the number is a guess) | B10 |
 | Marks designed in | Hallmark and serial number on a hidden face at a fixed place | Inside the ring block's underside; back of the Core; inside of the Hull | Untested | B5b-d, C7 |
@@ -77,6 +78,7 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | How the bar is made: polished channel, through slot, or inlay | B3 |
 | Proportions: how tall, how thick, how much bar, where the bar stops | B10 |
 | Whether every piece needs a bar, or some carry the line by mass alone | B10 (one study without a bar), then Matt at Gate 1 |
+| Whether a pendant stays in the first three pieces. The slab pendants did not land (Matt, 1 Dec 2026); a bracelet may take its place | Matt, after B10 round 2 |
 | Whether curves ever appear | B10 (one departure with a curve), then Matt at Gate 1 |
 | Colour, stones and inlay are out today. That is a starting position, not a verdict. | B3 (the inlay variant) |
 | Whether 0.4 mm chamfers survive polishing and still read as crisp | C6 finish trial |
@@ -91,3 +93,4 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | 0.1 | 30 Nov 2026 | First written, from the project plan | Starting point; nothing reviewed visually yet |
 | 1.0 | 30 Nov 2026 | Numbers moved to `params.yaml`, marked fixed or style. Fixed constraints given assumed thresholds (wall 0.8, edge break 0.2, hallmark zone 8 x 2.5, ring band 1.6, cuff gap 25 mm). Added defaults for where the bar stops (2 mm), inside corners (sharp), finish names, weight caps and a default ring size. A confidence scale was added and each open question now names the item that settles it. The 0.1 starting values (grid, bar, chamfer, slab edge, finish) are unchanged. | B1. Models need numbers to read and checks need to know whether to fail or warn. Still nothing reviewed visually. |
 | 1.1 | 30 Nov 2026 | "Flat planes, right angles" became "Soft by default, sharp where it matters": edges are rounded by default (radius 1.0 mm, inside corners 0.5 mm) and the 0.4 mm chamfer is kept for primary edges only. | Matt on PR #3: prefers border radius on most edges, with angles for the primary items and for contrast. |
+| 1.2 | 1 Dec 2026 | "One bar" became "Considered indentations": a simple body with a few machined indentations placed with intent, one by default. "Soft by default" now says the body should flow, with crisp edges kept for the indentations. New review rule: every piece is shown worn. New open question: whether a pendant stays in the first three. No numbers changed. | Matt on B10 round 1: prefers simple designs with considered, well machined indentations and a body that flows on its radii; could not judge a block off the body; not a fan of the pendants. |

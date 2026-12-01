@@ -1,0 +1,27 @@
+{
+  "piece": "bracelets",
+  "variant": "b04-dash",
+  "source": "models/_bracelets/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4969.313,
+  "weight_g": 51.482,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.197,
+    "y": 16.0,
+    "z": 48.034
+  },
+  "surface_area_mm2": 4528.753,
+  "mesh": {
+    "triangles": 92600,
+    "watertight": false,
+    "volume_mm3": 4965.521
+  },
+  "params": {
+    "style": "dash",
+    "form": "bracelet"
+  }
+}
