@@ -1,0 +1,37 @@
+{
+  "piece": "studies",
+  "variant": "s03-thin",
+  "source": "models/_studies/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1018.192,
+  "weight_g": 10.548,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 12.0,
+    "y": 3.0,
+    "z": 30.0
+  },
+  "surface_area_mm2": 942.019,
+  "mesh": {
+    "triangles": 5648,
+    "watertight": false,
+    "volume_mm3": 1018.162
+  },
+  "params": {
+    "height": 30.0,
+    "width": 12.0,
+    "thickness": 3.0,
+    "edge_radius": 1.0,
+    "chamfer": 0.4,
+    "bar": true,
+    "bar_width": 1.5,
+    "bar_depth": 0.8,
+    "bar_offset": 0.0,
+    "bar_end_margin": 2.0,
+    "all_sharp": false,
+    "round_ends": false
+  }
+}
