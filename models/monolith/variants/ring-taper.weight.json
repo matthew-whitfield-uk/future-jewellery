@@ -1,0 +1,35 @@
+{
+  "piece": "ring",
+  "variant": "ring-taper",
+  "source": "models/monolith/variants/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1344.542,
+  "weight_g": 13.929,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 23.598,
+    "y": 9.704,
+    "z": 23.6
+  },
+  "surface_area_mm2": 1213.437,
+  "mesh": {
+    "triangles": 49232,
+    "watertight": true,
+    "volume_mm3": 1343.645
+  },
+  "params": {
+    "concept": "taper",
+    "ring_size": "P",
+    "dims": {
+      "base_thickness": 2.2,
+      "top_thickness": 3.6,
+      "width_base": 4.5,
+      "width_top": 10.0,
+      "rim_radius": 1.2,
+      "valley_depth": 0.9
+    }
+  }
+}

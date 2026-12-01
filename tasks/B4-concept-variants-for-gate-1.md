@@ -39,6 +39,7 @@ Three variants of each piece, side by side, so Matt can choose one each.
 ## Rounds
 
 - **Round 1, ring only (30 Nov 2026).** Matt pulled this forward before its dependencies were done, to see a broad spread of ring styles early. Nine ring concepts are in `models/monolith/variants/`, with a review page at `models/monolith/variants/README.md`. This round is exploration, not Gate 1: no silver cost, no `docs/gate-1.md`, and the pendant and cuff are untouched. After Matt's reaction the card goes back to `greenlit` for the remaining work, or is split if he prefers.
+- **Round 2, ring only (1 Dec 2026).** After Matt's first reaction: six simpler rings with one machined indentation each, and every ring shown on a mannequin hand. Feedback and what it became are in `feedback/ring/round-1.md`.
 
 ## Matt decides
 

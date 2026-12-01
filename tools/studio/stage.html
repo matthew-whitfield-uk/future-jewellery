@@ -180,10 +180,45 @@ scene.add(key);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ opacity: dark ? 0.55 : 0.22 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
+// A plain mannequin hand, palm down, so a ring can be judged worn. The ring sits on
+// the ring finger; the finger runs along +Z from the knuckle towards the camera.
+function mannequin() {
+  const clay = new THREE.MeshStandardMaterial({ color: dark ? 0x6f6c69 : 0x8f8a84, roughness: 0.95, metalness: 0, envMapIntensity: 0.22 });
+  const g = new THREE.Group();
+  const up = new THREE.Vector3(0, 1, 0);
+  const ball = (p, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 24), clay); m.position.copy(p); g.add(m); };
+  const limb = (a, b, ra, rb) => {
+    const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(rb, ra, d.length(), 48, 1, true), clay);
+    m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(up, d.clone().normalize()); g.add(m);
+    ball(a, ra); ball(b, rb);
+  };
+  // x offset, splay (degrees), radius at the ring position, length scale
+  const fingers = [[-47, -7, 8.9, 0.95], [-23.5, -3, 9.3, 1.06], [0, 0, 8.6, 1.0], [22.5, 6, 7.6, 0.8]];
+  for (const [x, splay, r, len] of fingers) {
+    const yaw = THREE.MathUtils.degToRad(splay), dir = (pitch) => new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    const y = r - 8.6;                                   // every finger rests on the same surface
+    const k = new THREE.Vector3(x - Math.sin(yaw) * 24, y + 1.5, -24);
+    const p1 = k.clone().addScaledVector(dir(0.03), 48 * len);
+    const p2 = p1.clone().addScaledVector(dir(0.20), 27 * len);
+    const p3 = p2.clone().addScaledVector(dir(0.42), 21 * len);
+    limb(k, p1, r * 1.04, r * 0.97); limb(p1, p2, r * 0.95, r * 0.86); limb(p2, p3, r * 0.84, r * 0.74);
+  }
+  const back = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), clay);
+  back.scale.set(47, 13.5, 52); back.position.set(-12, 3.5, -66); g.add(back);
+  const t0 = new THREE.Vector3(-52, -1, -78), t1 = new THREE.Vector3(-76, -3, -44), t2 = new THREE.Vector3(-84, -5, -16);
+  limb(t0, t1, 12, 10.5); limb(t1, t2, 10.2, 8.6);
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+const hand = mannequin();
+hand.visible = false;
+scene.add(hand);
+
 const camera = new THREE.PerspectiveCamera(16, 1, 1, 2000);
 const VIEWS = {
   hero: { az: 34, el: 30 }, front: { az: 0, el: 4 }, side: { az: 90, el: 4 },
   top: { az: 0, el: 72, exposure: 0.9, env: 0.3 }, back: { az: 146, el: 24 }, low: { az: 22, el: 12 },
+  worn: { az: 200, el: 52, hand: true, frame: 78, aim: [-12, 0, 2], env: 0.4 }, wornclose: { az: 30, el: 40, hand: true, frame: 27, aim: [0, 4, 4], env: 0.6 },
 };
 
 let root = null, loaded = null, box = new THREE.Box3();
@@ -213,9 +248,14 @@ window.shoot = async (glb, view) => {
 
   const v = VIEWS[view];
   const az = THREE.MathUtils.degToRad(v.az), el = THREE.MathUtils.degToRad(v.el);
-  const frame = +(q.get('frame') || 21);                 // half-height of the frame in mm; the same for every piece
+  const frame = v.frame || +(q.get('frame') || 21);                 // half-height of the frame in mm; the same for every piece
   const dist = frame / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const target = new THREE.Vector3(0, (box.min.y + box.max.y) / 2, 0);
+  // The finger goes through the ring's own centre, which is the model's origin.
+  hand.visible = !!v.hand;
+  hand.position.copy(root.position);
+  floor.position.y = v.hand ? root.position.y - 9.2 : 0;
+  if (v.hand) target.copy(root.position).add(new THREE.Vector3(...v.aim));
   camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist).add(target);
   camera.lookAt(target);
   renderer.toneMappingExposure = baseExposure * (v.exposure || 1);

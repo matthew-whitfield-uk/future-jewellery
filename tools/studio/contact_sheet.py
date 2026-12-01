@@ -6,9 +6,10 @@
 Reads notes.json (name, one line, follows or departure) and each variant's
 weight file, and writes into <folder>/studio/:
 
-    contact-sheet.jpg        every variant, hero view, light studio
-    contact-sheet-dark.jpg   the same on the dark studio
-    <variant>-sheet.jpg      hero, front and top of one variant
+    contact-sheet[-round-N].jpg   every variant of a round, hero view
+    contact-sheet[-round-N]-dark.jpg   the same on the dark studio, if shot
+    on-hand[-round-N].jpg         every variant of a round worn on the mannequin hand
+    <variant>-sheet.jpg           three views of one variant
 """
 import json
 import sys
@@ -50,16 +51,16 @@ def wrap(draw, text, fnt, width):
     return lines + [line]
 
 
-def sheet(folder, notes, weights, suffix, dark):
+def sheet(folder, notes, weights, suffix, dark, keys=None, name="contact-sheet", view="hero"):
     cell, cols, label = 760, 3, 190
-    keys = list(notes)
+    keys = keys or list(notes)
     rows = -(-len(keys) // cols)
     paper, ink, muted = ((16, 17, 19), (236, 236, 238), (150, 150, 156)) if dark else (PAPER, INK, MUTED)
     img = Image.new("RGB", (cols * cell, rows * (cell + label)), paper)
     draw = ImageDraw.Draw(img)
     for i, key in enumerate(keys):
         x, y = (i % cols) * cell, (i // cols) * (cell + label)
-        shot = still(folder, f"{key}-hero{suffix}").resize((cell, cell), Image.LANCZOS)
+        shot = still(folder, f"{key}-{view}{suffix}").resize((cell, cell), Image.LANCZOS)
         img.paste(shot, (x, y))
         n = notes[key]
         ty = y + cell + 14
@@ -69,19 +70,19 @@ def sheet(folder, notes, weights, suffix, dark):
                   fill=ACCENT if n["status"] == "departure" else muted, font=font(26))
         for k, line in enumerate(wrap(draw, n["line"], font(25), cell - 56)[:3]):
             draw.text((x + 28, ty + 62 + k * 33), line, fill=muted, font=font(25))
-    out = folder / "studio" / f"contact-sheet{suffix}.jpg"
+    out = folder / "studio" / f"{name}{suffix}.jpg"
     img.save(out, quality=90)
     return out
 
 
-def strip(folder, key, note, weight):
+def strip(folder, key, note, weight, views=("hero", "front", "top")):
     cell, head = 700, 96
     img = Image.new("RGB", (3 * cell, cell + head), PAPER)
     draw = ImageDraw.Draw(img)
     draw.text((28, 24), note["name"], fill=INK, font=font(44, True))
     draw.text((28 + draw.textlength(note["name"], font=font(44, True)) + 24, 38),
               f"{weight:.1f} g in 925   ·   {note['line']}", fill=MUTED, font=font(24))
-    for i, view in enumerate(("hero", "front", "top")):
+    for i, view in enumerate(views):
         shot = still(folder, f"{key}-{view}").resize((cell, cell), Image.LANCZOS)
         img.paste(shot, (i * cell, head))
     out = folder / "studio" / f"{key}-sheet.jpg"
@@ -93,11 +94,19 @@ def main():
     folder = Path(sys.argv[1])
     notes = json.loads((folder / "notes.json").read_text())
     weights = {k: json.loads((folder / f"{k}.weight.json").read_text())["weight_g"] for k in notes}
-    print(sheet(folder, notes, weights, "", False))
-    if list((folder / "studio").glob(f"{next(iter(notes))}-hero-dark.*")):
-        print(sheet(folder, notes, weights, "-dark", True))
-    for key, note in notes.items():
-        print(strip(folder, key, note, weights[key]))
+    rounds = sorted({n.get("round", 1) for n in notes.values()})
+    for r in rounds:
+        keys = [k for k, n in notes.items() if n.get("round", 1) == r]
+        tag = "" if r == 1 else f"-round-{r}"
+        print(sheet(folder, notes, weights, "", False, keys, f"contact-sheet{tag}"))
+        if list((folder / "studio").glob(f"{keys[0]}-hero-dark.*")):
+            print(sheet(folder, notes, weights, "-dark", True, keys, f"contact-sheet{tag}"))
+        if list((folder / "studio").glob(f"{keys[0]}-wornclose.*")):
+            print(sheet(folder, notes, weights, "", False, keys, f"on-hand{tag}", "wornclose"))
+        worn = bool(list((folder / "studio").glob(f"{keys[0]}-worn.*")))
+        for key in keys:
+            views = ("hero", "wornclose", "worn") if worn else ("hero", "front", "top")
+            print(strip(folder, key, notes[key], weights[key], views))
 
 
 if __name__ == "__main__":

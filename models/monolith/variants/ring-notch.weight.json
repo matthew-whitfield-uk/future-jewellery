@@ -1,0 +1,35 @@
+{
+  "piece": "ring",
+  "variant": "ring-notch",
+  "source": "models/monolith/variants/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1458.119,
+  "weight_g": 15.106,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 23.8,
+    "y": 8.0,
+    "z": 23.796
+  },
+  "surface_area_mm2": 1295.949,
+  "mesh": {
+    "triangles": 37096,
+    "watertight": true,
+    "volume_mm3": 1457.495
+  },
+  "params": {
+    "concept": "notch",
+    "ring_size": "P",
+    "dims": {
+      "band_thickness": 3.0,
+      "band_width": 8.0,
+      "rim_radius": 1.6,
+      "cutter_radius": 2.5,
+      "valley_depth": 0.9,
+      "turn_degrees": 18.0
+    }
+  }
+}
