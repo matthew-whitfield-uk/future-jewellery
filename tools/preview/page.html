@@ -31,6 +31,11 @@ canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: 
 .tools { position: absolute; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 button { font: inherit; color: inherit; }
 .tools button { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.tones { display: inline-flex; gap: 4px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; }
+.tones[hidden] { display: none; }
+.tones button { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.tones button[aria-pressed="true"] { border-color: var(--accent); }
+.tools button:disabled { opacity: 0.55; cursor: default; }
 .tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .rail { display: grid; gap: 4px; min-width: 0; }
 .rail h2 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 8px 0 2px; }
@@ -49,7 +54,7 @@ footer { color: var(--muted); font-size: 13px; max-width: 80ch; }
 <div class="wrap">
   <header>
     <h1>__HEADING__</h1>
-    <p>__INTRO__ Drag to turn, scroll or pinch to zoom. The body is brushed. Use the Line button to try finishes for the line.</p>
+    <p>__INTRO__ Drag to turn, scroll or pinch to zoom. The body is brushed. Use the Line button to try finishes for the line, and the swatches to change the skin tone.</p>
   </header>
   <div class="main">
     <div class="stage">
@@ -60,6 +65,8 @@ footer { color: var(--muted); font-size: 13px; max-width: 80ch; }
       <div class="tools">
         <button id="spin" aria-pressed="true">Spin</button>
         <button id="finish">Line: satin</button>
+        <button id="worn" aria-pressed="true">On a finger</button>
+        <span class="tones" id="tones" role="group" aria-label="Skin tone"></span>
         <button id="reset">Reset view</button>
       </div>
     </div>
@@ -176,9 +183,50 @@ const loader = new GLTFLoader(), cache = new Map();
 let current = null, token = 0;
 function applyFinish() {
   if (!current) return;
-  current.traverse((o) => { if (o.isMesh) o.material = o.userData.bar ? LINE[line][1] : brushed; });
-  $('finish').textContent = 'Line: ' + LINE[line][0];
+  // A line mesh named for a finish ("bar-satin", "bar-blasted") keeps that finish; a plain "bar" follows the button.
+  let fixed = false;
+  current.traverse((o) => {
+    if (!o.isMesh || o.material === skin) return;
+    const own = /satin/i.test(o.name) ? 0 : /blast/i.test(o.name) ? 1 : -1;
+    if (o.userData.bar && own >= 0) fixed = true;
+    o.material = !o.userData.bar ? brushed : LINE[own >= 0 ? own : line][1];
+  });
+  $('finish').disabled = fixed;
+  $('finish').textContent = fixed ? 'Line: as modelled' : 'Line: ' + LINE[line][0];
 }
+// A plain finger form through the ring, so a piece can be judged worn. It is sized from
+// the model's own hole: the smallest distance from any point to the axis through the origin.
+const TONES = [['Light', 0xf1d3bf], ['Fair', 0xe0b193], ['Medium', 0xc68d68], ['Tan', 0xa06a45], ['Brown', 0x74482c], ['Deep', 0x44291b]];
+const skin = new THREE.MeshPhysicalMaterial({ color: TONES[2][1], metalness: 0, roughness: 0.62, sheen: 0.4, sheenRoughness: 0.6, envMapIntensity: 0.55 });
+let worn = true, tone = 2;
+try { const t = +localStorage.getItem('tone'); if (t >= 0 && t < TONES.length && localStorage.getItem('tone') !== null) tone = t; worn = localStorage.getItem('worn') !== 'off'; } catch {}
+function fingerFor(root) {
+  let r2 = Infinity;
+  const v = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const p = o.geometry.attributes.position;
+    for (let i = 0; i < p.count; i += 7) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).sub(root.position); r2 = Math.min(r2, v.x * v.x + v.y * v.y); }
+  });
+  const r = Math.sqrt(r2) * 0.985, g = new THREE.Group();
+  // Knuckle end behind the ring, fingertip towards the viewer, with a slight taper.
+  const part = (geo, z, rx) => { const m = new THREE.Mesh(geo, skin); m.position.z = z; if (rx) m.rotation.x = rx; g.add(m); };
+  part(new THREE.CylinderGeometry(r * 0.95, r * 1.02, 46, 64, 1, true), 3, Math.PI / 2);
+  part(new THREE.SphereGeometry(r * 0.95, 48, 24), 26);
+  part(new THREE.SphereGeometry(r * 1.02, 48, 24), -20);
+  g.position.copy(root.position);
+  g.userData.finger = true;
+  return g;
+}
+function applyWorn() {
+  if (current && current.userData.finger) current.userData.finger.visible = worn;
+  skin.color.setHex(TONES[tone][1]);
+  $('worn').setAttribute('aria-pressed', worn);
+  $('tones').hidden = !worn;
+  [...$('tones').children].forEach((b, i) => b.setAttribute('aria-pressed', i === tone));
+}
+
 function home() { camera.position.set(64, 62, 96); controls.target.set(0, 0, 0); controls.update(); }
 async function show(i) {
   const c = CONCEPTS[i], mine = ++token;
@@ -201,13 +249,17 @@ async function show(i) {
       });
       const box = new THREE.Box3().setFromObject(root), mid = box.getCenter(new THREE.Vector3());
       root.position.sub(mid);
-      cache.set(c.key, root);
+      const holder = new THREE.Group();
+      holder.add(root);
+      holder.userData.finger = fingerFor(root);
+      holder.add(holder.userData.finger);
+      cache.set(c.key, holder);
     } catch (e) { if (mine === token) $('msg').textContent = 'This model could not be loaded.'; return; }
   }
   if (mine !== token) return;
   $('msg').hidden = true;
   if (current) scene.remove(current);
-  current = cache.get(c.key); scene.add(current); applyFinish();
+  current = cache.get(c.key); scene.add(current); applyFinish(); applyWorn();
 }
 
 const rail = $('rail');
@@ -221,6 +273,13 @@ CONCEPTS.forEach((c, i) => {
 $('spin').onclick = (e) => { controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute('aria-pressed', controls.autoRotate); };
 $('finish').onclick = () => { line = (line + 1) % LINE.length; try { localStorage.setItem('line', LINE[line][0]); } catch {} applyFinish(); };
 $('reset').onclick = home;
+TONES.forEach(([name, hex], i) => {
+  const b = document.createElement('button');
+  b.title = name; b.setAttribute('aria-label', name + ' skin tone'); b.style.background = '#' + hex.toString(16).padStart(6, '0');
+  b.onclick = () => { tone = i; try { localStorage.setItem('tone', i); } catch {} applyWorn(); };
+  $('tones').append(b);
+});
+$('worn').onclick = () => { worn = !worn; try { localStorage.setItem('worn', worn ? 'on' : 'off'); } catch {} applyWorn(); };
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { controls.autoRotate = false; $('spin').setAttribute('aria-pressed', false); }
 
 function resize() {
