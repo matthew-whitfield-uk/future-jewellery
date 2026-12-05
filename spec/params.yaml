@@ -1,6 +1,6 @@
 # Parameters every model reads as defaults.
 #
-# Matches spec/design-language.md version 2.0. Units are millimetres and grams.
+# Matches spec/design-language.md version 2.1. Units are millimetres and grams.
 #
 # Each parameter has:
 #   value       the default
