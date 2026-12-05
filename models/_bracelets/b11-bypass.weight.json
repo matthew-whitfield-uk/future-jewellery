@@ -1,0 +1,27 @@
+{
+  "piece": "bracelets",
+  "variant": "b11-bypass",
+  "source": "models/_bracelets/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 3204.239,
+  "weight_g": 33.196,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.997,
+    "y": 14.5,
+    "z": 48.82
+  },
+  "surface_area_mm2": 3029.61,
+  "mesh": {
+    "triangles": 111162,
+    "watertight": false,
+    "volume_mm3": 3201.129
+  },
+  "params": {
+    "style": "bypass",
+    "form": "bracelet"
+  }
+}

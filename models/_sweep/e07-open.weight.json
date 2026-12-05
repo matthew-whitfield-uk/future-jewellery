@@ -1,0 +1,28 @@
+{
+  "piece": "sweep",
+  "variant": "e07-open",
+  "source": "models/_sweep/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 3704.415,
+  "weight_g": 38.378,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.178,
+    "y": 13.706,
+    "z": 48.23
+  },
+  "surface_area_mm2": 4002.93,
+  "mesh": {
+    "triangles": 114246,
+    "watertight": true,
+    "volume_mm3": 3651.933
+  },
+  "params": {
+    "style": "open",
+    "form": "bracelet",
+    "line": "satin"
+  }
+}

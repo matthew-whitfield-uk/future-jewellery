@@ -1,0 +1,28 @@
+{
+  "piece": "dome",
+  "variant": "d01-lighter",
+  "source": "models/_dome/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4038.916,
+  "weight_g": 41.843,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.559,
+    "y": 13.0,
+    "z": 48.627
+  },
+  "surface_area_mm2": 4302.142,
+  "mesh": {
+    "triangles": 103580,
+    "watertight": false,
+    "volume_mm3": 3991.487
+  },
+  "params": {
+    "style": "lighter",
+    "form": "bracelet",
+    "line": "mirror"
+  }
+}

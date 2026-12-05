@@ -1,0 +1,33 @@
+{
+  "piece": "concepts",
+  "variant": "c13-rod-ring",
+  "source": "models/_concepts/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1360.33,
+  "weight_g": 14.093,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 21.899,
+    "y": 15.0,
+    "z": 27.297
+  },
+  "surface_area_mm2": 1335.996,
+  "mesh": {
+    "triangles": 41042,
+    "watertight": true,
+    "volume_mm3": 1359.999
+  },
+  "params": {
+    "style": "rod",
+    "form": "ring",
+    "height": 15.0,
+    "width": 8.0,
+    "thickness": 8.0,
+    "ring_inner_diameter": 17.9,
+    "band_thickness": 2.0,
+    "band_width": 6.0
+  }
+}

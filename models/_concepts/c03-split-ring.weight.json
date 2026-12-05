@@ -1,0 +1,33 @@
+{
+  "piece": "concepts",
+  "variant": "c03-split-ring",
+  "source": "models/_concepts/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1316.045,
+  "weight_g": 13.634,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 21.895,
+    "y": 14.0,
+    "z": 25.9
+  },
+  "surface_area_mm2": 1407.868,
+  "mesh": {
+    "triangles": 19648,
+    "watertight": false,
+    "volume_mm3": 1315.92
+  },
+  "params": {
+    "style": "split",
+    "form": "ring",
+    "height": 14.0,
+    "width": 10.0,
+    "thickness": 5.0,
+    "ring_inner_diameter": 17.9,
+    "band_thickness": 2.0,
+    "band_width": 6.0
+  }
+}

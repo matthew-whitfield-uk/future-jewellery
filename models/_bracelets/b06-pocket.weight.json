@@ -1,0 +1,27 @@
+{
+  "piece": "bracelets",
+  "variant": "b06-pocket",
+  "source": "models/_bracelets/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 6492.048,
+  "weight_g": 67.258,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.999,
+    "y": 18.0,
+    "z": 48.82
+  },
+  "surface_area_mm2": 5148.407,
+  "mesh": {
+    "triangles": 84174,
+    "watertight": false,
+    "volume_mm3": 6486.27
+  },
+  "params": {
+    "style": "pocket",
+    "form": "bracelet"
+  }
+}

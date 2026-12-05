@@ -1,0 +1,28 @@
+{
+  "piece": "hull",
+  "variant": "h08-ridge",
+  "source": "models/_hull/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4596.177,
+  "weight_g": 47.616,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 64.368,
+    "y": 14.0,
+    "z": 49.467
+  },
+  "surface_area_mm2": 4574.212,
+  "mesh": {
+    "triangles": 110420,
+    "watertight": false,
+    "volume_mm3": 4594.413
+  },
+  "params": {
+    "style": "ridge",
+    "form": "bracelet",
+    "line": "mirror"
+  }
+}

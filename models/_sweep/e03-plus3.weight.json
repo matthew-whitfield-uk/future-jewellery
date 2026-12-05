@@ -1,0 +1,28 @@
+{
+  "piece": "sweep",
+  "variant": "e03-plus3",
+  "source": "models/_sweep/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4287.972,
+  "weight_g": 44.423,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.179,
+    "y": 15.163,
+    "z": 48.234
+  },
+  "surface_area_mm2": 4225.498,
+  "mesh": {
+    "triangles": 112862,
+    "watertight": true,
+    "volume_mm3": 4209.785
+  },
+  "params": {
+    "style": "plus3",
+    "form": "bracelet",
+    "line": "mirror"
+  }
+}

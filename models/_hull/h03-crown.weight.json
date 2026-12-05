@@ -1,0 +1,28 @@
+{
+  "piece": "hull",
+  "variant": "h03-crown",
+  "source": "models/_hull/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4900.157,
+  "weight_g": 50.766,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.597,
+    "y": 12.0,
+    "z": 48.588
+  },
+  "surface_area_mm2": 4383.597,
+  "mesh": {
+    "triangles": 123200,
+    "watertight": false,
+    "volume_mm3": 4898.401
+  },
+  "params": {
+    "style": "crown",
+    "form": "bracelet",
+    "line": "mirror"
+  }
+}

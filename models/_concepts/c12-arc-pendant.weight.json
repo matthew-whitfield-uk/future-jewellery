@@ -1,0 +1,33 @@
+{
+  "piece": "concepts",
+  "variant": "c12-arc-pendant",
+  "source": "models/_concepts/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1894.576,
+  "weight_g": 19.628,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 13.0,
+    "y": 5.48,
+    "z": 30.0
+  },
+  "surface_area_mm2": 1164.488,
+  "mesh": {
+    "triangles": 14622,
+    "watertight": true,
+    "volume_mm3": 1893.636
+  },
+  "params": {
+    "style": "arc",
+    "form": "pendant",
+    "height": 30.0,
+    "width": 13.0,
+    "thickness": 5.5,
+    "ring_inner_diameter": 17.9,
+    "band_thickness": 2.0,
+    "band_width": 6.0
+  }
+}

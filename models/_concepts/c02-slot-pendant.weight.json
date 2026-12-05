@@ -1,0 +1,33 @@
+{
+  "piece": "concepts",
+  "variant": "c02-slot-pendant",
+  "source": "models/_concepts/model.py",
+  "design_language_version": "1.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 1591.835,
+  "weight_g": 16.491,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 12.0,
+    "y": 5.0,
+    "z": 30.0
+  },
+  "surface_area_mm2": 1257.45,
+  "mesh": {
+    "triangles": 5636,
+    "watertight": false,
+    "volume_mm3": 1591.802
+  },
+  "params": {
+    "style": "slot",
+    "form": "pendant",
+    "height": 30.0,
+    "width": 12.0,
+    "thickness": 5.0,
+    "ring_inner_diameter": 17.9,
+    "band_thickness": 2.0,
+    "band_width": 6.0
+  }
+}
