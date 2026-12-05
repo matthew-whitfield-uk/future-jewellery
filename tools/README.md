@@ -85,7 +85,7 @@ Renders come from a small software renderer in `tools/pipeline/render.py` (numpy
 python tools/preview/build.py models/monolith --out /tmp/preview
 ```
 
-A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The body is brushed, and a button steps the mesh named `bar` through satin, bead-blasted, brushed and mirror. A ring is shown on a plain finger form, sized from the model's own hole, with six skin tones to switch between.
+A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The body is brushed, and a button steps the mesh named `bar` through satin, bead-blasted, brushed and mirror. A line mesh named for a finish (`bar-satin`, `bar-blasted`, `bar-blackened`, `bar-inlay`) keeps that finish. A ring is shown on a plain finger form, sized from the model's own hole, with six skin tones to switch between.
 
 ## Binary files
 

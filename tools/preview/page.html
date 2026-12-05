@@ -135,6 +135,9 @@ const LINE = [
   ['brushed, same as body', brushed],
   ['mirror', new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.025 })],
 ];
+// Dark lines keep their own look: a mesh named "bar-inlay" is black enamel, "bar-blackened" is oxidised silver.
+const INLAY = new THREE.MeshPhysicalMaterial({ color: 0x141416, metalness: 0, roughness: 0.55 });
+const BLACKENED = new THREE.MeshPhysicalMaterial({ color: 0x2b2b2e, metalness: 1, roughness: 0.7 });
 let line = 0;
 try { line = Math.max(0, LINE.findIndex(([n]) => n === localStorage.getItem('line'))); } catch {}
 
@@ -183,13 +186,13 @@ const loader = new GLTFLoader(), cache = new Map();
 let current = null, token = 0;
 function applyFinish() {
   if (!current) return;
-  // A line mesh named for a finish ("bar-satin", "bar-blasted") keeps that finish; a plain "bar" follows the button.
+  // A line mesh named for a finish ("bar-satin", "bar-blasted", "bar-inlay", "bar-blackened") keeps that finish; a plain "bar" follows the button.
   let fixed = false;
   current.traverse((o) => {
     if (!o.isMesh || o.material === skin) return;
-    const own = /satin/i.test(o.name) ? 0 : /blast/i.test(o.name) ? 1 : -1;
-    if (o.userData.bar && own >= 0) fixed = true;
-    o.material = !o.userData.bar ? brushed : LINE[own >= 0 ? own : line][1];
+    const own = /inlay/i.test(o.name) ? INLAY : /blacken/i.test(o.name) ? BLACKENED : /satin/i.test(o.name) ? LINE[0][1] : /blast/i.test(o.name) ? LINE[1][1] : null;
+    if (o.userData.bar && own) fixed = true;
+    o.material = !o.userData.bar ? brushed : own || LINE[line][1];
   });
   $('finish').disabled = fixed;
   $('finish').textContent = fixed ? 'Line: as modelled' : 'Line: ' + LINE[line][0];
