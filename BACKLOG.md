@@ -36,7 +36,7 @@ Proposed items with nothing unfinished in front of them. Greenlight any of these
 | [B10](tasks/B10-form-studies.md) | Form studies | `models/_studies/, docs/form-studies.md` | B1, B5a | agent + Matt | 2 | proposed |
 | [B11](tasks/B11-plasticity-round-trip.md) | Plasticity round trip | `tools/ingest.py, docs/plasticity-round-trip.md` | B5a, B7 | agent + Matt | 3 | proposed |
 | [B12](tasks/B12-brand-principles.md) | Brand design and making principles | `spec/design-language.md` | none | agent + Matt | any | review |
-| [B13](tasks/B13-third-piece.md) | Third piece exploration | `models/_third/, feedback/_third/` | B1, B5a | agent + Matt | any | review |
+| [B14](tasks/B14-third-piece.md) | Third piece exploration | `models/_third/, feedback/_third/` | B1, B5a | agent + Matt | any | review |
 
 ## A: regulation and setup
 

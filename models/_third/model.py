@@ -1,4 +1,4 @@
-"""B13 round 1: candidates for the third piece. A taste test across types, not finished products.
+"""B14 round 1: candidates for the third piece. A taste test across types, not finished products.
 
 The ring is settled as Across Rail Fine (a square signet face opened by one
 1.5 mm slot, two rails joined at the palm) and the bracelet as the Dome cuff

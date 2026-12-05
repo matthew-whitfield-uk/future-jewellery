@@ -1,4 +1,4 @@
-# Third piece candidates (B13)
+# Third piece candidates (B14)
 
 A taste test across types of jewellery, not finished products. Built against design language 2.0.
 

@@ -1,5 +1,5 @@
 ---
-id: B13
+id: B14
 title: Third piece exploration
 workstream: B
 status: review
@@ -9,7 +9,7 @@ depends_on: B1, B5a
 output: models/_third/, feedback/_third/
 ---
 
-# B13: Third piece exploration
+# B14: Third piece exploration
 
 Asked for by Matt in the project chat on 5 December 2026 ("I like the idea of a 3rd piece"), which is his go-ahead for this card.
 
