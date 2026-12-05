@@ -77,6 +77,16 @@ def build(**params):               # returns one CadQuery solid
 
 Renders come from a small software renderer in `tools/pipeline/render.py` (numpy, no GPU), so they look the same on any machine. Views: front (looking at the -Y face), side (the +X face), top, and three-quarter from front right and above. They are stills for a quick read on a phone; the browser viewer (B6) is for spinning and materials.
 
+## 3D preview page
+
+`tools/preview/build.py` packs a built piece folder into one page that spins each model with a brushed body and a mirror bar. Unlike the review viewer it needs no local server, so an agent can publish it as a private page and Matt can open it from a link on a phone.
+
+```
+python tools/preview/build.py models/monolith --out /tmp/preview
+```
+
+A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The page shows any mesh named `bar` as mirror polish.
+
 ## Binary files
 
 STEP, STL and GLB files are meant to live in Git LFS. See `docs/git-lfs.md`.
