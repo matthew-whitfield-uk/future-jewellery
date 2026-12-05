@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1020" height="440" viewBox="0 0 1020 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
 <rect width="1020" height="440" fill="#ffffff"/>
-<text x="20" y="30" font-size="16" font-weight="bold" fill="#222">Defaults at design language 1.2, drawn to scale</text>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#222">Defaults at design language 1.1, drawn to scale</text>
 <text x="20" y="50" fill="#666">Left: section across the Core pendant (12 x 5 mm). Right: its back face (30 x 12 mm). Grid lines every 0.5 mm.</text>
 <line x1="170.0" y1="104" x2="170.0" y2="266.0" stroke="#eee"/>
 <line x1="185.0" y1="104" x2="185.0" y2="266.0" stroke="#eee"/>
