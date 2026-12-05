@@ -31,6 +31,7 @@ canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: 
 .tools { position: absolute; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 button { font: inherit; color: inherit; }
 .tools button { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.tools button:disabled { opacity: 0.55; cursor: default; }
 .tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .rail { display: grid; gap: 4px; min-width: 0; }
 .rail h2 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 8px 0 2px; }
@@ -176,8 +177,16 @@ const loader = new GLTFLoader(), cache = new Map();
 let current = null, token = 0;
 function applyFinish() {
   if (!current) return;
-  current.traverse((o) => { if (o.isMesh) o.material = o.userData.bar ? LINE[line][1] : brushed; });
-  $('finish').textContent = 'Line: ' + LINE[line][0];
+  // A line mesh named for a finish ("bar-satin", "bar-blasted") keeps that finish; a plain "bar" follows the button.
+  let fixed = false;
+  current.traverse((o) => {
+    if (!o.isMesh) return;
+    const own = /satin/i.test(o.name) ? 0 : /blast/i.test(o.name) ? 1 : -1;
+    if (o.userData.bar && own >= 0) fixed = true;
+    o.material = !o.userData.bar ? brushed : LINE[own >= 0 ? own : line][1];
+  });
+  $('finish').disabled = fixed;
+  $('finish').textContent = fixed ? 'Line: as modelled' : 'Line: ' + LINE[line][0];
 }
 function home() { camera.position.set(64, 62, 96); controls.target.set(0, 0, 0); controls.update(); }
 async function show(i) {
