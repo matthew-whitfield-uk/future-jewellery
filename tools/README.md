@@ -95,6 +95,16 @@ python tools/sheet.py models/monolith      # renders/sheets/lineup.jpg and one s
 
 A model may define `finish_of(face, **params)`, returning `"bar"` for mirror-polished faces (the bar and the primary chamfers) and `"body"` for brushed ones. The GLB then holds one mesh per finish, named `body` and `bar`, which the viewer and `hero.py` use to show the two finishes. Without it the GLB holds a single `body` mesh. A model can also return `"bar-satin"` or `"bar-blasted"` for a line that is not polished.
 
+## 3D preview page
+
+`tools/preview/build.py` packs a built piece folder into one page that spins each model with a brushed body and a mirror bar. Unlike the review viewer it needs no local server, so an agent can publish it as a private page and Matt can open it from a link on a phone.
+
+```
+python tools/preview/build.py models/monolith --out /tmp/preview
+```
+
+A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The body is brushed, and a button steps the mesh named `bar` through satin, bead-blasted, brushed and mirror.
+
 ## Binary files
 
 STEP, STL and GLB files are meant to live in Git LFS. See `docs/git-lfs.md`.
