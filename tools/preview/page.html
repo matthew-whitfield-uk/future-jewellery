@@ -49,7 +49,7 @@ footer { color: var(--muted); font-size: 13px; max-width: 80ch; }
 <div class="wrap">
   <header>
     <h1>__HEADING__</h1>
-    <p>__INTRO__ Drag to turn, scroll or pinch to zoom. The bright strip is the mirror-polished bar; the rest is brushed.</p>
+    <p>__INTRO__ Drag to turn, scroll or pinch to zoom. The body is brushed. Use the Line button to try finishes for the line.</p>
   </header>
   <div class="main">
     <div class="stage">
@@ -59,7 +59,7 @@ footer { color: var(--muted); font-size: 13px; max-width: 80ch; }
       <div class="msg" id="msg">Loading the model</div>
       <div class="tools">
         <button id="spin" aria-pressed="true">Spin</button>
-        <button id="finish" aria-pressed="true">Two finishes</button>
+        <button id="finish">Line: satin</button>
         <button id="reset">Reset view</button>
       </div>
     </div>
@@ -121,7 +121,15 @@ function brushTexture() {
 }
 const brush = brushTexture();
 const brushed = new THREE.MeshPhysicalMaterial({ color: 0xeeeff1, metalness: 1, roughness: 0.62, roughnessMap: brush, bumpMap: brush, bumpScale: 0.6 });
-const mirror = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.025 });
+// Finishes to try on the line (the mesh named "bar"). The body is always brushed.
+const LINE = [
+  ['satin', new THREE.MeshPhysicalMaterial({ color: 0xf4f5f6, metalness: 1, roughness: 0.3 })],
+  ['bead-blasted', new THREE.MeshPhysicalMaterial({ color: 0xd9dadd, metalness: 1, roughness: 0.8 })],
+  ['brushed, same as body', brushed],
+  ['mirror', new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.025 })],
+];
+let line = 0;
+try { line = Math.max(0, LINE.findIndex(([n]) => n === localStorage.getItem('line'))); } catch {}
 
 function creased(geo, degrees) {
   const g = geo.index ? geo.toNonIndexed() : geo;
@@ -165,10 +173,11 @@ function brushUVs(geo) {
 }
 
 const loader = new GLTFLoader(), cache = new Map();
-let current = null, twoFinish = true, token = 0;
+let current = null, token = 0;
 function applyFinish() {
   if (!current) return;
-  current.traverse((o) => { if (o.isMesh) o.material = twoFinish && o.userData.bar ? mirror : brushed; });
+  current.traverse((o) => { if (o.isMesh) o.material = o.userData.bar ? LINE[line][1] : brushed; });
+  $('finish').textContent = 'Line: ' + LINE[line][0];
 }
 function home() { camera.position.set(64, 62, 96); controls.target.set(0, 0, 0); controls.update(); }
 async function show(i) {
@@ -210,7 +219,7 @@ CONCEPTS.forEach((c, i) => {
   b.onclick = () => show(i); rail.append(b);
 });
 $('spin').onclick = (e) => { controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute('aria-pressed', controls.autoRotate); };
-$('finish').onclick = (e) => { twoFinish = !twoFinish; e.currentTarget.setAttribute('aria-pressed', twoFinish); applyFinish(); };
+$('finish').onclick = () => { line = (line + 1) % LINE.length; try { localStorage.setItem('line', LINE[line][0]); } catch {} applyFinish(); };
 $('reset').onclick = home;
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { controls.autoRotate = false; $('spin').setAttribute('aria-pressed', false); }
 

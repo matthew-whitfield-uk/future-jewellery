@@ -85,7 +85,7 @@ Renders come from a small software renderer in `tools/pipeline/render.py` (numpy
 python tools/preview/build.py models/monolith --out /tmp/preview
 ```
 
-A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The page shows any mesh named `bar` as mirror polish.
+A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The body is brushed, and a button steps the mesh named `bar` through satin, bead-blasted, brushed and mirror.
 
 ## Binary files
 
