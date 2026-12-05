@@ -1,6 +1,6 @@
 # Parameters every model reads as defaults.
 #
-# Matches spec/design-language.md version 1.3. Units are millimetres and grams.
+# Matches spec/design-language.md version 1.4. Units are millimetres and grams.
 #
 # Each parameter has:
 #   value       the default
@@ -17,7 +17,7 @@
 # A piece may override any parameter, fixed ones included, but a fixed override
 # should cite the source that allows it (a maker, the assay office).
 
-language_version: "1.3"
+language_version: "1.4"
 
 # Physical constants. Defined here once; every script imports them from this file.
 constants:
