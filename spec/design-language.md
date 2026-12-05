@@ -1,6 +1,6 @@
 # Design language
 
-**Version 1.2, 1 December 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
+**Version 1.3, 5 December 2026. These are guidelines, not rules.** They describe where the line is heading today. Matt reviews by eye, and his reaction to what he sees outranks anything written here. When the two disagree, this file is what changes.
 
 The numbers live in [`params.yaml`](params.yaml), which every model reads as its defaults. This file says what they mean and how sure we are.
 
@@ -41,12 +41,12 @@ Sterling silver (925) is 10.36 g/cm³. Every piece in the line is over 7.78 g, s
 
 ## Current direction
 
-The mood: futuristic and architectural. Single-block materials, bar lights, heavy and quiet. Checks against these only **warn**, and a warning never blocks Matt's own file.
+The aim, in Matt's words: futuristic, premium, elegant. Less is more. Clean shapes with minimal featuring, where everything is considered and intentional and no detail is added for its own sake. Less is more does not mean bare: "a bland silver bracelet with nothing on it is not what I want". A piece carries a little detail that is intentional and interesting, enough to identify the brand and show the commitment to premium materials and machining. Pieces need not be a single piece of metal. The effort goes into material, machining, comfort and lasting. Checks against these only **warn**, and a warning never blocks Matt's own file.
 
 | Guideline | What it means today | Default | How sure | Settled by |
 | --- | --- | --- | --- | --- |
-| One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts. The Core's chain passes through the body. | A plain statement | Strong | |
-| Considered indentations | A simple body with a small number of machined indentations (a channel, a slot, a pocket, a notch), each placed with intent, crisp-edged and the same family across the line. One is the default; more only if each earns its place. Never texture or pattern. | 1 by default; channel 1.5 mm wide | Strong as an idea (Matt, 1 Dec 2026); count and sizes untested | B10 round 2, B3 |
+| One block | Each piece reads as cut from a single billet; no visible joins, bails, jump rings, claws or applied parts. The Core's chain passes through the body. | A plain statement | Reasoned; loosened 5 Dec 2026 (Matt: "that doesn't mean everything is single piece of metal"). A second material or part is allowed when it is the detail | |
+| One line | The signature of the line: a single, straight, mirror-polished channel on a brushed body. Centred, the same width and depth on every piece, placed with intent. It is never left bare: the piece must carry enough intentional detail to identify the brand and show the machining. Appeal peaks early as detail is added, so a second considered detail is possible (a break in the line, an inlay, a second material or part) and a third is probably too many. It may stop on a face (the Across ring) or run all the way round (the Orbit ring, the Hull cuff). | 1 line, 1.5 mm wide, 0.8 mm deep, centred | Strong (Matt, 5 Dec 2026: "the single line at this point is serving the purpose of our brand"); width untested | B10 round 3, B5b, B3 |
 | Bar depth | A recessed channel deep enough to catch light, shallow enough to leave the wall | 0.8 mm (a through slot ignores this) | Untested | B3 |
 | Where the bar stops | Short of the edge, so the block stays whole. The Monolith and the Hull override this: their bar runs edge to edge. | 2 mm from the edge | Untested | B10 |
 | Two finishes | Brushed body, mirror polish only inside the bar and on the primary chamfers | Body `brushed` (fine, one direction, along the longest side); bar and chamfer `mirror` | Untested | B3, C6 |
@@ -56,6 +56,7 @@ The mood: futuristic and architectural. Single-block materials, bar lights, heav
 | Marks designed in | Hallmark and serial number on a hidden face at a fixed place | Inside the ring block's underside; back of the Core; inside of the Hull | Untested | B5b-d, C7 |
 | Weight | Heavy enough to feel solid, capped so the margin holds | Caps: Monolith 20 g, Core 24 g, Hull 50 g | Reasoned (10% over the plan estimates) | C3 |
 | Not this | Skulls, creatures, circuit traces, blackened recesses, anything that looks decorated | A plain statement | Strong | |
+| Not this either | Anything fussy, or detailing that is prominent: wide lines, diagonal or off-centre lines, insets, several lines. If the line is the first thing you see, it is too much. | A plain statement | Strong (Matt on the rings, 5 Dec 2026) | |
 
 Finish names used in renders and maker briefs: `brushed`, `mirror`, `satin`, `bead-blasted`. Only the first two are in the current direction. The others exist so a departure can name itself.
 
@@ -81,6 +82,7 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | Whether a pendant stays in the first three pieces. The slab pendants did not land (Matt, 1 Dec 2026); a bracelet may take its place | Matt, after B10 round 2 |
 | Whether curves ever appear | B10 (one departure with a curve), then Matt at Gate 1 |
 | Colour, stones and inlay are out today. That is a starting position, not a verdict. | B3 (the inlay variant) |
+| How the line is finished. Matt, 5 Dec 2026: it does not need to be polished. Mirror, satin, an inlay, or cut through to skin | B10 round 3, B12 |
 | Whether 0.4 mm chamfers survive polishing and still read as crisp | C6 finish trial |
 | How soft the default radius is, and which edges count as primary on each piece | B10, then each piece in B5b-d |
 | Real thresholds for wall, hallmark zone, ring band and cuff opening | A1, C2 |
@@ -94,3 +96,4 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | 1.0 | 30 Nov 2026 | Numbers moved to `params.yaml`, marked fixed or style. Fixed constraints given assumed thresholds (wall 0.8, edge break 0.2, hallmark zone 8 x 2.5, ring band 1.6, cuff gap 25 mm). Added defaults for where the bar stops (2 mm), inside corners (sharp), finish names, weight caps and a default ring size. A confidence scale was added and each open question now names the item that settles it. The 0.1 starting values (grid, bar, chamfer, slab edge, finish) are unchanged. | B1. Models need numbers to read and checks need to know whether to fail or warn. Still nothing reviewed visually. |
 | 1.1 | 30 Nov 2026 | "Flat planes, right angles" became "Soft by default, sharp where it matters": edges are rounded by default (radius 1.0 mm, inside corners 0.5 mm) and the 0.4 mm chamfer is kept for primary edges only. | Matt on PR #3: prefers border radius on most edges, with angles for the primary items and for contrast. |
 | 1.2 | 1 Dec 2026 | "One bar" became "Considered indentations": a simple body with a few machined indentations placed with intent, one by default. "Soft by default" now says the body should flow, with crisp edges kept for the indentations. New review rule: every piece is shown worn. New open question: whether a pendant stays in the first three. No numbers changed. | Matt on B10 round 1: prefers simple designs with considered, well machined indentations and a body that flows on its radii; could not judge a block off the body; not a fan of the pendants. |
+| 1.3 | 5 Dec 2026 | "Considered indentations" narrowed to "One line": a single centred channel on a brushed body, the same on every piece, is the signature, with room for one more considered detail. Less is more is defined as not bare. The line need not be mirror polished; its finish is open. The mood line now states the aim: futuristic, premium, elegant, less is more. New "Not this either" row: nothing fussy, no prominent detailing. No numbers changed. | Matt on B10 round 2 and B5b round 2: Hull is the favourite cuff by a long way; Across and Orbit the favourite rings; the single line serves the brand; the real effort belongs in materials, machining, comfort and durability. |

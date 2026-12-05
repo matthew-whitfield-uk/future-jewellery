@@ -6,7 +6,7 @@ status: review
 owner: agent + Matt
 wave: 2
 depends_on: B1, B5a
-output: models/_studies/, models/_concepts/, models/_bracelets/, docs/form-studies.md
+output: models/_studies/, models/_concepts/, models/_bracelets/, models/_hull/, docs/form-studies.md
 ---
 
 # B10: Form studies
@@ -46,6 +46,13 @@ Matt's round 1 feedback is in `feedback/_studies/round-1.md`: rings are better s
 
 - [ ] Twelve bracelet concepts in `models/_bracelets/`, each rendered worn on a wrist form and on its own.
 - [ ] Design language 1.2 proposed from the feedback.
+
+## Round 3, 5 Dec 2026
+
+Matt's round 2 feedback is in `feedback/_studies/round-2.md`: Hull is the favourite by a long way; refine its overall shape, keep the single light band on the brushed band; one vision across the cuff and the rings.
+
+- [ ] Ten Hull refinements in `models/_hull/`, each rendered worn, on its own and in profile.
+- [ ] Design language 1.3 proposed from the feedback.
 
 ## Matt decides
 

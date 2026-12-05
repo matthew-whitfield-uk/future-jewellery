@@ -1,0 +1,27 @@
+{
+  "piece": "hull",
+  "variant": "h07-rail",
+  "source": "models/_hull/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 3763.087,
+  "weight_g": 38.986,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 65.6,
+    "y": 7.5,
+    "z": 50.385
+  },
+  "surface_area_mm2": 3259.142,
+  "mesh": {
+    "triangles": 82482,
+    "watertight": false,
+    "volume_mm3": 3759.877
+  },
+  "params": {
+    "style": "rail",
+    "form": "bracelet"
+  }
+}

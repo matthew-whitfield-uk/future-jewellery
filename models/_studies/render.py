@@ -36,7 +36,8 @@ TURN = 36            # degrees the piece is turned away from the camera
 VIEWS = {
     "pendant": {"front": (TURN, 0.30, 17.2, 1.0), "back": (TURN + 180, 0.30, 17.2, 1.0)},
     "ring": {"front": (TURN + 22, 0.62, 13.0, 0.5)},
-    "bracelet": {"worn": (-52, 0.85, 50.0, 0.6), "solo": (TURN + 22, 0.62, 26.0, 0.5)},
+    "bracelet": {"worn": (-52, 0.85, 50.0, 0.6), "solo": (TURN + 22, 0.62, 26.0, 0.5),
+                 "profile": (4, 0.16, 25.0, 0.8)},
 }
 DISTANCE = 26.0
 GENERAL = []        # (light name, base strength) of the lights that reach the brushed faces
@@ -60,7 +61,7 @@ def face_meshes(shape, points):
     return np.array(verts, float), tris, mats
 
 
-def silver(name, roughness, brushed):
+def silver(name, roughness, brushed, around=False):
     import bpy
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -88,8 +89,44 @@ def silver(name, roughness, brushed):
         ramp.inputs["To Max"].default_value = roughness + 0.09
         nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
         nt.links.new(mp.outputs[0], noise.inputs["Vector"])
+        if around:
+            # A cuff is brushed round its length: the grain follows the band, about the arm's axis (object Y).
+            tan.inputs["Vector"].default_value = (0, 1, 0)
+            geo = nt.nodes.new("ShaderNodeNewGeometry")
+            cross = nt.nodes.new("ShaderNodeVectorMath")
+            cross.operation = "CROSS_PRODUCT"
+            nt.links.new(tan.outputs[0], cross.inputs[0])
+            nt.links.new(geo.outputs["Normal"], cross.inputs[1])
+            nt.links.new(cross.outputs["Vector"], b.inputs["Tangent"])
+            sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+            ang = nt.nodes.new("ShaderNodeMath"); ang.operation = "ARCTAN2"
+            rad = nt.nodes.new("ShaderNodeVectorMath"); rad.operation = "LENGTH"
+            flat = nt.nodes.new("ShaderNodeVectorMath"); flat.operation = "MULTIPLY"
+            flat.inputs[1].default_value = (1, 0, 1)
+            comb = nt.nodes.new("ShaderNodeCombineXYZ")
+            nt.links.new(tc.outputs["Object"], sep.inputs[0])
+            nt.links.new(sep.outputs["X"], ang.inputs[0])
+            nt.links.new(sep.outputs["Z"], ang.inputs[1])
+            nt.links.new(tc.outputs["Object"], flat.inputs[0])
+            nt.links.new(flat.outputs["Vector"], rad.inputs[0])
+            nt.links.new(sep.outputs["Y"], comb.inputs["X"])
+            nt.links.new(rad.outputs["Value"], comb.inputs["Y"])
+            nt.links.new(ang.outputs[0], comb.inputs["Z"])
+            mp.inputs["Scale"].default_value = (900, 900, 14)
+            nt.links.new(comb.outputs[0], mp.inputs["Vector"])
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Value"])
         nt.links.new(ramp.outputs[0], b.inputs["Roughness"])
+    return m
+
+
+def plain(name, color, metallic, roughness):
+    import bpy
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Metallic"].default_value = metallic
+    b.inputs["Roughness"].default_value = roughness
     return m
 
 
@@ -234,7 +271,7 @@ def arm_form(turn_deg, scale):
     return obj
 
 
-def add_piece(verts, tris, mats, materials, turn_deg, scale=SCALE, worn=False):
+def add_piece(verts, tris, mats, materials, turn_deg, scale=SCALE, worn=False, polished=True):
     """Two objects, brushed and mirror, so the light card can be shown to the mirror faces only."""
     import bpy, bmesh
     v = verts.copy()
@@ -264,7 +301,7 @@ def add_piece(verts, tris, mats, materials, turn_deg, scale=SCALE, worn=False):
         bm.free()
         obj = bpy.data.objects.new("piece", mesh)
         bpy.data.collections["pieces"].objects.link(obj)
-        if collection == "mirrors":
+        if collection == "mirrors" and polished:
             bpy.data.collections["mirrors"].objects.link(obj)
         obj.rotation_euler = (0, 0, math.radians(turn_deg))
         objs.append(obj)
@@ -275,7 +312,11 @@ def render_all(piece_dir, prefixes):
     import bpy
     model = load_model(piece_dir)
     sc, cam = setup_scene()
-    materials = (silver("brushed", 0.30, True), silver("mirror", 0.035, False))
+    mirror = silver("mirror", 0.035, False)
+    finishes = {False: (silver("brushed", 0.30, True), mirror),
+                True: (silver("brushed-around", 0.30, True, around=True), mirror)}
+    lines = {"mirror": mirror, "satin": silver("satin", 0.5, False), "dark": plain("dark", (0.012, 0.012, 0.014), 0.0, 0.12),
+             "gold": plain("gold", (1.0, 0.72, 0.30), 1.0, 0.06)}
     out = piece_dir / "renders"
     out.mkdir(exist_ok=True)
     for name, overrides in model.VARIANTS.items():
@@ -292,9 +333,13 @@ def render_all(piece_dir, prefixes):
                 node = bpy.data.objects[light].active_material.node_tree.nodes["Emission"]
                 node.inputs["Strength"].default_value = base * level
             form = params.get("form", "pendant")
+            materials = finishes[form == "bracelet"]
+            line = model.line_finish(**params) if hasattr(model, "line_finish") else "mirror"
+            polished = line != "satin"
+            materials = (materials[0], lines[line])
             scale = FORM_SCALE.get(form, SCALE) * (0.86 if view == "worn" else 1.0)
             aim(cam, aim_mm, slope, scale)
-            obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view == "worn"))
+            obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view == "worn"), polished=polished)
             if view == "worn":
                 obj.append(arm_form(turn, scale))
             sc.render.filepath = str(out / f"{name}-{view}.png")
@@ -320,9 +365,10 @@ def contact_sheets(piece_dir):
     rows = model.sheet()
     if any(r[5] == "bracelet" for r in rows):
         cells = [dict(code=code, title=title_, words=words, breaks=breaks,
-                      images=[f"{name}-worn.png", f"{name}-solo.png"], weights=[f"{weight(name):.0f} g"])
+                      images=[f"{name}-{v}.png" for v in getattr(model, "RENDER_VIEWS", ["worn", "solo"])],
+                      weights=[f"{weight(name):.0f} g"])
                  for name, code, title_, words, breaks, form in rows]
-        sheets = {"contact-sheet.png": ("B10 round 2  ·  bracelets, worn and on their own", cells)}
+        sheets = {"contact-sheet.png": (getattr(model, "SHEET_TITLE", "B10 round 2  ·  bracelets, worn and on their own"), cells)}
     elif any(r[5] == "ring" for r in rows):
         # one cell per style: pendant and ring
         by_code = {}
@@ -342,7 +388,7 @@ def contact_sheets(piece_dir):
     tw, th, label_h, pad, head = 480, 640, 132, 14, 110
     for filename, (title, cells) in sheets.items():
         per_cell = len(cells[0]["images"])
-        cols = 4 // per_cell
+        cols = max(1, 4 // per_cell)
         cw = per_cell * tw
         n_rows = math.ceil(len(cells) / cols)
         W = cols * cw + (cols + 1) * pad
@@ -350,7 +396,7 @@ def contact_sheets(piece_dir):
         img = Image.new("RGB", (W, H), (16, 16, 18))
         d = ImageDraw.Draw(img)
         d.text((pad, 20), title, font=font(40, True), fill=(240, 240, 240))
-        lead = ("Left: worn on a wrist form. Right: on its own. Brushed body, mirror indentation. "
+        lead = getattr(model, "SHEET_LEAD", None) or ("Left: worn on a wrist form. Right: on its own. Brushed body, mirror indentation. "
                 if per_cell == 2 and "bracelets" in title else
                 "One camera and one scale throughout. Brushed body, mirror bar and chamfers. ")
         d.text((pad, 72), lead + "Orange = deliberate departure from the design language.",

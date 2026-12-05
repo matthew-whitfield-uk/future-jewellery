@@ -1,0 +1,27 @@
+{
+  "piece": "hull",
+  "variant": "h01-swell",
+  "source": "models/_hull/model.py",
+  "design_language_version": "1.2",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 4409.271,
+  "weight_g": 45.68,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.199,
+    "y": 15.641,
+    "z": 48.038
+  },
+  "surface_area_mm2": 4390.071,
+  "mesh": {
+    "triangles": 85248,
+    "watertight": false,
+    "volume_mm3": 4405.882
+  },
+  "params": {
+    "style": "swell",
+    "form": "bracelet"
+  }
+}
