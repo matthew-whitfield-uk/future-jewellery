@@ -1,0 +1,28 @@
+{
+  "piece": "dome",
+  "variant": "d06-taper",
+  "source": "models/_dome/model.py",
+  "design_language_version": "2.1",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 3567.772,
+  "weight_g": 36.962,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 63.559,
+    "y": 12.744,
+    "z": 48.627
+  },
+  "surface_area_mm2": 3804.399,
+  "mesh": {
+    "triangles": 99320,
+    "watertight": false,
+    "volume_mm3": 3529.526
+  },
+  "params": {
+    "style": "taper",
+    "form": "bracelet",
+    "line": "mirror"
+  }
+}

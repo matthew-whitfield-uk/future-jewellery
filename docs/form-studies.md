@@ -117,9 +117,9 @@ One baseline (S00, the current defaults on a 30 x 12 x 5 mm slab) and twelve stu
 
 Any of these works:
 
-- Comment on the pull request with the codes: "keep H01 H10, kill H05, H03 but thinner".
-- Open any `.step` file from `models/_hull/`, `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
-- Write longer notes in `feedback/_studies/round-3.md`.
+- Comment on the pull request with the codes: "keep D06 D08, kill D04, D05 but wider".
+- Open any `.step` file from `models/_dome/`, `models/_hull/`, `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
+- Write longer notes in `feedback/_studies/round-4.md`.
 
 ## What the next round does with your marks
 
@@ -137,10 +137,11 @@ Any of these works:
 ## Rebuilding
 
 ```
-python tools/build.py models/_studies models/_concepts models/_bracelets models/_hull --no-renders
+python tools/build.py models/_studies models/_concepts models/_bracelets models/_hull models/_dome --no-renders
 python -m pip install bpy                     # Blender as a Python module, for the studio renders
 python models/_studies/render.py models/_studies
 python models/_studies/render.py models/_concepts
 python models/_studies/render.py models/_bracelets
 python models/_studies/render.py models/_hull
+python models/_studies/render.py models/_dome
 ```
