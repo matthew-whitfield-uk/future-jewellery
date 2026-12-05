@@ -2,6 +2,32 @@
 
 A taste test. Nothing here is a product yet. Look, react, and mark each one keep or kill. A reason for two or three is enough for the next round to learn from.
 
+## Round 5: Soft ends, more generous (5 December 2026)
+
+Round 4 feedback: Soft ends is the favourite, with a tad more width around the wrist so it does not feel stingy. The full note is in `feedback/_studies/round-4.md`.
+
+So round 5 keeps the Soft ends shape and widens it over the wrist, then shows four line finishes on the 14 mm band. Each is shown on its own, worn, from above, in profile and close up.
+
+![Soft ends, more generous](../models/_sweep/contact-sheet.png)
+
+Dark against texture, as asked: a blackened line, a bead-blasted line, and a flush dark inlay.
+
+![Dark against texture](../models/_sweep/dark-vs-texture.jpg)
+
+| | Variant | What changed | Departs from | Weight | Width |
+| --- | --- | --- | --- | --- | --- |
+| E00 | **Soft ends** | Round 4's Soft ends, unchanged, for comparison: 12 mm over the wrist | Nothing | 35 g | 12 mm |
+| E01 | **A tad** | 13 mm over the wrist, same ends | Nothing | 38 g | 13 mm |
+| E02 | **Generous** | 14 mm over the wrist, same ends | Nothing | 40 g | 14 mm |
+| E03 | **Broad** | 15.5 mm over the wrist: as wide as it can go before the taper looks forced | Nothing | 44 g | 15.5 mm |
+| E04 | **Deep** | Generous, and a little thicker on top: 3.8 mm at the line, same fine ends | Nothing | 47 g | 14 mm |
+| E05 | **Dark inlay** | Generous, with the line as a flush black ceramic or enamel inlay | Silver only; and the avoid list (blackened recesses) | 42 g | 14 mm |
+| E06 | **Blasted line** | Generous, with the line bead-blasted matte instead of polished: texture, no colour | Nothing | 40 g | 14 mm |
+| E07 | **Open line** | Generous, with the line cut right through over the wrist so skin shows | Nothing | 38 g | 14 mm |
+| E08 | **Blackened line** | Generous, with the recessed line blackened: silver darkened in the channel, no second material | The avoid list (blackened recesses) | 40 g | 14 mm |
+
+The inlay weight counts the inlay as silver. All fit one medium wrist (58 x 46 mm inside, 28 mm opening). The finish research (pull request #17) says a cast silver cuff will not spring, so this is a rigid cuff that slides on sideways. The 28 mm opening is inside the usual 25 to 30 mm for rigid cuffs, but it has not been tried on a wrist.
+
 ## Round 4: the Dome, refined (5 December 2026)
 
 Round 3 feedback: Dome is the favourite, but it looks a bit dumpy standing on its own. The full note is in `feedback/_studies/round-3.md`.

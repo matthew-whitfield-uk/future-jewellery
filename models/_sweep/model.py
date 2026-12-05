@@ -55,9 +55,11 @@ STYLES = {
     "dark": (dict(w=14.0, w_end=7.0, depth=0.05), "dark",
              "Dark inlay", "Generous, with the line as a flush black ceramic or enamel inlay", "Silver only; and the avoid list (blackened recesses)"),
     "satin": (dict(w=14.0, w_end=7.0), "satin",
-              "Satin line", "Generous, with the line left matte instead of polished", None),
+              "Blasted line", "Generous, with the line bead-blasted matte instead of polished: texture, no colour", None),
     "open": (dict(w=14.0, w_end=7.0), "satin",
              "Open line", "Generous, with the line cut right through over the wrist so skin shows", None),
+    "black": (dict(w=14.0, w_end=7.0), "dark",
+              "Blackened line", "Generous, with the recessed line blackened: silver darkened in the channel, no second material", "The avoid list (blackened recesses)"),
 }
 
 VARIANTS = {f"e{i:02d}-{name}": {"style": name, "line": STYLES[name][1]} for i, name in enumerate(STYLES)}
