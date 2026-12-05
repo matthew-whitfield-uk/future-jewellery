@@ -72,23 +72,20 @@ def build(**params):               # returns one CadQuery solid
 - `build()` must return exactly one solid. The pipeline stops if it gets more, or an invalid one.
 - With one variant, the weight file is `weight.json`. With several, each variant gets `<variant>.weight.json`.
 - `models/_sample/model.py` is a working example.
-- Optional: `mirror_region(**params)` returns a function that takes an (n, 3) array of points in mm and says which are in the mirror-polished zone (the bar and its lips). The GLB then holds two meshes, `body` and `bar`, and the viewer shows two finishes. STEP, STL and weight are unaffected. `models/monolith/variants/model.py` uses it.
 
 ## Renders
 
 Renders come from a small software renderer in `tools/pipeline/render.py` (numpy, no GPU), so they look the same on any machine. Views: front (looking at the -Y face), side (the +X face), top, and three-quarter from front right and above. They are stills for a quick read on a phone; the browser viewer (B6) is for spinning and materials.
 
-## Studio stills
+## 3D preview page
 
-`tools/studio/` makes the nicer review pictures: brushed body, mirror bar, soft studio light, every piece at one scale. It drives headless Chromium with three.js, so it needs Node, the `playwright` package and the three.js copy that comes with the viewer (B6).
+`tools/preview/build.py` packs a built piece folder into one page that spins each model with a brushed body and a mirror bar. Unlike the review viewer it needs no local server, so an agent can publish it as a private page and Matt can open it from a link on a phone.
 
 ```
-node tools/studio/shoot.mjs --three viewer/vendor/three --out models/x/studio --views hero,front,top models/x/*.glb
-node tools/studio/shoot.mjs --three viewer/vendor/three --out models/x/studio --views hero --bg dark models/x/*.glb
-python tools/studio/contact_sheet.py models/x
+python tools/preview/build.py models/monolith --out /tmp/preview
 ```
 
-These are for looking at. They are not byte-for-byte repeatable across machines the way the pipeline renders are.
+A `preview.json` in the piece folder can name, describe and group the models; see the top of the script. The page shows any mesh named `bar` as mirror polish.
 
 ## Binary files
 

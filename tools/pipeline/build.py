@@ -30,7 +30,6 @@ from .material import (
     grams_from_mm3,
     hallmark_required,
 )
-from .finishes import split_by_finish
 from .render import render_views
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -116,34 +115,20 @@ def write_step(shape: cq.Shape, path: Path, name: str):
     path.write_text(text, encoding="utf-8")
 
 
-def _silver(name: str, roughness: float):
-    return trimesh.visual.TextureVisuals(
+def write_glb(mesh: trimesh.Trimesh, path: Path):
+    m = mesh.copy()
+    # Millimetres, Z up -> glTF metres, Y up.
+    m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+    m.apply_scale(0.001)
+    m.visual = trimesh.visual.TextureVisuals(
         material=trimesh.visual.material.PBRMaterial(
-            name=name,
+            name="silver-brushed",
             baseColorFactor=[0.97, 0.96, 0.95, 1.0],
             metallicFactor=1.0,
-            roughnessFactor=roughness,
+            roughnessFactor=0.35,
         )
     )
-
-
-def write_glb(mesh: trimesh.Trimesh, path: Path, bar: trimesh.Trimesh | None = None):
-    """One mesh, or two when the model marks a mirror region: "body" and "bar".
-
-    The viewer shows any mesh or material named "bar" or "mirror" as mirror polish.
-    """
-    scene = trimesh.Scene()
-    parts = [("body", mesh, "silver-brushed", 0.35)]
-    if bar is not None:
-        parts.append(("bar", bar, "silver-mirror", 0.05))
-    for name, part, material, roughness in parts:
-        m = part.copy()
-        # Millimetres, Z up -> glTF metres, Y up.
-        m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
-        m.apply_scale(0.001)
-        m.visual = _silver(material, roughness)
-        scene.add_geometry(m, node_name=name, geom_name=name)
-    path.write_bytes(trimesh.exchange.gltf.export_glb(scene))
+    path.write_bytes(trimesh.exchange.gltf.export_glb(trimesh.Scene(m)))
 
 
 def build_piece(piece_dir: Path, out_dir: Path | None = None, renders: bool = True) -> list[dict]:
@@ -173,12 +158,7 @@ def build_piece(piece_dir: Path, out_dir: Path | None = None, renders: bool = Tr
         weight_name = "weight.json" if single else f"{variant}.weight.json"
         write_step(shape, out_dir / f"{variant}.step", variant)
         mesh.export(out_dir / f"{variant}.stl")
-        region = getattr(model, "mirror_region", None)
-        if region is None:
-            write_glb(mesh, out_dir / f"{variant}.glb")
-        else:
-            body, bar = split_by_finish(shape, region(**params), LINEAR_TOLERANCE_MM, ANGULAR_TOLERANCE_RAD)
-            write_glb(body, out_dir / f"{variant}.glb", bar)
+        write_glb(mesh, out_dir / f"{variant}.glb")
 
         report = {
             "piece": model.NAME,

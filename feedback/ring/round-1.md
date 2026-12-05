@@ -15,4 +15,12 @@ Matt, 1 December 2026, in the project threads (not on the pull request).
 
 Not acted on here: the pendant and the idea of bracelets (other cards), and the signet with a centred valley and tapered shoulders (the Monolith ring thread, B5b).
 
-No keep or kill has been given yet for any individual ring in round 1 or round 2.
+## Verdict, 5 December 2026
+
+> for #9 I love the model viewer concept but dont like the designs - want to stick with the signet type ring discussed in another chat
+
+All fifteen rings from rounds 1 and 2 are killed. The ring is the square signet in `models/monolith/` (B5b). The 3D preview page is kept as `tools/preview/`.
+
+The fifteen models were removed from the branch. They can be read back from commit `f8b9dc7` (`models/monolith/variants/`) if ever wanted.
+
+What this says about taste (agent's reading): a ring should read as a ring with a recognisable face, not as an architectural object on a band or a plain band with a cut. The signet body is the form; the one light line is the only event on it.

@@ -2,7 +2,7 @@
 id: B4
 title: Concept variants for Gate 1
 workstream: B
-status: review
+status: proposed
 owner: agent + Matt
 wave: 5
 depends_on: B3, B5b, B5c, B5d, B10
@@ -38,8 +38,9 @@ Three variants of each piece, side by side, so Matt can choose one each.
 
 ## Rounds
 
-- **Round 1, ring only (30 Nov 2026).** Matt pulled this forward before its dependencies were done, to see a broad spread of ring styles early. Nine ring concepts are in `models/monolith/variants/`, with a review page at `models/monolith/variants/README.md`. This round is exploration, not Gate 1: no silver cost, no `docs/gate-1.md`, and the pendant and cuff are untouched. After Matt's reaction the card goes back to `greenlit` for the remaining work, or is split if he prefers.
+- **Round 1, ring only (30 Nov 2026).** Matt pulled this forward before its dependencies were done, to see a broad spread of ring styles early. Nine ring concepts were built (since removed, see the verdict below). This round is exploration, not Gate 1: no silver cost, no `docs/gate-1.md`, and the pendant and cuff are untouched. After Matt's reaction the card goes back to `greenlit` for the remaining work, or is split if he prefers.
 - **Round 2, ring only (1 Dec 2026).** After Matt's first reaction: six simpler rings with one machined indentation each, and every ring shown on a mannequin hand. Feedback and what it became are in `feedback/ring/round-1.md`.
+- **Verdict (5 Dec 2026).** Matt killed all fifteen ring concepts from rounds 1 and 2 and is staying with the signet ring in B5b. The models were removed; the 3D preview page was kept as `tools/preview/`. The card is back to `proposed`: the Gate 1 pack it describes has not been started and needs a fresh greenlight.
 
 ## Matt decides
 

@@ -70,24 +70,6 @@ class TestBuild(unittest.TestCase):
             second = {p.name: p.read_bytes() for p in piece.iterdir() if p.is_file()}
             self.assertEqual(first, second)
 
-    def test_mirror_region_gives_a_bar_mesh(self):
-        import trimesh
-        model = CUBE_MODEL + '''
-def mirror_region(side):
-    return lambda p: p[:, 2] > side / 2 - 0.01      # the top face is the bar
-'''
-        with tempfile.TemporaryDirectory() as tmp:
-            piece = Path(tmp) / "cube"
-            piece.mkdir()
-            (piece / "model.py").write_text(model)
-            build_piece(piece, renders=False)
-            scene = trimesh.load(piece / "cube.glb")
-            self.assertEqual(sorted(scene.geometry), ["bar", "body"])
-            # glTF is in metres: one 10 mm face is the bar, the other five are the body.
-            self.assertAlmostEqual(scene.geometry["bar"].area * 1e6, 100.0, places=3)
-            self.assertAlmostEqual(scene.geometry["body"].area * 1e6, 500.0, places=3)
-            self.assertEqual(json.loads((piece / "weight.json").read_text())["weight_g"], 10.36)
-
 
 if __name__ == "__main__":
     unittest.main()
