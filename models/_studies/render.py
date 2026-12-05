@@ -29,7 +29,7 @@ TILE = (720, 960)
 SAMPLES = 160
 SCALE = 0.1          # scene units per millimetre
 FORM_SCALE = {"bracelet": 0.047}   # bigger pieces are shrunk to sit in the same lights
-ZOOM = {"worn": 0.86, "close": 2.6}   # per view, on top of the form scale
+ZOOM = {"worn": 0.86, "close": 2.6, "above": 1.15}   # per view, on top of the form scale
 WRIST_HEIGHT = 42.0  # mm, centre of the wrist above the floor in a worn view
 TURN = 36            # degrees the piece is turned away from the camera
 # form: {view: (turn about the vertical axis, camera height over distance, aim height in mm,
@@ -38,7 +38,8 @@ VIEWS = {
     "pendant": {"front": (TURN, 0.30, 17.2, 1.0), "back": (TURN + 180, 0.30, 17.2, 1.0)},
     "ring": {"front": (TURN + 22, 0.62, 13.0, 0.5)},
     "bracelet": {"worn": (-52, 0.85, 50.0, 0.6), "solo": (TURN + 22, 0.62, 26.0, 0.5),
-                 "profile": (4, 0.16, 25.0, 0.8), "close": (TURN + 30, 0.55, 45.0, 0.5)},
+                 "profile": (4, 0.16, 25.0, 0.8), "close": (TURN + 30, 0.55, 45.0, 0.5),
+                 "above": (-78, 2.4, 58.0, 0.45)},   # worn, looking down on the top of the wrist
 }
 DISTANCE = 26.0
 ONLY_VIEWS = [a.split("=")[1] for a in sys.argv if a.startswith("--view=")]
@@ -350,8 +351,8 @@ def render_all(piece_dir, prefixes):
             materials = (materials[0], lines[line])
             scale = FORM_SCALE.get(form, SCALE) * ZOOM.get(view, 1.0)
             aim(cam, aim_mm, slope, scale)
-            obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view == "worn"), polished=polished)
-            if view == "worn":
+            obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view in ("worn", "above")), polished=polished)
+            if view in ("worn", "above"):
                 obj.append(arm_form(turn, scale))
             sc.render.filepath = str(out / f"{name}-{view}.png")
             bpy.ops.render.render(write_still=True)

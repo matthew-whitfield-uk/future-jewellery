@@ -65,3 +65,7 @@ Mark all twelve. Give a reason for two or three so the next round learns from it
 ## Round 4, 5 Dec 2026
 
 Matt on round 3 (`feedback/_studies/round-3.md`): Dome is the favourite but looks dumpy standing on its own; he asked for a range of Domes at different levels of refinement. Round 4 is twelve Domes in `models/_dome/`, each shown on its own, in profile, worn and close up.
+
+## Round 5, 5 Dec 2026
+
+Matt on round 4 (`feedback/_studies/round-4.md`): Soft ends is the favourite, with a tad more width around the wrist so it does not feel stingy. Round 5 is eight versions in `models/_sweep/`, each shown on its own, worn, from above, in profile and close up.

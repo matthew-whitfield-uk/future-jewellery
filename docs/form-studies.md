@@ -142,9 +142,9 @@ One baseline (S00, the current defaults on a 30 x 12 x 5 mm slab) and twelve stu
 
 Any of these works:
 
-- Comment on the pull request with the codes: "keep D06 D08, kill D04, D05 but wider".
-- Open any `.step` file from `models/_dome/`, `models/_hull/`, `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
-- Write longer notes in `feedback/_studies/round-4.md`.
+- Comment on the pull request with the codes: "keep E02 E05, kill E03, E04 but lighter".
+- Open any `.step` file from `models/_sweep/`, `models/_dome/`, `models/_hull/`, `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
+- Write longer notes in `feedback/_studies/round-5.md`.
 
 ## What the next round does with your marks
 
@@ -162,11 +162,12 @@ Any of these works:
 ## Rebuilding
 
 ```
-python tools/build.py models/_studies models/_concepts models/_bracelets models/_hull models/_dome --no-renders
+python tools/build.py models/_studies models/_concepts models/_bracelets models/_hull models/_dome models/_sweep --no-renders
 python -m pip install bpy                     # Blender as a Python module, for the studio renders
 python models/_studies/render.py models/_studies
 python models/_studies/render.py models/_concepts
 python models/_studies/render.py models/_bracelets
 python models/_studies/render.py models/_hull
 python models/_studies/render.py models/_dome
+python models/_studies/render.py models/_sweep
 ```
