@@ -1,0 +1,26 @@
+{
+  "piece": "third",
+  "variant": "t04-band",
+  "source": "models/_third/model.py",
+  "design_language_version": "2.0",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 651.564,
+  "weight_g": 6.75,
+  "hallmark_required": false,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 22.4,
+    "y": 6.0,
+    "z": 22.393
+  },
+  "surface_area_mm2": 1024.353,
+  "mesh": {
+    "triangles": 34004,
+    "watertight": true,
+    "volume_mm3": 651.243
+  },
+  "params": {
+    "style": "band"
+  }
+}

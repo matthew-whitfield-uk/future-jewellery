@@ -1,0 +1,26 @@
+{
+  "piece": "third",
+  "variant": "t06-plate",
+  "source": "models/_third/model.py",
+  "design_language_version": "2.0",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 634.095,
+  "weight_g": 6.569,
+  "hallmark_required": false,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 34.0,
+    "y": 8.0,
+    "z": 6.42
+  },
+  "surface_area_mm2": 816.352,
+  "mesh": {
+    "triangles": 29758,
+    "watertight": false,
+    "volume_mm3": 633.586
+  },
+  "params": {
+    "style": "plate"
+  }
+}

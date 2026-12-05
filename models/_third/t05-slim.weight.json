@@ -1,0 +1,26 @@
+{
+  "piece": "third",
+  "variant": "t05-slim",
+  "source": "models/_third/model.py",
+  "design_language_version": "2.0",
+  "material": "sterling silver (925)",
+  "density_g_per_cm3": 10.36,
+  "volume_mm3": 2125.811,
+  "weight_g": 22.023,
+  "hallmark_required": true,
+  "hallmark_exempt_below_g": 7.78,
+  "bounding_box_mm": {
+    "x": 62.796,
+    "y": 7.0,
+    "z": 47.618
+  },
+  "surface_area_mm2": 2619.233,
+  "mesh": {
+    "triangles": 94664,
+    "watertight": false,
+    "volume_mm3": 2124.096
+  },
+  "params": {
+    "style": "slim"
+  }
+}
