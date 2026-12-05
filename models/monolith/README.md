@@ -4,12 +4,13 @@ A square signet in silver carrying one line. Built against the design and making
 
 ## Where it stands (5 Dec)
 
-Matt kept two rings and discarded the rest:
+**Matt's pick for the initial design: across rail fine** (5 Dec, "lets go with that for an initial design"). A 12 x 12 mm face with the 1.5 mm line cut right through the face and both shoulders, so the ring is two rails joined round the palm half, on an 8 mm band. 17.3 g at UK P. It is `monolith-across-rail-fine` in `model.py`.
 
-- **across**: a 12 x 12 mm face with the line centred across the finger.
-- **orbit**: the same, with the line carried on round the whole band.
+![across rail fine](renders/sheets/monolith-across-rail-fine.jpg)
 
-The aim is less is more: one line, nothing added for its own sake. The ring's face is 12 mm, the width of the Hull bracelet, and carries the same 1.5 mm line. Orbit is the Hull's idea on a finger: one line the whole way round.
+Open on it: the slot is 1.5 mm, under the 2 mm the feasibility note below suggests for comfort, so whether it pinches needs a print and a maker's view. The hallmark flat has to move to the palm side, and the outer slot edges still need breaking.
+
+Before that Matt kept **across** (line centred across the finger) and **orbit** (line carried round the band) and discarded the rest. The other variants below are the rounds that led to the pick and are kept for comparison.
 
 Everything below changes one small thing at a time. Each strip shows the ring, a close-up of the line, and the ring on a plain mannequin hand.
 
