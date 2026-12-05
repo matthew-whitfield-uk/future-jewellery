@@ -4,7 +4,7 @@ A square signet in silver carrying one line. Built against the design and making
 
 ## Where it stands (5 Dec)
 
-**Matt's picks: across rail fine and the slim band** (5 Dec: "across rail fine I like - lets go with that for an initial design", then "maybe slim too ... keep it thinner", then "fine/slim I like - need to see it in person now"). The ring is a 12 x 12 mm face with the 1.5 mm line cut right through the face and both shoulders, so it is two rails joined round the palm half. The open question is the band: 8 mm (rail fine, 17.3 g), 7 mm (rail fine mid, 16.4 g) or 6 mm (rail fine slim, 15.5 g).
+**Matt's picks: across rail fine and the slim band** (5 Dec: "across rail fine I like - lets go with that for an initial design", then "maybe slim too ... keep it thinner", then "fine/slim I like - need to see it in person now"). The ring is a 12 x 12 mm face with the 1.5 mm line cut right through the face and both shoulders, so it is two rails joined round the palm half. **The lead is rail fine on the 8 mm band** (17.3 g): after seeing the band widths on a finger in the 3D preview, Matt said "like these - maybe 1 is the best just for the fact that it gives the ring more stability and feels like it wont break at all" (number 1 in the preview list is rail fine). The 7 mm (rail fine mid, 16.4 g) and 6 mm (rail fine slim, 15.5 g) bands stay as the alternatives to compare in the hand.
 
 ![across rail fine](renders/sheets/monolith-across-rail-fine.jpg)
 
