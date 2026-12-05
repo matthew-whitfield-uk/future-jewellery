@@ -33,14 +33,21 @@ class TestRingSize(unittest.TestCase):
             self.assertAlmostEqual(bb.ylen, model.PARAMS["block_along"], places=2)
 
 
-class TestV0(unittest.TestCase):
+class TestPicks(unittest.TestCase):
     def test_weight_and_finishes(self):
-        solid = to_solid(model.build(**model.PARAMS))
-        grams = grams_from_mm3(solid.Volume())
-        low, high = 15, 18                       # the card's range at a mid size
-        self.assertTrue(low <= grams <= high, grams)
-        meshes = meshes_by_finish(solid, model, model.PARAMS)
-        self.assertEqual(sorted(meshes), ["bar", "body"])
+        for name in ("monolith-signet-across", "monolith-signet-orbit"):
+            params = {**model.PARAMS, **model.VARIANTS[name]}
+            solid = to_solid(model.build(**params))
+            grams = grams_from_mm3(solid.Volume())
+            low, high = 15, 18                       # the card's range at a mid size
+            self.assertTrue(low <= grams <= high, (name, grams))
+            meshes = meshes_by_finish(solid, model, params)
+            self.assertEqual(sorted(meshes), ["bar", "body"])
+
+    def test_line_finish_names_the_mesh(self):
+        params = {**model.PARAMS, **model.VARIANTS["monolith-across-blasted"]}
+        meshes = meshes_by_finish(to_solid(model.build(**params)), model, params)
+        self.assertEqual(sorted(meshes), ["bar-blasted", "body"])
 
 
 if __name__ == "__main__":

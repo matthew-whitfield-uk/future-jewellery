@@ -145,6 +145,8 @@ def meshes_by_finish(shape: cq.Shape, model, params: dict) -> dict[str, trimesh.
 FINISH_MATERIALS = {
     "body": dict(name="silver-brushed", roughnessFactor=0.35),
     "bar": dict(name="silver-mirror", roughnessFactor=0.05),
+    "bar-satin": dict(name="silver-satin", roughnessFactor=0.22),
+    "bar-blasted": dict(name="silver-blasted", roughnessFactor=0.62),
 }
 
 

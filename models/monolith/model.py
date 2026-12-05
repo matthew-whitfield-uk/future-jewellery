@@ -27,7 +27,7 @@ import cadquery as cq
 import yaml
 
 NAME = "monolith"
-DESIGN_LANGUAGE_VERSION = "1.1"
+DESIGN_LANGUAGE_VERSION = "2.0"
 
 _SPEC = yaml.safe_load((Path(__file__).resolve().parents[2] / "spec" / "params.yaml").read_text())
 _STYLE = {k: v["value"] for k, v in _SPEC["style"].items()}
@@ -96,66 +96,54 @@ PARAMS["bar_angle"] = 0.0          # degrees the bar is turned on the face (45 =
 PARAMS["bar_wrap"] = False         # True: the channel carries on round the whole ring
 PARAMS["taper_style"] = "straight" # "straight" sides, or "curve": one S-curve from the face to the band
 PARAMS["shoulder_sweep"] = False   # True: the shoulders sweep in with a concave curve, seen from the front
+PARAMS["bar_open"] = 0.0           # length of the line that is cut right through to the finger (0 = none)
+PARAMS["line_finish"] = "mirror"   # finish of the line: "mirror", "satin" or "blasted"
 PARAMS["edge_style"] = "radius"   # "radius" (soft by default) or "chamfer" (the sharp departure)
 
 _SIGNET = {"block_across": 12.0, "block_along": 12.0}
 
 VARIANTS = {
-    # The v0 proposal, at two sizes.
-    "monolith-uk-p": {},
-    "monolith-uk-t": {"ring_size": "T"},
-    # Style options, all at UK P.
-    "monolith-tower": {"block_across": 10.0, "block_along": 14.0},
-    "monolith-stele": {"block_across": 8.0, "block_along": 12.0, "block_top": 7.0, "block_wall": 6.0,
-                       "band_width": 5.0, "bar_axis": "short"},
-    "monolith-plinth": {"shoulder": "step", "block_top": 5.5, "inner_radius": 0.4, "band_thickness": 2.4},
-    "monolith-bridge": {"block_across": 16.0, "block_along": 8.0, "band_width": 8.0, "block_top": 3.5,
-                        "block_wall": 3.0, "band_thickness": 2.0},
-    "monolith-gate": {"shoulder": "slab", "block_across": 22.0, "block_along": 7.0, "block_top": 3.0,
-                      "band_thickness": 2.0},
-    "monolith-offset": {"block_across": 12.0, "block_along": 12.0, "bar_offset": 3.0},
-    # Round 2 (Matt, 1 Dec): the square signet with the bar centred, in several placements...
+    # Matt's two picks from rounds 1 and 2 (1 and 5 Dec). Everything else was discarded; it is in git history.
     "monolith-signet-across": {**_SIGNET},
-    "monolith-signet-along": {**_SIGNET, "bar_axis": "short"},
-    "monolith-signet-inset": {**_SIGNET, "bar_end_margin": 2.0},
-    "monolith-signet-diagonal": {**_SIGNET, "bar_angle": 45.0},
-    "monolith-signet-wide": {**_SIGNET, "bar_width": 3.0, "bar_depth": 0.6},
+    "monolith-signet-across-uk-t": {**_SIGNET, "ring_size": "T"},
     "monolith-signet-orbit": {**_SIGNET, "bar_wrap": True},
-    # ...and smoother ways down from the face to the band.
-    "monolith-signet-flare": {**_SIGNET, "block_wall": 1.0, "taper_style": "curve", "taper_end": -11.0},
-    "monolith-signet-curve": {**_SIGNET, "block_wall": 1.5, "taper_style": "curve", "taper_end": -4.0},
-    "monolith-signet-sweep": {**_SIGNET, "block_wall": 1.5, "block_top": 5.0, "taper_style": "curve",
-                              "taper_end": -4.0, "shoulder_sweep": True},
-    "monolith-signet-slim": {**_SIGNET, "block_wall": 1.5, "block_top": 5.0, "taper_style": "curve",
-                             "taper_end": -2.0, "shoulder_sweep": True, "band_width": 4.0},
-    # Departures. Each breaks a named guideline on purpose.
-    "monolith-soft": {"edge_radius": 1.4, "corner_radius": 3.0, "belt_radius": 4.0, "face_edge": "radius",
-                      "band_thickness": 2.4, "bar_lip_chamfer": 0.2},
-    "monolith-sharp": {"edge_radius": 0.4, "corner_radius": 0.0, "belt_radius": 0.0, "taper_flow": 0.0,
-                       "taper_end": -11.0, "edge_style": "chamfer"},
+    # Round 3 (Matt, 5 Dec): across and orbit are the keepers. Quieter versions of each.
+    # The face is 12 mm, the width of the Hull bracelet, and carries the same 1.5 mm line.
+    "monolith-across-fine": {**_SIGNET, "bar_width": 1.0, "bar_depth": 0.6},
+    "monolith-across-shallow": {**_SIGNET, "bar_depth": 0.4, "bar_lip_chamfer": 0.2},
+    "monolith-across-pure": {**_SIGNET, "face_edge": "radius", "bar_lip_chamfer": 0.2},
+    "monolith-across-low": {**_SIGNET, "block_top": 3.5, "block_wall": 3.0},
+    "monolith-orbit-fine": {**_SIGNET, "bar_wrap": True, "bar_width": 1.0, "bar_depth": 0.6},
+    "monolith-orbit-pure": {**_SIGNET, "bar_wrap": True, "face_edge": "radius", "bar_lip_chamfer": 0.2},
+    "monolith-orbit-band": {**_SIGNET, "bar_wrap": True, "band_width": 9.0, "block_top": 3.5, "block_wall": 3.0},
+    # Matt, 5 Dec: cut the line right through so skin shows; the line need not be polished.
+    "monolith-across-open": {**_SIGNET, "bar_open": 8.0},
+    "monolith-across-split": {**_SIGNET, "bar_open": 12.0},
+    "monolith-orbit-open": {**_SIGNET, "bar_wrap": True, "bar_open": 8.0},
+    "monolith-across-satin": {**_SIGNET, "line_finish": "satin"},
+    "monolith-across-blasted": {**_SIGNET, "line_finish": "blasted"},
+    "monolith-orbit-satin": {**_SIGNET, "bar_wrap": True, "line_finish": "satin"},
+    "monolith-orbit-blasted": {**_SIGNET, "bar_wrap": True, "line_finish": "blasted"},
 }
 
 VARIANT_NOTES = {
-    "monolith-uk-p": "The v0 proposal. 14 x 10 mm block, bar across the finger, band tapering in.",
-    "monolith-uk-t": "The same ring at UK T.",
-    "monolith-tower": "Block turned to run along the finger, 10 x 14 mm; the bar points down the finger.",
-    "monolith-stele": "A tall, narrow block standing 7 mm off the finger, with a short bar across it.",
-    "monolith-plinth": "No shoulders: a plain box standing on a plain band.",
-    "monolith-bridge": "Low and wide: the band is as wide as the block, so the ring reads as one bent slab.",
-    "monolith-gate": "A flat slab with the finger hole cut through it; the bar runs the full 22 mm across the top.",
-    "monolith-offset": "Square 12 x 12 mm block with the bar pushed to one side.",
+    "monolith-signet-across-uk-t": "Across at UK T, the second size.",
     "monolith-signet-across": "Square 12 x 12 mm signet, bar centred, running across the finger.",
-    "monolith-signet-along": "The same, bar centred and running along the finger.",
-    "monolith-signet-inset": "Bar centred, stopping 2 mm short of each edge so the face stays whole.",
-    "monolith-signet-diagonal": "Bar centred, corner to corner.",
-    "monolith-signet-wide": "Bar centred, twice as wide (3 mm) and shallower (0.6 mm).",
     "monolith-signet-orbit": "The centred bar carries on down the shoulders and all the way round the band.",
-    "monolith-signet-flare": "Taper: almost no upright wall; one long curve runs from under the face to the palm.",
-    "monolith-signet-curve": "Taper: the sides fall from the face to the band in one S-curve.",
-    "monolith-signet-sweep": "Taper: S-curve sides, and the shoulders sweep in with a concave curve seen from the front.",
-    "monolith-signet-slim": "Taper: the sweep again, drawn down to a slim 4 mm band.",
-    "monolith-soft": "DEPARTURE from 'sharp where it matters': the bar face is rounded too; only the bar stays crisp.",
-    "monolith-sharp": "DEPARTURE from 'soft by default': every outside edge is a 0.4 mm chamfer, no radii.",
+    "monolith-across-fine": "Across with a finer line: 1.0 mm wide, 0.6 deep.",
+    "monolith-across-shallow": "Across with the line half as deep (0.4 mm), so its floor catches light from more angles.",
+    "monolith-across-pure": "Across with no polished chamfer round the face: the line is the only crisp thing on the ring.",
+    "monolith-across-low": "Across on a lower block, 3.5 mm off the finger instead of 4.5.",
+    "monolith-orbit-fine": "Orbit with a finer line: 1.0 mm wide, 0.6 deep.",
+    "monolith-orbit-pure": "Orbit with no polished chamfer round the face: one line, all the way round, and nothing else.",
+    "monolith-orbit-band": "Orbit on a lower block and a wide 9 mm band, the closest to the Hull bracelet.",
+    "monolith-across-open": "Across with the middle 8 mm of the line cut right through, so skin shows.",
+    "monolith-across-split": "Across with the whole line cut through: the face is two halves with skin between.",
+    "monolith-orbit-open": "Orbit with the line cut through over the finger and carried on as a channel round the band.",
+    "monolith-across-satin": "Across with the line and face edge satin instead of mirror.",
+    "monolith-across-blasted": "Across with the line and face edge bead-blasted: a frosted, matt line.",
+    "monolith-orbit-satin": "Orbit with the line satin instead of mirror.",
+    "monolith-orbit-blasted": "Orbit with the line bead-blasted: a frosted, matt line.",
 }
 
 
@@ -324,6 +312,21 @@ def build(**p):
         slice_ = cq.Workplane("XY").box(80, w, 80).translate((0, p["bar_offset"], 0))
         body = body.cut(slice_.cut(inner))
 
+    if p["bar_open"] > 0:
+        # Cut the middle of the line right through, so skin shows. Only for a bar across the finger.
+        window = (cq.Workplane("XY").box(p["bar_open"], w, zt + 2, centered=(True, True, False))
+                  .translate((0, p["bar_offset"], 0)))
+        body = body.cut(window)
+        # Break the two long edges where the slot meets the finger: they are against skin.
+        def slot_edge(e):
+            pts = [e.positionAt(t) for t in (0.0, 0.5, 1.0)]
+            return (all(abs(abs(q.y - p["bar_offset"]) - w / 2) < 1e-4 for q in pts)
+                    and all(abs(math.hypot(q.x, q.z) - ri) < 0.02 for q in pts))
+        try:
+            body = body.edges(_Pick(slot_edge)).chamfer(0.2)
+        except Exception:
+            pass
+
     # Hallmark flat: hidden inside the ring, under the block, long side along the finger.
     hl, hw = p["hallmark_length"], p["hallmark_width"]
     if hl > 0 and hw > 0:
@@ -338,18 +341,19 @@ def finish_of(face, **p):
     zt = ri + p["block_top"]
     c = face.Center()
     bb = face.BoundingBox()
+    line = "bar" if p["line_finish"] == "mirror" else "bar-" + p["line_finish"]
     if p["bar_wrap"]:
         half = p["bar_width"] / 2 + 1e-3
         if bb.ymin >= p["bar_offset"] - half and bb.ymax <= p["bar_offset"] + half:
-            return "bar"
+            return line
     if bb.zmax <= zt + 1e-4 and bb.zmin >= zt - max(p["bar_depth"], p["chamfer"]) - 1e-4 and bb.zmax - bb.zmin < 1.0:
         n = face.normalAt(c)
         flat_top = abs(n.z) > 0.999 and abs(c.z - zt) < 1e-4
         if not flat_top and p["face_edge"] == "chamfer":
-            return "bar"
+            return line
         if not flat_top:
             # soft departure: only the channel is mirror
             along_x = (p["block_across"] >= p["block_along"]) == (p["bar_axis"] == "long")
             off = (c.y if along_x else c.x) - p["bar_offset"]
-            return "bar" if abs(off) <= p["bar_width"] / 2 + p["bar_lip_chamfer"] + 1e-3 else "body"
+            return line if abs(off) <= p["bar_width"] / 2 + p["bar_lip_chamfer"] + 1e-3 else "body"
     return "body"

@@ -2,7 +2,7 @@
   "piece": "monolith",
   "variant": "monolith-signet-orbit",
   "source": "models/monolith/model.py",
-  "design_language_version": "1.1",
+  "design_language_version": "2.0",
   "material": "sterling silver (925)",
   "density_g_per_cm3": 10.36,
   "volume_mm3": 1582.085,
@@ -49,6 +49,8 @@
     "bar_wrap": true,
     "taper_style": "straight",
     "shoulder_sweep": false,
+    "bar_open": 0.0,
+    "line_finish": "mirror",
     "edge_style": "radius"
   },
   "note": "The centred bar carries on down the shoulders and all the way round the band."

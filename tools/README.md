@@ -93,7 +93,7 @@ python tools/sheet.py models/monolith      # renders/sheets/lineup.jpg and one s
 
 ## Finishes
 
-A model may define `finish_of(face, **params)`, returning `"bar"` for mirror-polished faces (the bar and the primary chamfers) and `"body"` for brushed ones. The GLB then holds one mesh per finish, named `body` and `bar`, which the viewer and `hero.py` use to show the two finishes. Without it the GLB holds a single `body` mesh.
+A model may define `finish_of(face, **params)`, returning `"bar"` for mirror-polished faces (the bar and the primary chamfers) and `"body"` for brushed ones. The GLB then holds one mesh per finish, named `body` and `bar`, which the viewer and `hero.py` use to show the two finishes. Without it the GLB holds a single `body` mesh. A model can also return `"bar-satin"` or `"bar-blasted"` for a line that is not polished.
 
 ## Binary files
 

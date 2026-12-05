@@ -6,7 +6,7 @@
 
 For every <variant>.glb in the piece folder this writes three views to
 renders/hero/: <variant>-hero.jpg (three-quarter), -face.jpg (looking down on
-the bar face) and -profile.jpg (through the ring). `--views worn` adds
+the bar face) and -profile.jpg (through the ring). `--views close` adds a close-up of the face and `--views worn` adds
 <variant>-worn.jpg, the ring on a plain mannequin hand. The mesh named "bar" is
 mirror polished and "body" is brushed, matching the design language.
 
@@ -40,6 +40,7 @@ VIEWS = {
     "face": ((0.35, -0.9, 2.6), 85),
     "profile": ((0.0, -3.0, 0.35), 100),
     "worn": ((1.25, -2.3, 2.35), 70),      # on a plain mannequin hand, for scale
+    "close": ((1.5, -2.0, 1.9), 150),      # the hero angle, zoomed in on the face and the line
 }
 
 
@@ -186,7 +187,8 @@ def mannequin(half: Vector, band_mm: float = 2.3):
 def load(glb: Path):
     bpy.ops.import_scene.gltf(filepath=str(glb))
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name != "Plane"]
-    mats = {"bar": metal("silver-mirror", 0.035, False), "body": metal("silver-brushed", 0.40, True)}
+    mats = {"bar": metal("silver-mirror", 0.035, False), "body": metal("silver-brushed", 0.40, True),
+            "bar-satin": metal("silver-satin", 0.22, False), "bar-blasted": metal("silver-blasted", 0.62, False)}
     lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
     for o in objs:
         bpy.context.view_layer.objects.active = o
@@ -195,7 +197,7 @@ def load(glb: Path):
         o.scale = (SCALE,) * 3
         bpy.ops.object.transform_apply(scale=True)
         o.data.materials.clear()
-        o.data.materials.append(mats["bar" if o.name.startswith("bar") else "body"])
+        o.data.materials.append(mats.get(o.name.split(".")[0], mats["bar" if o.name.startswith("bar") else "body"]))
         # Curved faces shade smooth; real edges stay crisp.
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
@@ -237,7 +239,7 @@ def render_piece(glb: Path, out_dir: Path, views, samples=SAMPLES):
         cam_data.lens = lens
         cam_data.sensor_width = 36
         cam.location = Vector(position) * reach * 2.9
-        look_at(cam, (0, 0, 0.05 * reach))
+        look_at(cam, (0, 0, 0.62 * half.z if view == "close" else 0.05 * reach))
         cam_data.dof.use_dof = True
         cam_data.dof.focus_distance = cam.location.length - 0.3 * reach
         cam_data.dof.aperture_fstop = 16

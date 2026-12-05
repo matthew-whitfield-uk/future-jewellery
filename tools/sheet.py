@@ -21,7 +21,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-VIEWS = ["hero", "face", "profile", "worn"]
+VIEWS = ["hero", "close", "face", "profile", "worn"]
 TILE = 640
 INK = (236, 236, 238)
 DIM = (150, 152, 158)
@@ -57,7 +57,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("piece", type=Path)
     parser.add_argument("--columns", type=int, default=3)
-    parser.add_argument("--match", default="", help="only variants whose name contains this go in the lineup")
+    parser.add_argument("--match", action="append", default=[],
+                        help="only variants whose name contains this go in the lineup; repeat for either-or")
     parser.add_argument("--exclude", default="", help="variants whose name contains this stay out of the lineup")
     parser.add_argument("--view", default="hero", help="which view the lineup shows")
     parser.add_argument("--name", default="lineup", help="file name of the lineup, without .jpg")
@@ -83,7 +84,7 @@ def main(argv=None) -> int:
                f"{r['weight_g']:.1f} g  ·  {bb['x']:.0f} x {bb['y']:.0f} x {bb['z']:.0f} mm")
         strip.save(out / f"{v}.jpg", quality=88, optimize=True)
 
-    lineup = [v for v in names if v not in args.skip and args.match in v
+    lineup = [v for v in names if v not in args.skip and (not args.match or any(m in v for m in args.match))
               and not (args.exclude and args.exclude in v)
               and (hero / f"{v}-{args.view}.jpg").exists()]
     cols = args.columns
