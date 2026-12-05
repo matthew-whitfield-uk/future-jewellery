@@ -27,7 +27,7 @@ import cadquery as cq
 import yaml
 
 NAME = "hull"
-DESIGN_LANGUAGE_VERSION = "1.4"
+DESIGN_LANGUAGE_VERSION = "2.1"
 RENDER_VIEWS = ["worn", "solo", "profile"]
 SHEET_TITLE = "B10 round 3  ·  the Hull, refined"
 SHEET_LEAD = "Worn, on its own, and in profile. Brushed band, one mirror channel. "

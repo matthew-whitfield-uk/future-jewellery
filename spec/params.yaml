@@ -1,6 +1,6 @@
 # Parameters every model reads as defaults.
 #
-# Matches spec/design-language.md version 1.4. Units are millimetres and grams.
+# Matches spec/design-language.md version 2.0. Units are millimetres and grams.
 #
 # Each parameter has:
 #   value       the default
@@ -17,7 +17,7 @@
 # A piece may override any parameter, fixed ones included, but a fixed override
 # should cite the source that allows it (a maker, the assay office).
 
-language_version: "1.4"
+language_version: "2.1"
 
 # Physical constants. Defined here once; every script imports them from this file.
 constants:
@@ -113,9 +113,7 @@ style:
     unit: none
     kind: style
     confidence: strong
-    note: >-
-      One line per piece: the signature. Matt, 5 Dec 2026: "the single line at this point is
-      serving the purpose of our brand". Centred, same width and depth on every piece.
+    note: One bar per piece. Whether some pieces carry no bar at all is an open question.
     settled_by: Matt, B10
   edge_treatment:
     value: { default: radius, primary: chamfer }

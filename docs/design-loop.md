@@ -13,6 +13,8 @@ How a piece gets from an agent's first model to a design Matt has frozen. Every 
 4. **The language learns.** The agent works out what the feedback says about taste in general, not only about this piece, and proposes the edit to `spec/design-language.md` in the same PR. Matt can accept it, change it or strike it.
 5. **Matt merges** when the round is good enough to build on. Merging marks the item done.
 
+When a piece has gone a few rounds without moving in one direction, the agent says so plainly and suggests a break or building it (a print or a sample). See "Call the peak" in [`spec/design-language.md`](../spec/design-language.md).
+
 ## Taste comes first
 
 The design language is a record of what Matt has liked so far. It is not a test the designs must pass.

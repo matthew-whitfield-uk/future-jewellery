@@ -1,5 +1,5 @@
 ---
-id: B12
+id: B13
 title: Material and finish options
 workstream: B
 status: proposed
@@ -9,7 +9,7 @@ depends_on: B10
 output: research/material-and-finish.md
 ---
 
-# B12: Material and finish options
+# B13: Material and finish options
 
 ## Goal
 
