@@ -24,16 +24,18 @@ High quality, futuristic jewellery in silver. Clean, elegant shapes with very li
 
 ## Making principles
 
-Where the real effort goes. Most of this is inferred from Matt's direction and from how silver is made; little of it has been checked with a maker yet.
+Where the real effort goes. Sourced lines come from the B13 research (`research/B13-material-and-finish.md`, read 5 Dec 2026), which links every source; most are workshop experience, not tests. Nothing here has been checked with a maker yet.
 
 | Area | Principle | Source |
 | --- | --- | --- |
-| Material | Sterling silver (925) today. Alternatives that tarnish less or wear harder (for example Argentium, or a harder alloy) are worth a look before samples. | 925 from the plan; the alternatives are inferred |
-| Machining | Pieces should look cut from one solid block, with machined detail that shows care: crisp, even, deliberate. Whether a piece is truly milled from solid or cast and then machined is open, and is a maker question. | Look (Matt, board); method inferred |
-| Finishing | Grand Seiko's Zaratsu finishing is the standard to aim at: flat planes, a sharp ridge, a clean change from one finish to the next. The finish is part of the design, not an afterthought. | Matt, 5 Dec 2026 (board #25-26, "Keep ++ 100% on brand") |
-| Comfort | No sharp edges against skin; rounded insides; a weight that feels solid but not heavy over a day. A line cut right through a ring, so skin shows, must still feel smooth inside. | Edges from the fixed rules; the rest inferred |
-| Durability | Brushed and matte surfaces hide wear better than mirror, and can be refreshed. Walls stay thick enough not to bend. Any cut-through line needs enough metal either side to hold the ring's shape. | Inferred |
-| Hallmark | Every piece is over 7.78 g, so every piece gets a hallmark on a flat hidden face, designed in from the start. | Fixed |
+| Material | 925 sterling for the first casts. Argentium (935/940) is worth one test piece: less and lighter tarnish, no firescale, oven-hardenable, hallmarks as sterling, a little dearer. No plating: rhodium wears through on a ring in about a year and would change the line. | Sourced (B13) |
+| Making | Cast for prototypes and one-offs: it is the only practical route to these shapes now. Cast silver comes out soft, so every piece is hardened (heat aged or steel-shot tumbled) before it is worn. Milling from solid stays the production question. | Sourced (B13, B8); the hardening step is inferred |
+| The line | Dark: a channel about 0.8 mm deep, blackened with liver of sulphur after the body is brushed. It lasts in a recess, renews in minutes, and tarnish helps it rather than harms it. On the ring the through slot reads dark by shadow, so both pieces carry a dark line in brushed silver. Glass enamel is the premium upgrade to test; resin and metal inlays are out (too soft, or a "+METAL" hallmark). | Sourced (B13); the choice of dark is proposed, for Matt |
+| Finishing | Body brushed last, in one direction, along the length. Grand Seiko's Zaratsu finishing is the standard: flat planes, a sharp ridge, a clean change from one finish to the next. Brushed silver wears to a soft semi-polish and is refreshed with a fine pad in the original direction; edges by a jeweller. | Zaratsu: Matt, 5 Dec 2026; wear and refresh sourced (B13) |
+| Strength | Ring: open-top rails at least 1.8 to 2 mm thick, hardened. Cuff: cast silver does not spring, so the Hull is a rigid cuff that goes on sideways through a gap of at least 25 mm, not one bent open each day. | Cast and spring sourced (B13); thicknesses inferred |
+| Comfort | Comfort-fit inside on the ring (needs at least 1.5 mm of band). Every skin edge rounded to at least 0.3 mm (the caster's fillet), including the inside lips of a through slot. A weight that feels solid but not heavy over a day. Sterling has no nickel added; confirm with the caster's alloy sheet. | Sourced (B13); weight inferred |
+| Durability | Finishes are chosen so the owner or any jeweller can renew them: re-brush, re-blacken, re-polish edges. Nothing that only the original maker can repair. | Inferred from B13 |
+| Hallmark | Every piece is over 7.78 g, so every piece gets a laser hallmark on a flat hidden face of at least 8 x 2.5 mm: ring inside the band under the palm, Hull inside one end. | Fixed; placement sourced (A1, B13) |
 
 ## Where each piece stands
 
@@ -104,7 +106,7 @@ The mood: futuristic and architectural. Single-block materials, bar lights, heav
 | Weight | Heavy enough to feel solid, capped so the margin holds | Caps: Monolith 20 g, Core 24 g, Hull 50 g | Reasoned (10% over the plan estimates) | C3 |
 | Not bland | Less is more, but not plain. Every piece carries intentional, interesting detail that identifies the brand and shows premium material and machining. The value of detail peaks early: a little, done with intent, then stop. A plain band or box with nothing to catch the eye is out, however well made | A plain statement | Strong (Matt, 5 Dec 2026; he killed Le Gramme and the Beogram 1202 as bland) | B10 |
 | Not already on sale | The line must not read as an existing signet with a line across it. The nearest one found is the All Blues Line ring square (board #38) | Compare each study against it by eye | Strong (Matt: "depressingly similar to my v1 designs") | B10 |
-| Not this | Skulls, creatures, circuit traces, blackened recesses, cable texture, charms, anything that looks decorated | A plain statement | Strong (Matt confirmed the avoid list) | |
+| Not this | Skulls, creatures, circuit traces, blackened recesses (under review in B13: a dark line is proposed for Matt's decision), cable texture, charms, anything that looks decorated | A plain statement | Strong (Matt confirmed the avoid list) | |
 
 Finish names used in renders and maker briefs: `brushed`, `mirror`, `satin`, `bead-blasted`. `brushed` is the default body; any of the others can be the contrasting line finish.
 
@@ -124,8 +126,8 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 
 | Question | Settled by |
 | --- | --- |
-| How the bar is made: polished channel, through slot, or inlay | B3 |
-| Which material: 925 sterling, or an alloy that tarnishes less or wears harder | A maker conversation, before samples |
+| How the bar is made: polished channel, through slot, or inlay. B13 proposes a dark (oxidised) channel; Matt decides | B3, B13 |
+| Which material: 925 sterling, or an alloy that tarnishes less or wears harder. B13: 925 first, one Argentium test | A maker conversation, before samples |
 | Whether a piece is milled from solid or cast and then machined, and what each costs | C2 |
 | Proportions: how tall, how thick, how much bar, where the bar stops | B10 |
 | Whether every piece needs a bar, or some carry the line by mass alone | B10 (one study without a bar), then Matt at Gate 1 |
@@ -145,3 +147,4 @@ Things nobody has seen yet, so nobody knows. Each is settled by Matt looking at 
 | 1.1 | 30 Nov 2026 | "Flat planes, right angles" became "Soft by default, sharp where it matters": edges are rounded by default (radius 1.0 mm, inside corners 0.5 mm) and the 0.4 mm chamfer is kept for primary edges only. | Matt on PR #3: prefers border radius on most edges, with angles for the primary items and for contrast. |
 | 1.2 (B2) | 5 Dec 2026 | Takes the next version number when merged, since PRs #10 and #11 also propose a 1.2. Mood made explicit as modern, not legacy brutalism, with Grand Seiko finishing as the clearest brand picture. "Two finishes" raised to strong as an idea, and the line no longer has to be mirror: any finish that contrasts with the body. Added "Not bland" (intentional detail, peaking early) and "Not already on sale". "Not this" confirmed. Curves now lean yes, and B10 must show a flowing form. | Matt's marks on the reference board (B2, PR #4): killed brutalist and bland references, kept Grand Seiko ++, kept Hadid and Buhai, found All Blues too close to his v1. Then, 5 Dec in the project chat: detail should be intentional and interesting, and the metal lines don't need polishing. |
 | 2.0 (B12) | 5 Dec 2026 | The file becomes the one living document for design and making. New sections on top: the brand in one paragraph, nine design principles, making principles (material, machining, finishing, comfort, durability, hallmark), where each piece stands, how design threads add to the file, and how we work together, including calling a creative peak. "One bar" became "One line", the brand signature. Two open questions added on material and making method. Every statement is marked as Matt's or inferred. The guideline tables and numbers below are unchanged. | Matt, 5 Dec 2026, project chat: asked for one document of the brand's design and manufacturing principles that every thread feeds into; picked Hull and the Across/Orbit signet; defined the detail curve; asked to be told when an idea hits a creative peak. |
+| 2.x (B13) | 5 Dec 2026 | Making principles rewritten from research: 925 first with an Argentium test, no plating, cast then hardened, a dark oxidised line proposed, brushed body refreshed by the owner, a rigid (not springy) Hull, 1.8 to 2 mm ring rails, 0.3 mm minimum skin edge, hallmark places for both pieces. "Blackened recesses" in "Not this" marked as under review. Takes the next version number when merged. | B13 research (`research/B13-material-and-finish.md`); Matt greenlit finish and making research, 5 Dec 2026. The dark line is proposed, not yet Matt's. |
