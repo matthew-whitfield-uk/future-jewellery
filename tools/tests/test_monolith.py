@@ -49,6 +49,16 @@ class TestPicks(unittest.TestCase):
         meshes = meshes_by_finish(to_solid(model.build(**params)), model, params)
         self.assertEqual(sorted(meshes), ["bar-blasted", "body"])
 
+    def test_blackened_keeps_the_chamfers_mirror(self):
+        params = {**model.PARAMS, **model.VARIANTS["monolith-across-dark"]}
+        meshes = meshes_by_finish(to_solid(model.build(**params)), model, params)
+        self.assertEqual(sorted(meshes), ["bar", "bar-blackened", "body"])
+
+    def test_slot_finish_names_the_slot_walls(self):
+        params = {**model.PARAMS, **model.VARIANTS["monolith-across-rail-fine-dark"]}
+        meshes = meshes_by_finish(to_solid(model.build(**params)), model, params)
+        self.assertIn("bar-blackened", meshes)
+
 
 if __name__ == "__main__":
     unittest.main()

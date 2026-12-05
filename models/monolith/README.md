@@ -67,6 +67,28 @@ Matt asked (5 Dec) whether the top could expose the skin completely, held only b
 
 In the models only the skin-side slot edges are rounded (0.3 mm). The outer slot edges are left sharp for the maker to break.
 
+## The line: dark, textured, or a flush dark inlay
+
+Matt asked (5 Dec) to see dark against texture, then picked a **flush dark inlay** as the brand's line: blackened "looks fake/painted", bead-blasted "looked bland", the inlay "looked machined and purposeful". The making principles (2.1) set it as matte black enamel in a channel 1.5 mm wide and about 0.6 mm deep.
+
+![The line, close up](renders/sheets/line-close.jpg)
+
+![The line, worn](renders/sheets/line-worn.jpg)
+
+![The inlay on across and orbit](renders/sheets/inlay-lineup.jpg)
+
+| | |
+| --- | --- |
+| ![rail fine dark](renders/sheets/monolith-across-rail-fine-dark.jpg) | **across rail fine dark.** The lead ring with the walls of the slot blackened. The line reads black from every angle. |
+| ![rail fine blasted](renders/sheets/monolith-across-rail-fine-blasted.jpg) | **across rail fine blasted.** The walls bead-blasted. Almost no visible difference. |
+| ![across inlay](renders/sheets/monolith-across-inlay.jpg) | **across inlay.** The closed line as a flush dark inlay: no channel, a black 1.5 mm stripe level with the face. The same line as the Hull. |
+| ![orbit inlay](renders/sheets/monolith-orbit-inlay.jpg) | **orbit inlay.** The inlay carried round the whole band. |
+| ![across dark](renders/sheets/monolith-across-dark.jpg) | **across dark.** The closed 0.8 mm channel blackened, lips polished back. |
+
+**An open slot cannot hold an inlay.** On across rail fine the line is air, so the choice is between the open slot (skin shows; reads dark when worn, as a gap off the hand) and the flush inlay on the closed face (matches the Hull exactly, stronger, nothing to pinch). They share everything but the line, so both can go to a sample.
+
+In the models the inlay is a face of its own named `bar-inlay`, drawn as a pocket 0.03 mm deep (0.12 on orbit) only so it shows as a separate surface. The real pocket is about 0.6 mm deep and filled level. Weights count the inlay as silver.
+
 ## The line without polish
 
 ![Finish, close up](renders/sheets/finish-close.jpg)
@@ -125,6 +147,11 @@ Sterling silver (925), from the exact solid. All at UK P unless named.
 | across rail fine slim | 15.5 g | 22.3 x 12.0 x 24.6 mm |
 | across rail fine slim deep | 16.9 g | 23.1 x 12.0 x 25.0 mm |
 | across rail wide | 13.6 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine dark | 17.3 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine blasted | 17.3 g | 22.3 x 12.0 x 24.6 mm |
+| across dark | 17.2 g | 22.3 x 12.0 x 24.6 mm |
+| across inlay | 17.4 g | 22.3 x 12.0 x 24.6 mm |
+| orbit inlay | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | across satin | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | across blasted | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | orbit satin | 16.4 g | 22.3 x 12.0 x 24.6 mm |
@@ -153,7 +180,7 @@ A flat 8 x 2.5 mm is cut inside the ring under the face, too shallow to feel. **
 ## Open it
 
 - Any `.step` in Plasticity, to push a face around.
-- Any `.glb` in the review viewer. The mesh named `bar` (or `bar-satin`, `bar-blasted`) is the line, `body` is brushed.
+- Any `.glb` in the review viewer. The mesh named `bar` (or `bar-satin`, `bar-blasted`, `bar-blackened`, `bar-inlay`) is the line, `body` is brushed.
 - `renders/hero/` holds the full-size ray traced images, `renders/` the measured drawings (front, side, top, three-quarter with a 10 mm bar).
 
 The earlier variants (rounds 1 and 2) were discarded on 5 Dec and removed. They are in git history before that date and pictured in PR #10.
@@ -166,8 +193,10 @@ python tools/hero.py models/monolith --views hero close worn
 python tools/hero.py models/monolith --only rail --views face
 python tools/sheet.py models/monolith --match rail --skip monolith-across-rail-fine-slim monolith-across-rail-fine-mid monolith-across-rail-fine-slim-deep --view hero --name rail-lineup
 python tools/sheet.py models/monolith --match rail --skip monolith-across-rail-fine-slim monolith-across-rail-fine-mid monolith-across-rail-fine-slim-deep --view worn --name rail-worn
-python tools/sheet.py models/monolith --match rail-fine --view hero --name rail-thin-lineup
-python tools/sheet.py models/monolith --match rail-fine --view worn --name rail-thin-worn
+python tools/sheet.py models/monolith --match rail-fine --skip monolith-across-rail-fine-dark monolith-across-rail-fine-blasted --view hero --name rail-thin-lineup
+python tools/sheet.py models/monolith --match rail-fine --skip monolith-across-rail-fine-dark monolith-across-rail-fine-blasted --view worn --name rail-thin-worn
+python tools/sheet.py models/monolith --match monolith-across-rail-fine --match monolith-across-dark --match monolith-across-blasted --match monolith-across-inlay --skip monolith-across-rail-fine-slim monolith-across-rail-fine-mid monolith-across-rail-fine-slim-deep --view close --name line-close   # and --view worn --name line-worn
+python tools/sheet.py models/monolith --match inlay --view hero --name inlay-lineup
 python tools/sheet.py models/monolith --match rail --view face --name rail-above
 python tools/sheet.py models/monolith --match open --match split --view close --name open-close
 python tools/sheet.py models/monolith --match satin --match blasted --match monolith-signet-across --skip monolith-signet-across-uk-t --view close --name finish-close

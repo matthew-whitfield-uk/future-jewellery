@@ -51,6 +51,7 @@
     "shoulder_sweep": false,
     "bar_open": 12.0,
     "line_finish": "mirror",
+    "slot_finish": "body",
     "rail": false,
     "rail_join_z": 0.0,
     "edge_style": "radius"

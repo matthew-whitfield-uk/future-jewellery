@@ -147,6 +147,8 @@ FINISH_MATERIALS = {
     "bar": dict(name="silver-mirror", roughnessFactor=0.05),
     "bar-satin": dict(name="silver-satin", roughnessFactor=0.22),
     "bar-blasted": dict(name="silver-blasted", roughnessFactor=0.62),
+    "bar-inlay": dict(name="dark-inlay", roughnessFactor=0.6, metallicFactor=0.0, baseColorFactor=[0.03, 0.03, 0.035, 1.0]),
+    "bar-blackened": dict(name="silver-blackened", roughnessFactor=0.55, baseColorFactor=[0.05, 0.05, 0.055, 1.0]),
 }
 
 
@@ -160,9 +162,8 @@ def write_glb(meshes: dict[str, trimesh.Trimesh], path: Path):
         m.apply_scale(0.001)
         m.visual = trimesh.visual.TextureVisuals(
             material=trimesh.visual.material.PBRMaterial(
-                baseColorFactor=[0.97, 0.96, 0.95, 1.0],
-                metallicFactor=1.0,
-                **FINISH_MATERIALS.get(name, FINISH_MATERIALS["body"]),
+                **{"baseColorFactor": [0.97, 0.96, 0.95, 1.0], "metallicFactor": 1.0,
+                   **FINISH_MATERIALS.get(name, FINISH_MATERIALS["body"])},
             )
         )
         scene.add_geometry(m, node_name=name, geom_name=name)

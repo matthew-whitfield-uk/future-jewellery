@@ -65,13 +65,13 @@ def reset():
     return scene
 
 
-def metal(name: str, roughness: float, brushed: bool):
+def metal(name: str, roughness: float, brushed: bool, color=None, metallic: float = 1.0):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = SILVER
-    bsdf.inputs["Metallic"].default_value = 1.0
+    bsdf.inputs["Base Color"].default_value = color or SILVER
+    bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Roughness"].default_value = roughness
     if brushed:
         # Fine one-direction brushing: noise stretched along the piece's long axis.
@@ -188,7 +188,11 @@ def load(glb: Path):
     bpy.ops.import_scene.gltf(filepath=str(glb))
     objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name != "Plane"]
     mats = {"bar": metal("silver-mirror", 0.035, False), "body": metal("silver-brushed", 0.40, True),
-            "bar-satin": metal("silver-satin", 0.22, False), "bar-blasted": metal("silver-blasted", 0.62, False)}
+            "bar-satin": metal("silver-satin", 0.22, False), "bar-blasted": metal("silver-blasted", 0.62, False),
+            # oxidised (liver of sulphur) silver: near black, matt
+            # the flush dark inlay: black glass enamel stoned level and left matte, not a metal
+            "bar-inlay": metal("dark-inlay", 0.6, False, (0.012, 0.012, 0.015, 1.0), 0.0),
+            "bar-blackened": metal("silver-blackened", 0.55, False, (0.012, 0.012, 0.014, 1.0))}
     lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
     for o in objs:
         bpy.context.view_layer.objects.active = o

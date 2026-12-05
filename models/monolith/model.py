@@ -97,7 +97,10 @@ PARAMS["bar_wrap"] = False         # True: the channel carries on round the whol
 PARAMS["taper_style"] = "straight" # "straight" sides, or "curve": one S-curve from the face to the band
 PARAMS["shoulder_sweep"] = False   # True: the shoulders sweep in with a concave curve, seen from the front
 PARAMS["bar_open"] = 0.0           # length of the line that is cut right through to the finger (0 = none)
-PARAMS["line_finish"] = "mirror"   # finish of the line: "mirror", "satin" or "blasted"
+PARAMS["line_finish"] = "mirror"   # finish of the line: "mirror", "satin", "blasted", "blackened" or "inlay"
+                                   # (blackened: only the channel is oxidised dark; the chamfers stay mirror)
+PARAMS["slot_finish"] = "body"     # rail only: finish of the walls of the through slot:
+                                   # "body" (brushed), "blackened" or "blasted"
 PARAMS["rail"] = False             # True: the line is cut right through the face and down both shoulders,
                                    # so the ring is two rails joined only at the palm side
 PARAMS["rail_join_z"] = 0.0        # height (from the ring centre) below which the two rails stay joined
@@ -132,6 +135,13 @@ VARIANTS = {
     "monolith-across-open": {**_SIGNET, "bar_open": 8.0},
     "monolith-across-split": {**_SIGNET, "bar_open": 12.0},
     "monolith-orbit-open": {**_SIGNET, "bar_wrap": True, "bar_open": 8.0},
+    # dark against texture, on the picked ring and on the closed line
+    "monolith-across-rail-fine-dark": {**_SIGNET, "rail": True, "band_width": 8.0, "slot_finish": "blackened"},
+    "monolith-across-rail-fine-blasted": {**_SIGNET, "rail": True, "band_width": 8.0, "slot_finish": "blasted"},
+    "monolith-across-dark": {**_SIGNET, "line_finish": "blackened"},
+    # a flush dark inlay: the pocket is drawn 0.03 mm deep only so the line is its own face
+    "monolith-across-inlay": {**_SIGNET, "line_finish": "inlay", "bar_depth": 0.03, "bar_lip_chamfer": 0.01},
+    "monolith-orbit-inlay": {**_SIGNET, "bar_wrap": True, "line_finish": "inlay", "bar_depth": 0.12, "bar_lip_chamfer": 0.01},
     "monolith-across-satin": {**_SIGNET, "line_finish": "satin"},
     "monolith-across-blasted": {**_SIGNET, "line_finish": "blasted"},
     "monolith-orbit-satin": {**_SIGNET, "bar_wrap": True, "line_finish": "satin"},
@@ -154,6 +164,11 @@ VARIANT_NOTES = {
     "monolith-across-rail-fine-slim": "The pick (1.5 mm slot) on the thinner 6 mm band.",
     "monolith-across-rail-fine-mid": "The pick on a 7 mm band, halfway between.",
     "monolith-across-rail-fine-slim-deep": "The 6 mm band made 0.4 mm thicker (2.6 mm), which adds strength without adding width.",
+    "monolith-across-rail-fine-dark": "The pick with the walls of the slot blackened (oxidised), so the line reads dark from every angle.",
+    "monolith-across-rail-fine-blasted": "The pick with the walls of the slot bead-blasted: a frosted, matt line.",
+    "monolith-across-dark": "The closed line with its channel blackened and the lips polished back.",
+    "monolith-across-inlay": "The closed line as a flush dark inlay: no channel, a dark 1.5 mm stripe level with the face.",
+    "monolith-orbit-inlay": "The flush dark inlay carried round the whole band, as on the Hull.",
     "monolith-across-rail-wide": "A 5 mm opening: the face becomes two 3.5 mm bars with a clear band of skin between, on a 9 mm band.",
     "monolith-across-rail-slim": "The same on the standard 6 mm band: lighter to look at, and the weakest of the three.",
     "monolith-across-open": "Across with the middle 8 mm of the line cut right through, so skin shows.",
@@ -380,6 +395,18 @@ def finish_of(face, **p):
     c = face.Center()
     bb = face.BoundingBox()
     line = "bar" if p["line_finish"] == "mirror" else "bar-" + p["line_finish"]
+    half_w = p["bar_width"] / 2 + 0.02   # a meshed face reports a slightly larger box
+    in_line = bb.ymin >= p["bar_offset"] - half_w and bb.ymax <= p["bar_offset"] + half_w
+    if p["rail"] and p["slot_finish"] != "body" and in_line:
+        return "bar-" + p["slot_finish"]
+    if p["line_finish"] in ("blackened", "inlay"):
+        # only the channel itself goes dark; lips and face chamfers are polished back to mirror
+        in_top = bb.zmax <= zt + 1e-4 and bb.zmin >= zt - max(p["bar_depth"], p["chamfer"]) - 1e-4
+        if in_line and bb.zmax < zt - 1e-4 + 1e-3 and (p["bar_wrap"] or in_top):
+            n = face.normalAt(c)
+            if not (abs(n.z) > 0.999 and abs(c.z - zt) < 1e-4):
+                return "bar-" + p["line_finish"]
+        line = "bar"
     if p["bar_wrap"]:
         half = p["bar_width"] / 2 + 1e-3
         if bb.ymin >= p["bar_offset"] - half and bb.ymax <= p["bar_offset"] + half:
