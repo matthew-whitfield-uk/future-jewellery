@@ -17,7 +17,7 @@
 # A piece may override any parameter, fixed ones included, but a fixed override
 # should cite the source that allows it (a maker, the assay office).
 
-language_version: "2.1"
+language_version: "2.2"
 
 # Physical constants. Defined here once; every script imports them from this file.
 constants:
