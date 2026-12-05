@@ -4,13 +4,21 @@ A square signet in silver carrying one line. Built against the design and making
 
 ## Where it stands (5 Dec)
 
-**Matt's pick for the initial design: across rail fine** (5 Dec, "lets go with that for an initial design"). A 12 x 12 mm face with the 1.5 mm line cut right through the face and both shoulders, so the ring is two rails joined round the palm half, on an 8 mm band. 17.3 g at UK P. It is `monolith-across-rail-fine` in `model.py`.
+**Matt's picks: across rail fine and the slim band** (5 Dec: "across rail fine I like - lets go with that for an initial design", then "maybe slim too ... keep it thinner", then "fine/slim I like - need to see it in person now"). The ring is a 12 x 12 mm face with the 1.5 mm line cut right through the face and both shoulders, so it is two rails joined round the palm half. The open question is the band: 8 mm (rail fine, 17.3 g), 7 mm (rail fine mid, 16.4 g) or 6 mm (rail fine slim, 15.5 g).
 
 ![across rail fine](renders/sheets/monolith-across-rail-fine.jpg)
 
-Open on it: the slot is 1.5 mm, under the 2 mm the feasibility note below suggests for comfort, so whether it pinches needs a print and a maker's view. The hallmark flat has to move to the palm side, and the outer slot edges still need breaking.
+![across rail fine slim](renders/sheets/monolith-across-rail-fine-slim.jpg)
 
-Before that Matt kept **across** (line centred across the finger) and **orbit** (line carried round the band) and discarded the rest. The other variants below are the rounds that led to the pick and are kept for comparison.
+**The screen has said what it can.** The next step is to see it in the hand: a resin or silver print of the 6, 7 and 8 mm bands side by side would settle the band width faster than more renders. Matt can also refine it himself: any `.step` here opens in Plasticity.
+
+Open on the picked ring, all for a print and a maker to answer:
+
+- Whether a 1.5 mm slot pinches skin.
+- Strength of the thinner band. On 6 mm each rail is about 2.25 x 2.2 mm, which by a rough hand estimate is marginal in cast sterling. Hardened silver, or the 2.6 mm thick band (rail fine slim deep), would help.
+- The hallmark flat has to move to the palm side, and the outer slot edges still need breaking.
+
+Before that Matt kept **across** (line centred across the finger) and **orbit** (line carried round the band) and discarded the rest. The other variants below are the rounds that led to the picks and are kept for comparison.
 
 Everything below changes one small thing at a time. Each strip shows the ring, a close-up of the line, and the ring on a plain mannequin hand.
 
@@ -42,6 +50,18 @@ Matt asked (5 Dec) whether the top could expose the skin completely, held only b
 | ![rail fine](renders/sheets/monolith-across-rail-fine.jpg) | **across rail fine.** The same with the 1.5 mm line as the slot. |
 | ![rail slim](renders/sheets/monolith-across-rail-slim.jpg) | **across rail slim.** The 2 mm slot on the standard 6 mm band. Lighter to look at, and the weakest. |
 | ![rail wide](renders/sheets/monolith-across-rail-wide.jpg) | **across rail wide.** A 5 mm opening: two 3.5 mm bars with a clear band of skin between, on a 9 mm band. **Departure** from "one line": the opening stops being a line and becomes a window. |
+
+### The pick on a thinner band
+
+![Thinner band, lineup](renders/sheets/rail-thin-lineup.jpg)
+
+![Thinner band, worn](renders/sheets/rail-thin-worn.jpg)
+
+| | |
+| --- | --- |
+| ![fine mid](renders/sheets/monolith-across-rail-fine-mid.jpg) | **across rail fine mid.** The 1.5 mm slot on a 7 mm band. |
+| ![fine slim](renders/sheets/monolith-across-rail-fine-slim.jpg) | **across rail fine slim.** On the 6 mm band. The thinnest, and the weakest. |
+| ![fine slim deep](renders/sheets/monolith-across-rail-fine-slim-deep.jpg) | **across rail fine slim deep.** The 6 mm band made 2.6 mm thick instead of 2.2. Looks the same from above, stands 0.4 mm taller, and is stronger. |
 
 **Is it makeable?** These are rough hand estimates, not a maker's answer. Each rail stays a closed hoop and the two are tied together round the palm half, so the weak point is the two halves of the face being squeezed together or pulled apart. On the 6 mm band each rail is about 2 x 2.2 mm and cast sterling could start to bend at roughly 2 kg of sideways squeeze, which is marginal for daily wear. On an 8 or 9 mm band the rails are 3 to 3.5 mm and that rises to roughly 4 to 9 kg, which is reasonable. So: a wider band, the join kept over the whole palm half, hardened stock (work-hardened sterling, or an alloy that can be heat-hardened), and rounded slot edges. The slot wants to be at least 2 mm so it shows skin and does not pinch.
 
@@ -101,6 +121,9 @@ Sterling silver (925), from the exact solid. All at UK P unless named.
 | across rail | 16.7 g | 22.3 x 12.0 x 24.6 mm |
 | across rail fine | 17.3 g | 22.3 x 12.0 x 24.6 mm |
 | across rail slim | 14.9 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine mid | 16.4 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine slim | 15.5 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine slim deep | 16.9 g | 23.1 x 12.0 x 25.0 mm |
 | across rail wide | 13.6 g | 22.3 x 12.0 x 24.6 mm |
 | across satin | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | across blasted | 17.2 g | 22.3 x 12.0 x 24.6 mm |
@@ -141,8 +164,10 @@ The earlier variants (rounds 1 and 2) were discarded on 5 Dec and removed. They 
 python tools/build.py models/monolith
 python tools/hero.py models/monolith --views hero close worn
 python tools/hero.py models/monolith --only rail --views face
-python tools/sheet.py models/monolith --match rail --view hero --name rail-lineup
-python tools/sheet.py models/monolith --match rail --view worn --name rail-worn
+python tools/sheet.py models/monolith --match rail --skip monolith-across-rail-fine-slim monolith-across-rail-fine-mid monolith-across-rail-fine-slim-deep --view hero --name rail-lineup
+python tools/sheet.py models/monolith --match rail --skip monolith-across-rail-fine-slim monolith-across-rail-fine-mid monolith-across-rail-fine-slim-deep --view worn --name rail-worn
+python tools/sheet.py models/monolith --match rail-fine --view hero --name rail-thin-lineup
+python tools/sheet.py models/monolith --match rail-fine --view worn --name rail-thin-worn
 python tools/sheet.py models/monolith --match rail --view face --name rail-above
 python tools/sheet.py models/monolith --match open --match split --view close --name open-close
 python tools/sheet.py models/monolith --match satin --match blasted --match monolith-signet-across --skip monolith-signet-across-uk-t --view close --name finish-close

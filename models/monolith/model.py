@@ -123,6 +123,10 @@ VARIANTS = {
     "monolith-across-rail": {**_SIGNET, "rail": True, "bar_width": 2.0, "band_width": 8.0},
     "monolith-across-rail-fine": {**_SIGNET, "rail": True, "band_width": 8.0},
     "monolith-across-rail-slim": {**_SIGNET, "rail": True, "bar_width": 2.0},
+    # Matt's pick (rail fine) on a thinner band
+    "monolith-across-rail-fine-slim": {**_SIGNET, "rail": True},
+    "monolith-across-rail-fine-mid": {**_SIGNET, "rail": True, "band_width": 7.0},
+    "monolith-across-rail-fine-slim-deep": {**_SIGNET, "rail": True, "band_thickness": 2.6},
     "monolith-across-rail-wide": {**_SIGNET, "rail": True, "bar_width": 5.0, "band_width": 9.0, "bar_lip_chamfer": 0.2},
     # Matt, 5 Dec: cut the line right through so skin shows; the line need not be polished.
     "monolith-across-open": {**_SIGNET, "bar_open": 8.0},
@@ -147,6 +151,9 @@ VARIANT_NOTES = {
     "monolith-orbit-band": "Orbit on a lower block and a wide 9 mm band, the closest to the Hull bracelet.",
     "monolith-across-rail": "The top fully open: a 2 mm slot through the face and both shoulders, two rails joined at the palm, 8 mm band.",
     "monolith-across-rail-fine": "The same with a 1.5 mm slot.",
+    "monolith-across-rail-fine-slim": "The pick (1.5 mm slot) on the thinner 6 mm band.",
+    "monolith-across-rail-fine-mid": "The pick on a 7 mm band, halfway between.",
+    "monolith-across-rail-fine-slim-deep": "The 6 mm band made 0.4 mm thicker (2.6 mm), which adds strength without adding width.",
     "monolith-across-rail-wide": "A 5 mm opening: the face becomes two 3.5 mm bars with a clear band of skin between, on a 9 mm band.",
     "monolith-across-rail-slim": "The same on the standard 6 mm band: lighter to look at, and the weakest of the three.",
     "monolith-across-open": "Across with the middle 8 mm of the line cut right through, so skin shows.",
