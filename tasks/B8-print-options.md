@@ -2,7 +2,7 @@
 id: B8
 title: Print options
 workstream: B
-status: proposed
+status: review
 owner: agent
 wave: 2
 depends_on: none
@@ -10,6 +10,10 @@ output: research/B8-print-options.md
 ---
 
 # B8: Print options
+
+## Scope note
+
+Matt asked on 5 Dec 2026 for prototyping options for the ring and bracelet (print, cast, shop-made). That request is taken as the greenlight, and the scope is widened to cover silver casting, steel print and CNC as well as resin.
 
 ## Goal
 
