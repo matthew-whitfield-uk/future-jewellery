@@ -30,6 +30,7 @@ A short answer to: what should these pieces be made of and finished with, and ho
 
 ## Done when
 
+- [ ] One small table of ways to make a flush dark inlay (enamel, niello, ceramic, shakudo, titanium or niobium, epoxy): durability, hallmark and law, cost and time, UK makers, and what it means for channel width and depth.
 - [ ] One small table of ways to make the line (polished, texture, oxidised, enamel, resin, metal inlay, laser): how it wears, repair, rough cost and lead time.
 - [ ] How a brushed body is made, wears and is refreshed.
 - [ ] Metal options (925, Argentium, plated) with hardness, tarnish, price per gram and whether UK hallmarking treats them as silver. Every fact linked, with the date read.
@@ -40,7 +41,7 @@ A short answer to: what should these pieces be made of and finished with, and ho
 
 ## Matt decides
 
-Whether the brand line is dark (blackened) or a texture contrast in the silver.
+Decided by Matt, 5 Dec 2026: the line is a flush dark inlay. Still to decide: whether the first sample's inlay is black vitreous enamel from a UK enameller.
 
 ## Matt's part
 
