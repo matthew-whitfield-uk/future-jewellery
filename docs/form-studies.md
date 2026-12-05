@@ -6,7 +6,7 @@ A taste test. Nothing here is a product yet. Look, react, and mark each one keep
 
 Round 2 feedback: Hull is the favourite by a long way, Twin second. Keep the single light band on the brushed band and make the overall shape a little more interesting. From the ring threads the same day: the single line serves the brand, nothing fussy or prominent, the line need not be polished, and less is more does not mean bare. The full note is in `feedback/_studies/round-2.md`.
 
-So round 3 is sixteen Hulls in three groups. Each is shown worn, on its own and in profile.
+So round 3 is sixteen Hulls in three groups. Each is shown worn, on its own, in profile and close up on the line.
 
 - **H00 to H09, shape.** The same line on every one. Only the band changes: its width, thickness, section or outline.
 - **H10 to H13, one more detail.** The plain Hull shape with one further considered detail.

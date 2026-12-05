@@ -2,7 +2,7 @@
   "piece": "hull",
   "variant": "h13-framed",
   "source": "models/_hull/model.py",
-  "design_language_version": "1.4",
+  "design_language_version": "2.1",
   "material": "sterling silver (925)",
   "density_g_per_cm3": 10.36,
   "volume_mm3": 4089.954,
