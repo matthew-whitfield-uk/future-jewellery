@@ -33,7 +33,7 @@ Shapeways is left out: it went bankrupt in July 2024 and relaunched, but I found
 **Ring (Across Rail Fine and Rail Slim)**
 
 1. Get your ring size (below).
-2. Resin print both at your size and one size either side. Check the 1.5 mm slot does not pinch, and how the face sits.
+2. Resin print the Rail Fine family side by side at your size: 8 mm band (Fine), 7 mm (Fine Mid) and 6 mm (Fine Slim), plus Fine Slim Deep. Add one size either side of the 7 mm if your size is uncertain. Check the 1.5 mm slot does not pinch, and how the face sits. STEP files are in the project's `monolith/plasticity-handoff/` folder; I'll export STLs at your size.
 3. Same week, cast **Rail Fine** in silver at Cooksongold, unpolished. Brush it yourself with a fine abrasive pad (about £5 to £10 **(est.)**). Press the open rails gently with your fingers: if they move, the band needs to be thicker or hardened, which is the maker question that's still open.
 
 **Bracelet (Hull Dome, Soft)**
