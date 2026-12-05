@@ -222,7 +222,7 @@ STYLES = {
     "ridge": (ridge, "Ridge", "Two flat planes meet at a ridge and the light band runs along it", "Soft by default (a crisp fold in the body)"),
     "fine": (fine, "Fine", "The Hull with a finer line: 1.0 mm instead of 1.5", "One line width across the range"),
     "signature": (signature, "Signature", "One short bridge of brushed silver breaks the line, off centre: a mark you would know us by", None),
-    "dark": (inlay, "Dark inlay", "The line is a second material set flush: a black ceramic or enamel inlay", "Silver only (a second material)"),
+    "dark": (inlay, "Dark inlay", "The line is a second material set flush: a black ceramic or enamel inlay", "Silver only; and the avoid list (blackened recesses)"),
     "gold": (inlay, "Gold inlay", "The same, with the line inlaid in gold", "Silver only (a second material)"),
     "framed": (framed, "Framed", "The line plus a fine polished step along each rim", "One line (three polished features)"),
     "satin": (hull, "Satin line", "The Hull with the line left matte instead of polished: tone on tone, quieter", None),

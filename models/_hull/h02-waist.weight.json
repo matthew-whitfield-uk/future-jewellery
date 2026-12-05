@@ -2,7 +2,7 @@
   "piece": "hull",
   "variant": "h02-waist",
   "source": "models/_hull/model.py",
-  "design_language_version": "1.2",
+  "design_language_version": "1.4",
   "material": "sterling silver (925)",
   "density_g_per_cm3": 10.36,
   "volume_mm3": 3940.286,
@@ -22,6 +22,7 @@
   },
   "params": {
     "style": "waist",
-    "form": "bracelet"
+    "form": "bracelet",
+    "line": "mirror"
   }
 }

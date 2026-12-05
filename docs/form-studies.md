@@ -2,6 +2,41 @@
 
 A taste test. Nothing here is a product yet. Look, react, and mark each one keep or kill. A reason for two or three is enough for the next round to learn from.
 
+## Round 3: the Hull, refined (5 December 2026)
+
+Round 2 feedback: Hull is the favourite by a long way, Twin second. Keep the single light band on the brushed band and make the overall shape a little more interesting. From the ring threads the same day: the single line serves the brand, nothing fussy or prominent, the line need not be polished, and less is more does not mean bare. The full note is in `feedback/_studies/round-2.md`.
+
+So round 3 is sixteen Hulls in three groups. Each is shown worn, on its own and in profile.
+
+- **H00 to H09, shape.** The same line on every one. Only the band changes: its width, thickness, section or outline.
+- **H10 to H13, one more detail.** The plain Hull shape with one further considered detail.
+- **H14 and H15, the line itself.** Matte instead of polished, and cut through to show skin.
+
+The line is the ring's line: centred, 1.5 mm wide, 0.8 mm deep, on a body with a 1.0 mm radius. The Hull's line runs all the way round, as on the Orbit ring.
+
+![The Hull, refined](../models/_hull/contact-sheet.png)
+
+| | Variant | What changed | Departs from | Weight | Width |
+| --- | --- | --- | --- | --- | --- |
+| H00 | **Hull** | Your favourite, unchanged, for comparison: 12 mm wide, 2.6 mm thick | Nothing | 43 g | 12.0 mm |
+| H01 | **Swell** | Widens to 16 mm over the wrist and narrows to 8 mm at the ends | Nothing | 46 g | 15.6 mm |
+| H02 | **Waist** | The reverse: slim over the wrist, flaring towards the ends | Nothing | 41 g | 14.5 mm |
+| H03 | **Crown** | Same width all round, but thicker on top and finer at the ends | Nothing | 51 g | 12.0 mm |
+| H04 | **Dome** | The outside is gently domed, so the band catches light as a curve | Nothing | 51 g | 13.0 mm |
+| H05 | **Cushion** | The outline is a soft square rather than an oval | Nothing | 49 g | 12.0 mm |
+| H06 | **Plateau** | The signet ring's flat face at wrist scale: the crown is milled flat and the line crosses it | Nothing | 57 g | 12.0 mm |
+| H07 | **Rail** | Narrow and deep: a 7.5 mm bar, nearly 4 mm thick, with very round edges | Nothing | 39 g | 7.5 mm |
+| H08 | **Ridge** | Two flat planes meet at a ridge and the light band runs along it | Soft by default (a crisp fold in the body) | 48 g | 14.0 mm |
+| H09 | **Fine** | The Hull with a finer line: 1.0 mm instead of 1.5 | One line width across the range | 44 g | 12.0 mm |
+| H10 | **Signature** | One short bridge of brushed silver breaks the line, off centre: a mark you would know us by | Nothing | 43 g | 12.0 mm |
+| H11 | **Dark inlay** | The line is a second material set flush: a black ceramic or enamel inlay | Silver only; and the avoid list (blackened recesses) | 45 g | 12.0 mm |
+| H12 | **Gold inlay** | The same, with the line inlaid in gold | Silver only (a second material) | 45 g | 12.0 mm |
+| H13 | **Framed** | The line plus a fine polished step along each rim | One line (three polished features) | 42 g | 12.0 mm |
+| H14 | **Satin line** | The Hull with the line left matte instead of polished: tone on tone, quieter | Nothing | 43 g | 12.0 mm |
+| H15 | **Open line** | The line cut right through over the wrist, so skin shows in it; matte walls | Nothing | 42 g | 12.0 mm |
+
+The inlay weights count the inlay as silver. All fit one medium wrist (58 x 46 mm inside, 28 mm opening).
+
 ## Round 2: bracelets (1 December 2026)
 
 Round 1 feedback: the ring threads are ahead on rings, the pendant slabs did not land, a block is hard to judge off the body, and the taste is for simple designs with considered machined indentations on a body that flows. The full note is in `feedback/_studies/round-1.md`.
@@ -82,9 +117,9 @@ One baseline (S00, the current defaults on a 30 x 12 x 5 mm slab) and twelve stu
 
 Any of these works:
 
-- Comment on the pull request with the codes: "keep B02 B06, kill B12, B07 but slimmer".
-- Open any `.step` file from `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
-- Write longer notes in `feedback/_studies/round-2.md`.
+- Comment on the pull request with the codes: "keep H01 H10, kill H05, H03 but thinner".
+- Open any `.step` file from `models/_hull/`, `models/_bracelets/`, `models/_concepts/` or `models/_studies/` in Plasticity, change it, and export to `plasticity/_studies/`.
+- Write longer notes in `feedback/_studies/round-3.md`.
 
 ## What the next round does with your marks
 
@@ -102,9 +137,10 @@ Any of these works:
 ## Rebuilding
 
 ```
-python tools/build.py models/_studies models/_concepts models/_bracelets --no-renders
+python tools/build.py models/_studies models/_concepts models/_bracelets models/_hull --no-renders
 python -m pip install bpy                     # Blender as a Python module, for the studio renders
 python models/_studies/render.py models/_studies
 python models/_studies/render.py models/_concepts
 python models/_studies/render.py models/_bracelets
+python models/_studies/render.py models/_hull
 ```
