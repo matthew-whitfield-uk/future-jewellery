@@ -4,12 +4,12 @@ Research for card B8, widened at Matt's request (5 Dec 2026) from "print options
 
 ## The answer
 
-Two steps per piece, run side by side, not one after the other:
+Two steps per piece, in order (Matt, 5 Dec: print at home first; no silver until the prints are right):
 
 1. **Plastic print for fit** (resin): size, comfort, how the slot and edges sit on the finger or wrist. Cheap, fast, as many sizes as you like. Says nothing about weight, finish or strength.
 2. **Silver cast for feel** (printed wax, lost-wax cast in sterling): weight, temperature, strength, and the only way to judge brushed silver with the line. A UK caster turns it round in 2 to 3 weeks.
 
-Order the silver as soon as your size is fixed. Cooksongold quotes 10 to 13 working days, so an order on Mon 7 Dec lands around 18 to 23 Dec **(est.)**, at the end of your focus week or just after. Waiting for the plastic print first would push it into January.
+Matt has bought an Elegoo Saturn 4 Ultra 16K and a Mercury Plus 3.0 (5 Dec). Print rounds at home until size and feel are right, then cast. Allow 2 to 3 weeks for the cast: Cooksongold quotes 10 to 13 working days.
 
 CNC from solid bar is the production question, not a prototype route: no UK service has confirmed it will mill silver for one-offs (see `makers/makers.md`, section 2). Park it until Gate 2.
 
@@ -34,23 +34,23 @@ Shapeways is left out: it went bankrupt in July 2024 and relaunched, but I found
 
 1. Get your ring size (below).
 2. Resin print the Rail Fine family side by side at your size: 8 mm band (Fine), 7 mm (Fine Mid) and 6 mm (Fine Slim), plus Fine Slim Deep. The 8 mm Rail Fine is the lead (Matt, 5 Dec: the sturdiest, feels like it won't break); the 6 and 7 mm are comparisons. Add one size either side of the 8 mm if your size is uncertain. Check the 1.5 mm slot does not pinch, and how the face sits. STEP files are in the project's `monolith/plasticity-handoff/` folder; I'll export STLs at your size.
-3. Same week, cast **Rail Fine (8 mm)** in silver at Cooksongold, unpolished. Brush it yourself with a fine abrasive pad (about £5 to £10 **(est.)**). Press the open rails gently with your fingers: if they move, the band needs to be thicker or hardened, which is the maker question that's still open.
+3. Once the prints are right, cast **Rail Fine (8 mm)** in silver at Cooksongold, unpolished. Brush it yourself with a fine abrasive pad (about £5 to £10 **(est.)**). Press the open rails gently with your fingers: if they move, the band needs to be thicker or hardened, which is the maker question that's still open.
 
 **Bracelet (Hull Dome, Soft)**
 
 1. Measure your wrist (below).
 2. Resin print at your size and 5 mm larger. Resin snaps if bent, so judge the opening by sliding it on side-on, as you would a rigid cuff.
-3. Cast in silver once round 5 is settled. The Soft cuff is 63 x 48 x 12 mm, just inside Cooksongold's 50 mm limit. A larger wrist may go over it; DBC London is the fallback.
+3. Cast in silver once the prints are right. The Soft cuff is 63 x 48 x 12 mm, just inside Cooksongold's 50 mm limit. A larger wrist may go over it; DBC London is the fallback.
 
 ## What Matt must do
 
 - **Ring size:** a plastic ring sizer from Cooksongold or Amazon (a few pounds **(est.)**), or any jeweller will size you free. Give the UK letter and the finger. The models are built at UK P.
 - **Wrist:** measure round the wrist bone with a soft tape or a strip of paper, snug, in mm.
-- **Decide** (below), then order. I'll export the STLs at your sizes once I have them.
+- Send the sizes; I'll prepare a print plate for the Saturn.
 
 ## The decision
 
-**Buy a home resin printer (about £400 to £600 est.) or use a print bureau.** I recommend **the printer**, and of the printers, the [Elegoo Saturn 4 Ultra 16K](https://www.ypc.co.uk/product/elegoo-saturn-4-ultra-16k-resin-3d-printer-with-flip-up-lid-smart-tank-heating-at-30-c-150mm-h-high-speed-printing-large-printing-size-of-211-68-x-118-37x-220-mm%c2%b3/) (about £415, listing dated Mar 2026): its heated tank matters in a cold UK winter room, and its plate fits a cuff and a row of rings. Use a tough resin; castable resin is not needed. Your focus week (14 to 20 Dec) needs fit loops in hours, not weeks. Rings and cuffs need several sizes each round. The printer costs about as much as six to eight bureau orders **(est.)**, but each round takes hours instead of one to two weeks. Either way, order the silver ring cast on the same day.
+**Buy a home resin printer (about £400 to £600 est.) or use a print bureau.** I recommend **the printer**, and of the printers, the [Elegoo Saturn 4 Ultra 16K](https://www.ypc.co.uk/product/elegoo-saturn-4-ultra-16k-resin-3d-printer-with-flip-up-lid-smart-tank-heating-at-30-c-150mm-h-high-speed-printing-large-printing-size-of-211-68-x-118-37x-220-mm%c2%b3/) (about £415, listing dated Mar 2026): its heated tank matters in a cold UK winter room, and its plate fits a cuff and a row of rings. Use a tough resin; castable resin is not needed. Your focus week (14 to 20 Dec) needs fit loops in hours, not weeks. Rings and cuffs need several sizes each round. The printer costs about as much as six to eight bureau orders **(est.)**, but each round takes hours instead of one to two weeks. Done: Matt bought the Saturn 4 Ultra 16K and the Mercury Plus 3.0 on 5 Dec. Silver casting waits until the prints are right.
 
 ## Questions for a professional
 
