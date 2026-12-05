@@ -2,6 +2,31 @@
 
 A taste test. Nothing here is a product yet. Look, react, and mark each one keep or kill. A reason for two or three is enough for the next round to learn from.
 
+## Round 4: the Dome, refined (5 December 2026)
+
+Round 3 feedback: Dome is the favourite, but it looks a bit dumpy standing on its own. The full note is in `feedback/_studies/round-3.md`.
+
+So round 4 is twelve Domes at different levels of refinement. Each is shown on its own first, then in profile, worn and close up. The line is unchanged. What moves is how much metal there is and where it sits: the width, the height of the dome, the rims, and whether the band narrows or thins towards its ends.
+
+![The Dome, refined](../models/_dome/contact-sheet.png)
+
+| | Variant | What changed | Departs from | Weight | Width |
+| --- | --- | --- | --- | --- | --- |
+| D00 | **Dome** | Round 3's Dome, unchanged, for comparison: 13 mm wide, 3.4 mm at the line | Nothing | 51 g | 13 mm |
+| D01 | **Lighter** | Same width, less metal: 2.8 mm at the line and finer rims | Nothing | 42 g | 13 mm |
+| D02 | **Low** | The dome almost flattened: halfway back to the Hull | Nothing | 34 g | 13 mm |
+| D03 | **Slim** | Narrower, 10 mm, with the same lighter section | Nothing | 32 g | 10 mm |
+| D04 | **Fine** | Narrower again, 8 mm: closer to a bangle than a cuff | Nothing | 23 g | 8 mm |
+| D05 | **Full** | Narrow but tall: a rounder, more jewel-like section | Nothing | 36 g | 9 mm |
+| D06 | **Taper** | Lighter, and narrowing from 13 mm over the wrist to 8 mm at the ends | Nothing | 37 g | 13 mm |
+| D07 | **Lift** | Lighter, and thinning towards the ends: 3.3 mm on top, about 2 mm underneath | Nothing | 45 g | 13 mm |
+| D08 | **Sweep** | Both at once: narrows and thins towards the ends, so the weight sits on top of the wrist | Nothing | 35 g | 12 mm |
+| D09 | **Soft ends** | Sweep, with the two ends rounded off instead of cut square | Nothing | 35 g | 12 mm |
+| D10 | **Blade** | Lighter, with the rims taken down to a fine 0.9 mm edge | Soft by default (1.0 mm radius); a rim near the 0.8 mm floor | 39 g | 13 mm |
+| D11 | **Hairline** | Slim, with the line scaled down to 1.0 mm to suit the narrower band | One line width across the range | 32 g | 10 mm |
+
+All fit one medium wrist (58 x 46 mm inside, 28 mm opening).
+
 ## Round 3: the Hull, refined (5 December 2026)
 
 Round 2 feedback: Hull is the favourite by a long way, Twin second. Keep the single light band on the brushed band and make the overall shape a little more interesting. From the ring threads the same day: the single line serves the brand, nothing fussy or prominent, the line need not be polished, and less is more does not mean bare. The full note is in `feedback/_studies/round-2.md`.
