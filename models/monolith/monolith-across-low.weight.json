@@ -51,6 +51,8 @@
     "shoulder_sweep": false,
     "bar_open": 0.0,
     "line_finish": "mirror",
+    "rail": false,
+    "rail_join_z": 0.0,
     "edge_style": "radius"
   },
   "note": "Across on a lower block, 3.5 mm off the finger instead of 4.5."

@@ -51,6 +51,8 @@
     "shoulder_sweep": false,
     "bar_open": 8.0,
     "line_finish": "mirror",
+    "rail": false,
+    "rail_join_z": 0.0,
     "edge_style": "radius"
   },
   "note": "Orbit with the line cut through over the finger and carried on as a channel round the band."

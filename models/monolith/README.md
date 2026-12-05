@@ -25,6 +25,27 @@ Everything below changes one small thing at a time. Each strip shows the ring, a
 
 The mannequin finger is darker than skin, so the open line reads darker here than it would on a hand.
 
+## The top fully open
+
+Matt asked (5 Dec) whether the top could expose the skin completely, held only by the back of the ring. It can, with conditions. The slot runs through the face and both shoulders, so the ring becomes two rails joined round the palm half.
+
+![Open top, lineup](renders/sheets/rail-lineup.jpg)
+
+![Open top, worn](renders/sheets/rail-worn.jpg)
+
+![Open top, from above](renders/sheets/rail-above.jpg)
+
+| | |
+| --- | --- |
+| ![rail](renders/sheets/monolith-across-rail.jpg) | **across rail.** A 2 mm slot on an 8 mm band. |
+| ![rail fine](renders/sheets/monolith-across-rail-fine.jpg) | **across rail fine.** The same with the 1.5 mm line as the slot. |
+| ![rail slim](renders/sheets/monolith-across-rail-slim.jpg) | **across rail slim.** The 2 mm slot on the standard 6 mm band. Lighter to look at, and the weakest. |
+| ![rail wide](renders/sheets/monolith-across-rail-wide.jpg) | **across rail wide.** A 5 mm opening: two 3.5 mm bars with a clear band of skin between, on a 9 mm band. **Departure** from "one line": the opening stops being a line and becomes a window. |
+
+**Is it makeable?** These are rough hand estimates, not a maker's answer. Each rail stays a closed hoop and the two are tied together round the palm half, so the weak point is the two halves of the face being squeezed together or pulled apart. On the 6 mm band each rail is about 2 x 2.2 mm and cast sterling could start to bend at roughly 2 kg of sideways squeeze, which is marginal for daily wear. On an 8 or 9 mm band the rails are 3 to 3.5 mm and that rises to roughly 4 to 9 kg, which is reasonable. So: a wider band, the join kept over the whole palm half, hardened stock (work-hardened sterling, or an alloy that can be heat-hardened), and rounded slot edges. The slot wants to be at least 2 mm so it shows skin and does not pinch.
+
+In the models only the skin-side slot edges are rounded (0.3 mm). The outer slot edges are left sharp for the maker to break.
+
 ## The line without polish
 
 ![Finish, close up](renders/sheets/finish-close.jpg)
@@ -76,6 +97,10 @@ Sterling silver (925), from the exact solid. All at UK P unless named.
 | across open | 16.7 g | 22.3 x 12.0 x 24.6 mm |
 | across split | 16.4 g | 22.3 x 12.0 x 24.6 mm |
 | orbit open | 15.9 g | 22.3 x 12.0 x 24.6 mm |
+| across rail | 16.7 g | 22.3 x 12.0 x 24.6 mm |
+| across rail fine | 17.3 g | 22.3 x 12.0 x 24.6 mm |
+| across rail slim | 14.9 g | 22.3 x 12.0 x 24.6 mm |
+| across rail wide | 13.6 g | 22.3 x 12.0 x 24.6 mm |
 | across satin | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | across blasted | 17.2 g | 22.3 x 12.0 x 24.6 mm |
 | orbit satin | 16.4 g | 22.3 x 12.0 x 24.6 mm |
@@ -99,7 +124,7 @@ Everything else (line 1.5 wide and 0.8 deep, 1.0 radius, 0.4 chamfer, 0.5 inside
 
 ## Hallmark zone
 
-A flat 8 x 2.5 mm is cut inside the ring under the face, too shallow to feel. **The open and split variants cut through it**, leaving two flats of about 2.5 x 3 mm. If an open line is chosen the flat has to move, most likely to the inside of the band at the palm.
+A flat 8 x 2.5 mm is cut inside the ring under the face, too shallow to feel. **The open, split and rail variants cut through it**, leaving two flats of about 2.5 x 3 mm. If an open line is chosen the flat has to move, most likely to the inside of the band at the palm.
 
 ## Open it
 
@@ -114,6 +139,10 @@ The earlier variants (rounds 1 and 2) were discarded on 5 Dec and removed. They 
 ```
 python tools/build.py models/monolith
 python tools/hero.py models/monolith --views hero close worn
+python tools/hero.py models/monolith --only rail --views face
+python tools/sheet.py models/monolith --match rail --view hero --name rail-lineup
+python tools/sheet.py models/monolith --match rail --view worn --name rail-worn
+python tools/sheet.py models/monolith --match rail --view face --name rail-above
 python tools/sheet.py models/monolith --match open --match split --view close --name open-close
 python tools/sheet.py models/monolith --match satin --match blasted --match monolith-signet-across --skip monolith-signet-across-uk-t --view close --name finish-close
 python tools/sheet.py models/monolith --match monolith-across --skip monolith-across-open monolith-across-split monolith-across-satin monolith-across-blasted --view close --name across-close

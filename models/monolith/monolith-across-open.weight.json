@@ -51,6 +51,8 @@
     "shoulder_sweep": false,
     "bar_open": 8.0,
     "line_finish": "mirror",
+    "rail": false,
+    "rail_join_z": 0.0,
     "edge_style": "radius"
   },
   "note": "Across with the middle 8 mm of the line cut right through, so skin shows."

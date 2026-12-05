@@ -98,6 +98,9 @@ PARAMS["taper_style"] = "straight" # "straight" sides, or "curve": one S-curve f
 PARAMS["shoulder_sweep"] = False   # True: the shoulders sweep in with a concave curve, seen from the front
 PARAMS["bar_open"] = 0.0           # length of the line that is cut right through to the finger (0 = none)
 PARAMS["line_finish"] = "mirror"   # finish of the line: "mirror", "satin" or "blasted"
+PARAMS["rail"] = False             # True: the line is cut right through the face and down both shoulders,
+                                   # so the ring is two rails joined only at the palm side
+PARAMS["rail_join_z"] = 0.0        # height (from the ring centre) below which the two rails stay joined
 PARAMS["edge_style"] = "radius"   # "radius" (soft by default) or "chamfer" (the sharp departure)
 
 _SIGNET = {"block_across": 12.0, "block_along": 12.0}
@@ -116,6 +119,11 @@ VARIANTS = {
     "monolith-orbit-fine": {**_SIGNET, "bar_wrap": True, "bar_width": 1.0, "bar_depth": 0.6},
     "monolith-orbit-pure": {**_SIGNET, "bar_wrap": True, "face_edge": "radius", "bar_lip_chamfer": 0.2},
     "monolith-orbit-band": {**_SIGNET, "bar_wrap": True, "band_width": 9.0, "block_top": 3.5, "block_wall": 3.0},
+    # Matt, 5 Dec (later): the top completely open to the skin, held only by the back of the ring.
+    "monolith-across-rail": {**_SIGNET, "rail": True, "bar_width": 2.0, "band_width": 8.0},
+    "monolith-across-rail-fine": {**_SIGNET, "rail": True, "band_width": 8.0},
+    "monolith-across-rail-slim": {**_SIGNET, "rail": True, "bar_width": 2.0},
+    "monolith-across-rail-wide": {**_SIGNET, "rail": True, "bar_width": 5.0, "band_width": 9.0, "bar_lip_chamfer": 0.2},
     # Matt, 5 Dec: cut the line right through so skin shows; the line need not be polished.
     "monolith-across-open": {**_SIGNET, "bar_open": 8.0},
     "monolith-across-split": {**_SIGNET, "bar_open": 12.0},
@@ -137,6 +145,10 @@ VARIANT_NOTES = {
     "monolith-orbit-fine": "Orbit with a finer line: 1.0 mm wide, 0.6 deep.",
     "monolith-orbit-pure": "Orbit with no polished chamfer round the face: one line, all the way round, and nothing else.",
     "monolith-orbit-band": "Orbit on a lower block and a wide 9 mm band, the closest to the Hull bracelet.",
+    "monolith-across-rail": "The top fully open: a 2 mm slot through the face and both shoulders, two rails joined at the palm, 8 mm band.",
+    "monolith-across-rail-fine": "The same with a 1.5 mm slot.",
+    "monolith-across-rail-wide": "A 5 mm opening: the face becomes two 3.5 mm bars with a clear band of skin between, on a 9 mm band.",
+    "monolith-across-rail-slim": "The same on the standard 6 mm band: lighter to look at, and the weakest of the three.",
     "monolith-across-open": "Across with the middle 8 mm of the line cut right through, so skin shows.",
     "monolith-across-split": "Across with the whole line cut through: the face is two halves with skin between.",
     "monolith-orbit-open": "Orbit with the line cut through over the finger and carried on as a channel round the band.",
@@ -324,6 +336,25 @@ def build(**p):
                     and all(abs(math.hypot(q.x, q.z) - ri) < 0.02 for q in pts))
         try:
             body = body.edges(_Pick(slot_edge)).chamfer(0.2)
+        except Exception:
+            pass
+
+    if p["rail"]:
+        # Open the whole top: a slot the width of the line, through the face and down both
+        # shoulders to rail_join_z, with rounded ends. Below that the two rails are one band.
+        zj = p["rail_join_z"]
+        slot = (cq.Workplane("XY").box(80, w, zt + 2 - zj, centered=(True, True, False))
+                .translate((0, p["bar_offset"], zj)))
+        ends = (cq.Workplane("YZ").circle(w / 2).extrude(40, both=True)
+                .translate((0, p["bar_offset"], zj)))
+        body = body.cut(slot).cut(ends)
+
+        def slot_skin_edge(e):
+            pts = [e.positionAt(t) for t in (0.0, 0.5, 1.0)]
+            return all(abs(abs(q.y - p["bar_offset"]) - w / 2) < 1e-4 and q.z > zj + 1e-3
+                       and abs(math.hypot(q.x, q.z) - ri) < 0.02 for q in pts)
+        try:   # round the slot's edges on the finger side. The outside edges are left for the maker.
+            body = body.edges(_Pick(slot_skin_edge)).fillet(0.3)
         except Exception:
             pass
 

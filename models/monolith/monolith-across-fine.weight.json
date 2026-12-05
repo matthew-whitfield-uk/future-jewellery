@@ -51,6 +51,8 @@
     "shoulder_sweep": false,
     "bar_open": 0.0,
     "line_finish": "mirror",
+    "rail": false,
+    "rail_join_z": 0.0,
     "edge_style": "radius"
   },
   "note": "Across with a finer line: 1.0 mm wide, 0.6 deep."

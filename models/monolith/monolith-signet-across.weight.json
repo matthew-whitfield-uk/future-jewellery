@@ -51,6 +51,8 @@
     "shoulder_sweep": false,
     "bar_open": 0.0,
     "line_finish": "mirror",
+    "rail": false,
+    "rail_join_z": 0.0,
     "edge_style": "radius"
   },
   "note": "Square 12 x 12 mm signet, bar centred, running across the finger."
