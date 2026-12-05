@@ -28,9 +28,9 @@ import yaml
 
 NAME = "hull"
 DESIGN_LANGUAGE_VERSION = "2.1"
-RENDER_VIEWS = ["worn", "solo", "profile"]
+RENDER_VIEWS = ["worn", "solo", "profile", "close"]
 SHEET_TITLE = "B10 round 3  ·  the Hull, refined"
-SHEET_LEAD = "Worn, on its own, and in profile. Brushed band, one mirror channel. "
+SHEET_LEAD = "Worn, on its own, in profile, and close up. Brushed band, one mirror channel. "
 
 _SPEC = yaml.safe_load((Path(__file__).resolve().parents[2] / "spec" / "params.yaml").read_text())
 _S = {k: v["value"] for k, v in _SPEC["style"].items()}

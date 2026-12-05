@@ -29,6 +29,7 @@ TILE = (720, 960)
 SAMPLES = 160
 SCALE = 0.1          # scene units per millimetre
 FORM_SCALE = {"bracelet": 0.047}   # bigger pieces are shrunk to sit in the same lights
+ZOOM = {"worn": 0.86, "close": 2.6}   # per view, on top of the form scale
 WRIST_HEIGHT = 42.0  # mm, centre of the wrist above the floor in a worn view
 TURN = 36            # degrees the piece is turned away from the camera
 # form: {view: (turn about the vertical axis, camera height over distance, aim height in mm,
@@ -37,9 +38,10 @@ VIEWS = {
     "pendant": {"front": (TURN, 0.30, 17.2, 1.0), "back": (TURN + 180, 0.30, 17.2, 1.0)},
     "ring": {"front": (TURN + 22, 0.62, 13.0, 0.5)},
     "bracelet": {"worn": (-52, 0.85, 50.0, 0.6), "solo": (TURN + 22, 0.62, 26.0, 0.5),
-                 "profile": (4, 0.16, 25.0, 0.8)},
+                 "profile": (4, 0.16, 25.0, 0.8), "close": (TURN + 30, 0.55, 45.0, 0.5)},
 }
 DISTANCE = 26.0
+ONLY_VIEWS = [a.split("=")[1] for a in sys.argv if a.startswith("--view=")]
 GENERAL = []        # (light name, base strength) of the lights that reach the brushed faces
 
 
@@ -210,6 +212,13 @@ def setup_scene():
     # reads as light without washing out the brushed body. The dim ones light everything.
     mirrors = bpy.data.collections.new("mirrors")
     sc.collection.children.link(mirrors)
+    # Keep the collection from ever being empty: with nothing in it the linked lights light
+    # everything, and a piece with a satin line comes out washed out.
+    keep = bpy.data.meshes.new("keep")
+    keep.from_pydata([(0, 0, 0), (1e-4, 0, 0), (0, 1e-4, 0)], [], [(0, 1, 2)])
+    keep_obj = bpy.data.objects.new("keep", keep)
+    keep_obj.location = (0, 60, -5)
+    mirrors.objects.link(keep_obj)
     # A dim room for the polished faces, so a facet that looks sideways shows grey, not black.
     room = [emitter("roof", (44, 44), (0, 0, 15), (r(180), 0, 0), 9, one_sided=True),
             emitter("wall-l", (44, 16), (-18, 0, 7), (r(90), 0, r(-90)), 5, one_sided=True),
@@ -329,6 +338,8 @@ def render_all(piece_dir, prefixes):
         for view, (turn, slope, aim_mm, level) in VIEWS[params.get("form", "pendant")].items():
             if wanted and view not in wanted:
                 continue
+            if ONLY_VIEWS and view not in ONLY_VIEWS:
+                continue
             for light, base in GENERAL:
                 node = bpy.data.objects[light].active_material.node_tree.nodes["Emission"]
                 node.inputs["Strength"].default_value = base * level
@@ -337,7 +348,7 @@ def render_all(piece_dir, prefixes):
             line = model.line_finish(**params) if hasattr(model, "line_finish") else "mirror"
             polished = line != "satin"
             materials = (materials[0], lines[line])
-            scale = FORM_SCALE.get(form, SCALE) * (0.86 if view == "worn" else 1.0)
+            scale = FORM_SCALE.get(form, SCALE) * ZOOM.get(view, 1.0)
             aim(cam, aim_mm, slope, scale)
             obj = add_piece(verts, tris, mats, materials, turn, scale, worn=(view == "worn"), polished=polished)
             if view == "worn":
